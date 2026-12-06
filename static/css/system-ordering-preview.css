@@ -770,7 +770,7 @@ body.first-order-page {
   gap: .375rem;
   inline-size: max-content;
   min-inline-size: 16.5rem;
-  max-inline-size: 23rem;
+  max-inline-size: min(23rem, calc(100dvi - 3rem));
   min-block-size: 6.75rem;
   padding: .875rem 1.5rem;
   border-inline-end: 1px solid var(--order-banner-edge);
@@ -800,19 +800,21 @@ body.first-order-page {
   background: var(--order-banner-icon-paper);
 }
 
-.order-banner-icon::before {
+.order-banner-icon > svg,
+.order-banner-icon[data-icon]::before {
   inline-size: 16px;
   block-size: 16px;
+}
+
+.order-banner-icon > svg { color: #176344; }
+
+.order-banner-icon[data-icon]::before {
   background: url("/static/img/ordering-banner-preview-icons.png") no-repeat var(--order-icon-x, 0) 0 / 112px 16px;
   content: "";
 }
 
 .order-banner-icon[data-icon="printer"] { --order-icon-x: -16px; }
 .order-banner-icon[data-icon="qr"] { --order-icon-x: -32px; }
-.order-banner-icon[data-icon="payment"] { --order-icon-x: -48px; }
-.order-banner-icon[data-icon="table"] { --order-icon-x: -64px; }
-.order-banner-icon[data-icon="menu"] { --order-icon-x: -80px; }
-.order-banner-icon[data-icon="counter"] { --order-icon-x: -96px; }
 
 .order-banner-list .order-banner-stat {
   background: var(--order-banner-stat-paper);
