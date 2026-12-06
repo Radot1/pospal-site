@@ -278,10 +278,18 @@
       return inView && !pastIntro && printMotionAvailable() && !gridHasFocus();
     }
 
+    function syncShowcaseHandoff() {
+      const ready = pastIntro && activePrints.size === 0;
+      if (ready === stage.hasAttribute("data-showcase-ready")) return;
+      stage.toggleAttribute("data-showcase-ready", ready);
+      stage.dispatchEvent(new Event("showcasehandoff"));
+    }
+
     function clearPrint(run) {
       activePrints.delete(run);
       run.animations.forEach(animation => animation.cancel());
       run.elements.forEach(element => element.remove());
+      syncShowcaseHandoff();
     }
 
     function schedulePrint(delay) {
@@ -410,6 +418,7 @@
       if (next === pastIntro) return;
       pastIntro = next;
       schedulePrint(500);
+      syncShowcaseHandoff();
     }
 
     const visibility = new IntersectionObserver(([entry]) => {
@@ -418,6 +427,7 @@
     }, { rootMargin: "-80px 0px 0px" });
     visibility.observe(stripe);
     window.addEventListener("scroll", syncPrintScroll, { passive: true });
+    syncPrintScroll();
     printWidth.addEventListener("change", syncPrint);
     desktopMotion.addEventListener("change", syncPrint);
     document.addEventListener("visibilitychange", syncPrint);

@@ -1,5 +1,6 @@
 (() => {
   const video = document.querySelector("#order-showcase-video");
+  const stage = video.closest(".order-stage");
   const controls = document.querySelector("[data-showcase-controls]");
   const toggle = controls.querySelector("[data-video-toggle]");
   const replay = controls.querySelector("[data-video-replay]");
@@ -47,7 +48,8 @@
   }
 
   function syncViewport() {
-    if (!visible || document.hidden || (reducedMotion.matches && !manuallyStarted)) {
+    const canAutoplay = !reducedMotion.matches && stage.hasAttribute("data-showcase-ready");
+    if (!visible || document.hidden || (!manuallyStarted && !canAutoplay)) {
       if (wantsPlayback) pause();
     } else if (!manuallyPaused && !autoplayBlocked && !video.ended) {
       play();
@@ -153,6 +155,7 @@
     syncViewport();
   });
   document.addEventListener("visibilitychange", syncViewport);
+  stage.addEventListener("showcasehandoff", syncViewport);
 
   if ("IntersectionObserver" in window) {
     const approaching = new IntersectionObserver(([entry]) => {
