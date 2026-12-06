@@ -672,6 +672,28 @@ body.first-order-page {
 }
 .order-video-controls button:disabled { opacity: .6; cursor: default; }
 
+.order-video-controls [data-video-toggle] {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  padding: 0;
+}
+
+.order-video-controls [data-video-toggle]::before {
+  content: "";
+  inline-size: 12px;
+  block-size: 12px;
+  background: currentColor;
+  clip-path: polygon(16% 0, 100% 50%, 16% 100%);
+}
+
+.order-video-controls [data-video-playing]::before {
+  inline-size: 10px;
+  border-inline: 3px solid currentColor;
+  background: none;
+  clip-path: none;
+}
+
 .order-showcase {
   --order-grid-rule: 0px;
   position: relative;

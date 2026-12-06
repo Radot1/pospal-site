@@ -19,6 +19,11 @@
   let wantsPlayback = false;
   let activeChapter = chapters[0];
 
+  function showPlaybackAction(playing) {
+    toggle.toggleAttribute("data-video-playing", playing);
+    toggle.setAttribute("aria-label", playing ? "Παύση" : "Αναπαραγωγή");
+  }
+
   function prepareVideo() {
     if (video.hasAttribute("src")) return;
     video.muted = true;
@@ -30,19 +35,19 @@
     if (failed || wantsPlayback) return;
     prepareVideo();
     wantsPlayback = true;
-    toggle.textContent = "Παύση";
+    showPlaybackAction(true);
     video.play().catch(error => {
       if (error.name === "AbortError" || failed) return;
       wantsPlayback = false;
       autoplayBlocked = true;
-      toggle.textContent = "Αναπαραγωγή";
+      showPlaybackAction(false);
     });
   }
 
   function pause() {
     wantsPlayback = false;
     video.pause();
-    toggle.textContent = "Αναπαραγωγή";
+    showPlaybackAction(false);
   }
 
   function syncViewport() {
@@ -100,19 +105,19 @@
   });
   video.addEventListener("ended", () => {
     wantsPlayback = false;
-    toggle.textContent = "Αναπαραγωγή";
+    showPlaybackAction(false);
   });
   video.addEventListener("pause", () => {
     if (!video.paused || video.ended || !wantsPlayback) return;
     manuallyPaused = true;
     wantsPlayback = false;
-    toggle.textContent = "Αναπαραγωγή";
+    showPlaybackAction(false);
   });
   video.addEventListener("play", () => {
     if (video.paused) return;
     manuallyPaused = false;
     wantsPlayback = true;
-    toggle.textContent = "Παύση";
+    showPlaybackAction(true);
   });
   video.addEventListener("error", () => {
     if (!video.hasAttribute("src")) return;
