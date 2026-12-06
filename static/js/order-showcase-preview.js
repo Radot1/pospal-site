@@ -1,6 +1,5 @@
 (() => {
   const video = document.querySelector("#order-showcase-video");
-  const stage = video.closest(".order-stage");
   const controls = document.querySelector("[data-showcase-controls]");
   const toggle = controls.querySelector("[data-video-toggle]");
   const status = controls.querySelector("[data-video-status]");
@@ -9,8 +8,10 @@
     time: Number(button.dataset.videoTime),
   }));
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const startThreshold = .15;
 
   let visible = false;
+  let hasScrolled = window.scrollY > 0;
   let manuallyPaused = false;
   let manuallyStarted = false;
   let autoplayBlocked = false;
@@ -52,7 +53,7 @@
   }
 
   function syncViewport() {
-    const canAutoplay = !reducedMotion.matches && stage.hasAttribute("data-showcase-ready");
+    const canAutoplay = !reducedMotion.matches && hasScrolled;
     if (!visible || document.hidden || (!manuallyStarted && !canAutoplay)) {
       if (wantsPlayback) pause();
     } else if (!manuallyPaused && !autoplayBlocked && !video.ended) {
@@ -170,19 +171,29 @@
     syncViewport();
   });
   document.addEventListener("visibilitychange", syncViewport);
-  stage.addEventListener("showcasehandoff", syncViewport);
+
+  function armAutoplayOnScroll() {
+    if (window.scrollY <= 0) return;
+    hasScrolled = true;
+    window.removeEventListener("scroll", armAutoplayOnScroll);
+    syncViewport();
+  }
 
   if ("IntersectionObserver" in window) {
+    if (!hasScrolled) window.addEventListener("scroll", armAutoplayOnScroll, { passive: true });
+
     const approaching = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || reducedMotion.matches || failed) return;
       prepareVideo();
       approaching.disconnect();
-    }, { rootMargin: "160px 0px" });
+    }, { rootMargin: "0px 0px 320px" });
     approaching.observe(video);
 
     new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= .35;
+      // Start when enough of the frame enters view, then keep playing until it leaves.
+      if (entry.intersectionRatio >= startThreshold) visible = true;
+      else if (!entry.isIntersecting) visible = false;
       syncViewport();
-    }, { threshold: .35 }).observe(video);
+    }, { threshold: [0, startThreshold] }).observe(video);
   }
 })();
