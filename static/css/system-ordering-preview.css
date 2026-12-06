@@ -1318,27 +1318,24 @@ body.first-order-page {
 
 .order-showcase-product {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(9rem, 21%, 14rem);
+  grid-template-columns: minmax(0, 1fr) 19%;
   align-items: end;
+  gap: clamp(.625rem, 1.65vw, 1.5rem);
   margin: 0;
-  padding-block-end: 1.25rem;
 }
 
-.order-showcase-board,
+.order-showcase-desktop,
 .order-showcase-phone {
   display: block;
-  grid-row: 1;
   overflow: clip;
   border: 1px solid var(--order-stage-line);
   background: var(--order-stage-paper);
   box-shadow: 0 1rem 2.5rem rgb(17 38 26 / 14%), 0 .25rem .75rem rgb(17 38 26 / 8%);
 }
 
-.order-showcase-board {
-  grid-column: 1 / -1;
-  align-self: start;
-  inline-size: 82%;
-  border-radius: .875rem;
+.order-showcase-desktop {
+  border-radius: .875rem .875rem 0 0;
+  border-block-end: 0;
 }
 
 .order-showcase-product img {
@@ -1348,10 +1345,25 @@ body.first-order-page {
 }
 
 .order-showcase-product .order-showcase-phone {
-  grid-column: 2;
-  z-index: 1;
-  margin-block: 1.75rem -1.25rem;
+  margin-block-end: clamp(.5rem, 1.7vw, 1.5rem);
   border-radius: 1.125rem;
+}
+
+@media (min-width: 761px) {
+  .order-showcase {
+    overflow: clip;
+    padding-block-end: 0;
+  }
+
+  .order-showcase-desktop {
+    position: relative;
+    aspect-ratio: 1.92;
+  }
+
+  .order-showcase-desktop img {
+    position: absolute;
+    inset: 0 auto auto 0;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1366,29 +1378,25 @@ body.first-order-page {
     font-size: .9375rem;
     text-align: center;
   }
+
+  .order-showcase-product {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .order-showcase-desktop {
+    border-block-end: 1px solid var(--order-stage-line);
+    border-radius: .875rem;
+  }
+
+  .order-showcase-product .order-showcase-phone {
+    inline-size: min(86%, 17rem);
+    margin-block-end: 0;
+  }
 }
 
 @media (min-width: 375px) and (max-width: 760px) {
   .order-showcase-actions a { white-space: nowrap; }
-}
-
-@media (max-width: 600px) {
-  .order-showcase-product {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    padding-block-end: 0;
-  }
-
-  .order-showcase-board {
-    grid-area: 1 / 1;
-    inline-size: 100%;
-  }
-
-  .order-showcase-product .order-showcase-phone {
-    grid-area: 2 / 1;
-    inline-size: min(86%, 17rem);
-    margin-block: -.75rem 0;
-  }
 }
 
 .order-content-link {
