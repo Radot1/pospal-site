@@ -3,8 +3,6 @@
   const stage = video.closest(".order-stage");
   const controls = document.querySelector("[data-showcase-controls]");
   const toggle = controls.querySelector("[data-video-toggle]");
-  const replay = controls.querySelector("[data-video-replay]");
-  const fullscreen = controls.querySelector("[data-video-fullscreen]");
   const status = controls.querySelector("[data-video-status]");
   const chapters = [...controls.querySelectorAll("[data-video-time]")].map(button => ({
     button,
@@ -88,28 +86,6 @@
       startAt(video.ended ? 0 : undefined);
     }
   });
-  replay.addEventListener("click", () => startAt(0));
-  if (document.fullscreenEnabled || typeof video.webkitEnterFullscreen === "function") {
-    fullscreen.hidden = false;
-    fullscreen.disabled = true;
-    video.addEventListener("loadeddata", () => { fullscreen.disabled = false; });
-    fullscreen.addEventListener("click", async () => {
-      try {
-        if (document.fullscreenEnabled) {
-          video.controls = true;
-          await video.requestFullscreen();
-        } else {
-          video.webkitEnterFullscreen();
-        }
-      } catch {
-        video.controls = false;
-        status.textContent = "Η πλήρης οθόνη δεν είναι διαθέσιμη.";
-      }
-    });
-    document.addEventListener("fullscreenchange", () => {
-      video.controls = document.fullscreenElement === video;
-    });
-  }
   for (const { button, time } of chapters) {
     button.addEventListener("click", () => startAt(time));
   }
