@@ -73,7 +73,7 @@
   }
 
   function setupOrderGrid(stage) {
-    const foreground = stage.querySelector(".order-video-space, .order-dispatch-table");
+    const foreground = stage.querySelector("[data-order-grid-foreground], .order-video-space, .order-dispatch-table");
     if (localPreview) stage.setAttribute("data-local-grid-preview", "");
     const trail = stage.querySelector(".order-stage-trail");
     const cellSize = Number.parseFloat(window.getComputedStyle(trail).getPropertyValue("--order-grid-cell"));

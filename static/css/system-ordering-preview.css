@@ -1267,19 +1267,6 @@ body.first-order-page {
   object-fit: cover;
 }
 
-.order-video-kitchen {
-  position: relative;
-  background: var(--order-banner-paper);
-}
-
-.order-video-kitchen img {
-  position: absolute;
-  inset: 12% 10%;
-  width: 80%;
-  height: 76%;
-  object-fit: contain;
-}
-
 .order-showcase,
 .order-page-template {
   --order-ink: var(--order-stage-ink);
@@ -1290,7 +1277,26 @@ body.first-order-page {
   color-scheme: light;
 }
 
-.order-showcase { padding-block-start: clamp(2.75rem, 5vw, 5rem); }
+.order-showcase {
+  padding-block: clamp(3rem, 5.5vw, 5.5rem) clamp(2rem, 4vw, 4rem);
+}
+
+.first-order-page .order-showcase .order-content-heading p {
+  max-inline-size: 41rem;
+  text-wrap: pretty;
+}
+
+.order-showcase-actions { margin-block-start: .5rem; }
+
+.first-order-page .order-showcase-actions .system-download {
+  border-color: var(--order-action);
+  background: var(--order-action);
+  color: var(--order-stage-paper);
+}
+
+.first-order-page .order-showcase-actions .system-download:hover {
+  background: var(--order-primary-hover);
+}
 
 .order-content-heading {
   display: grid;
@@ -1310,15 +1316,79 @@ body.first-order-page {
   color: var(--order-muted);
 }
 
-.order-stage-figure { margin: 0; }
+.order-showcase-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(9rem, 21%, 14rem);
+  align-items: end;
+  margin: 0;
+  padding-block-end: 1.25rem;
+}
 
-.first-order-page .order-stage-figure figcaption {
-  max-width: 58rem;
-  margin: .875rem auto 0;
-  padding: 0;
-  color: var(--order-muted);
-  text-align: center;
-  font-size: 0.875rem;
+.order-showcase-board,
+.order-showcase-phone {
+  display: block;
+  grid-row: 1;
+  overflow: clip;
+  border: 1px solid var(--order-stage-line);
+  background: var(--order-stage-paper);
+  box-shadow: 0 1rem 2.5rem rgb(17 38 26 / 14%), 0 .25rem .75rem rgb(17 38 26 / 8%);
+}
+
+.order-showcase-board {
+  grid-column: 1 / -1;
+  align-self: start;
+  inline-size: 82%;
+  border-radius: .875rem;
+}
+
+.order-showcase-product img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.order-showcase-product .order-showcase-phone {
+  grid-column: 2;
+  z-index: 1;
+  margin-block: 1.75rem -1.25rem;
+  border-radius: 1.125rem;
+}
+
+@media (max-width: 760px) {
+  .order-showcase .order-showcase-actions {
+    flex-wrap: nowrap;
+    gap: .5rem;
+    inline-size: 100%;
+  }
+
+  .first-order-page .order-showcase-actions :is(.system-download, .order-guide) {
+    padding-inline: clamp(.5rem, 1.5vw, .75rem);
+    font-size: .9375rem;
+    text-align: center;
+  }
+}
+
+@media (min-width: 375px) and (max-width: 760px) {
+  .order-showcase-actions a { white-space: nowrap; }
+}
+
+@media (max-width: 600px) {
+  .order-showcase-product {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding-block-end: 0;
+  }
+
+  .order-showcase-board {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+  }
+
+  .order-showcase-product .order-showcase-phone {
+    grid-area: 2 / 1;
+    inline-size: min(86%, 17rem);
+    margin-block: -.75rem 0;
+  }
 }
 
 .order-content-link {
