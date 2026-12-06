@@ -18,6 +18,7 @@
   let pendingSeek = null;
   let wantsPlayback = false;
   let activeChapter = chapters[0];
+  let progressFrame = 0;
 
   function showPlaybackAction(playing) {
     toggle.toggleAttribute("data-video-playing", playing);
@@ -59,16 +60,35 @@
     }
   }
 
-  function highlightChapter(time) {
-    let active = chapters[0];
-    for (const chapter of chapters) {
-      if (chapter.time > time + .001) break;
-      active = chapter;
+  function showChapterProgress(time) {
+    let index = 0;
+    while (index + 1 < chapters.length && time >= chapters[index + 1].time) index++;
+    const active = chapters[index];
+    if (active !== activeChapter) {
+      activeChapter.button.removeAttribute("aria-current");
+      activeChapter.button.style.removeProperty("--order-chapter-progress");
+      active.button.setAttribute("aria-current", "true");
+      activeChapter = active;
     }
-    if (active === activeChapter) return;
-    activeChapter.button.removeAttribute("aria-current");
-    active.button.setAttribute("aria-current", "true");
-    activeChapter = active;
+
+    const end = chapters[index + 1]?.time ?? video.duration;
+    const progress = end > active.time ? Math.min(1, Math.max(0, (time - active.time) / (end - active.time))) : 0;
+    active.button.style.setProperty("--order-chapter-progress", progress.toFixed(4));
+  }
+
+  function updateChapterProgress() {
+    if (pendingSeek === null) showChapterProgress(video.currentTime);
+  }
+
+  function animateChapterProgress() {
+    updateChapterProgress();
+    progressFrame = requestAnimationFrame(animateChapterProgress);
+  }
+
+  function stopChapterProgress() {
+    cancelAnimationFrame(progressFrame);
+    progressFrame = 0;
+    updateChapterProgress();
   }
 
   function startAt(time) {
@@ -78,7 +98,7 @@
     if (time !== undefined) {
       if (video.readyState >= 1) video.currentTime = time;
       else pendingSeek = time;
-      highlightChapter(time);
+      showChapterProgress(time);
     }
     play();
   }
@@ -100,14 +120,19 @@
     video.currentTime = pendingSeek;
     pendingSeek = null;
   });
-  video.addEventListener("timeupdate", () => {
-    if (pendingSeek === null) highlightChapter(video.currentTime);
+  video.addEventListener("timeupdate", updateChapterProgress);
+  video.addEventListener("durationchange", updateChapterProgress);
+  video.addEventListener("waiting", stopChapterProgress);
+  video.addEventListener("playing", () => {
+    if (!progressFrame && !reducedMotion.matches) animateChapterProgress();
   });
   video.addEventListener("ended", () => {
+    stopChapterProgress();
     wantsPlayback = false;
     showPlaybackAction(false);
   });
   video.addEventListener("pause", () => {
+    stopChapterProgress();
     if (!video.paused || video.ended || !wantsPlayback) return;
     manuallyPaused = true;
     wantsPlayback = false;
@@ -121,6 +146,7 @@
   });
   video.addEventListener("error", () => {
     if (!video.hasAttribute("src")) return;
+    stopChapterProgress();
     failed = true;
     pause();
     video.removeAttribute("src");
@@ -132,7 +158,10 @@
 
   for (const group of controls.querySelectorAll("[role='group']")) group.hidden = false;
   reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) manuallyStarted = false;
+    if (reducedMotion.matches) {
+      manuallyStarted = false;
+      stopChapterProgress();
+    }
     syncViewport();
   });
   document.addEventListener("visibilitychange", syncViewport);

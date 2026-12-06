@@ -661,10 +661,22 @@ body.first-order-page {
 }
 
 .order-video-controls button:not(:disabled):hover { background: var(--order-guide-hover); }
-.order-video-controls button[aria-current="true"]:not(:disabled) {
-  background: var(--order-trace);
-  border-color: var(--order-trace);
-  color: var(--order-trace-ink);
+.order-video-chapters button[aria-current="true"]:not(:disabled) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: var(--order-action);
+  background: var(--order-grid-ground);
+  color: var(--order-stage-ink);
+}
+.order-video-chapters [aria-current="true"]:not(:disabled)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: color-mix(in srgb, var(--order-accent) 42%, var(--order-stage-paper));
+  transform: scaleX(var(--order-chapter-progress, 0));
+  transform-origin: left center;
 }
 .order-video-controls button:focus-visible {
   outline: 2px solid var(--order-focus);
