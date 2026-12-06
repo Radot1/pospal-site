@@ -401,7 +401,7 @@ body.first-order-page {
   .order-stage {
     position: relative;
     isolation: isolate;
-    padding-block: 2.25rem;
+    padding-block: clamp(2.5rem, 3vw, 3.5rem);
     border-top: 0;
     background: var(--order-divider) top / 100% var(--order-grid-rule) no-repeat var(--order-grid-ground);
   }
@@ -614,6 +614,13 @@ body.first-order-page {
 
 .order-video-hero {
   position: relative;
+}
+
+@media (min-width: 761px) {
+  .order-video-hero {
+    /* Keep room for the receipt lanes on smaller desktop screens. */
+    width: min(100%, 66rem, max(58rem, calc(100% - 15rem)));
+  }
 }
 
 .order-video-hero video {
