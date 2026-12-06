@@ -112,6 +112,11 @@
     }
   });
   for (const { button, time } of chapters) {
+    const fill = document.createElement("span");
+    fill.className = "order-video-chapter-fill";
+    fill.setAttribute("aria-hidden", "true");
+    fill.textContent = button.textContent;
+    button.append(fill);
     button.addEventListener("click", () => startAt(time));
   }
 
