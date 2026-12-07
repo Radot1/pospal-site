@@ -675,6 +675,19 @@
     document.querySelectorAll("[data-order-reveal]").forEach(panel => reveal.observe(panel));
   }
 
+  const offlineIllustration = document.querySelector(".order-offline-illustration");
+  if (offlineIllustration && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const visibleRatio = 0.45;
+    const offlineObserver = new IntersectionObserver(([entry], observer) => {
+      if (entry.intersectionRatio < visibleRatio) return;
+      offlineIllustration.dataset.offlineMotion = "played";
+      observer.disconnect();
+    }, { threshold: visibleRatio });
+
+    offlineIllustration.dataset.offlineMotion = "ready";
+    offlineObserver.observe(offlineIllustration);
+  }
+
   const copy = document.querySelector("[data-copy-download]");
   const download = document.querySelector("[data-download-url]");
   const copyStatus = document.querySelector("[data-copy-status]");
