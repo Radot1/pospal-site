@@ -688,6 +688,19 @@
     offlineObserver.observe(offlineIllustration);
   }
 
+  const modeIllustration = document.querySelector(".order-mode-illustration");
+  if (modeIllustration && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const visibleRatio = 0.45;
+    const modeObserver = new IntersectionObserver(([entry], observer) => {
+      if (entry.intersectionRatio < visibleRatio) return;
+      modeIllustration.dataset.modeMotion = "played";
+      observer.disconnect();
+    }, { threshold: visibleRatio });
+
+    modeIllustration.dataset.modeMotion = "ready";
+    modeObserver.observe(modeIllustration);
+  }
+
   const copy = document.querySelector("[data-copy-download]");
   const download = document.querySelector("[data-download-url]");
   const copyStatus = document.querySelector("[data-copy-status]");

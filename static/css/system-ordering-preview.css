@@ -1709,6 +1709,90 @@ body.first-order-page {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.order-mode-illustration {
+  gap: .75rem;
+  color: var(--order-stage-ink);
+  text-align: center;
+}
+
+.order-mode-options {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--order-template-line);
+  border-radius: .375rem;
+}
+
+.order-mode-options::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 50%;
+  border: 1px solid var(--order-action);
+  border-radius: .375rem;
+  background: #eaf5ed;
+  content: "";
+}
+
+.order-mode-option {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: .25rem;
+  padding: .5rem .25rem;
+  font-size: .8125rem;
+  line-height: 1.2;
+}
+
+.order-mode-option svg {
+  width: 3rem;
+  color: var(--order-action);
+}
+
+.order-mode-option span {
+  color: var(--order-stage-muted);
+  font-size: .75rem;
+}
+
+.order-mode-subscription {
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.order-mode-cursor { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-mode-motion="ready"] .order-mode-options::before {
+    transform: translateX(-100%);
+  }
+
+  [data-mode-motion="played"] .order-mode-options::before {
+    animation: order-mode-select 780ms ease-in-out both;
+  }
+
+  [data-mode-motion="played"] .order-mode-cursor {
+    position: absolute;
+    inset: 37% .375rem auto auto;
+    display: block;
+    width: 1rem;
+    transform-origin: 12% 9%;
+    animation: order-mode-click 780ms ease-out both;
+  }
+
+  @keyframes order-mode-select {
+    0%, 45% { transform: translateX(-100%); }
+    80%, 100% { transform: translateX(0); }
+  }
+
+  @keyframes order-mode-click {
+    0% { opacity: 0; transform: translate(10px, 12px); }
+    35% { opacity: 1; transform: translate(0, 0); }
+    46% { opacity: 1; transform: scale(.8); }
+    65% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+  }
+}
+
 .order-offline-illustration {
   --order-offline-red: #b94137;
   position: relative;

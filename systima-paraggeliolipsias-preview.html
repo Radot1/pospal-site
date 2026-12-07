@@ -32,9 +32,9 @@
   <meta property="article:modified_time" content="2026-11-12">
   <link rel="stylesheet" href="/static/css/article-navigation.css?v=20261111">
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
-  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=print-split-stations">
+  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=service-modes">
   <script defer src="/static/js/order-showcase-preview.js?v=scroll-autoplay"></script>
-  <script defer src="/static/js/system-ordering-preview.js?v=offline-motion"></script>
+  <script defer src="/static/js/system-ordering-preview.js?v=service-modes"></script>
 </head>
 <body class="pda-acquisition-page pda-editorial-page first-order-page">
   <a class="pda-skip" href="#main-content">Μετάβαση στο περιεχόμενο</a>
@@ -358,17 +358,32 @@
                     <a class="order-content-link" href="/guides/printer-setup/">Δες πώς ρυθμίζεις την εκτύπωση παραγγελιών</a>
                   </div>
                 </article>
-                <article class="order-template-module order-feature-card">
-                  <div class="order-template-media order-feature-stage">
-                    <div class="order-feature-panel">
-                      <figure>
-                        <img src="/static/img/ordering-features-simple.webp?v=closeup" alt="Η Απλή λειτουργία του POSPal σε υπολογιστή με ανοιχτή παραγγελία πάγκου." width="571" height="434" loading="lazy" decoding="async">
-                        <figcaption>Απλή λειτουργία</figcaption>
-                      </figure>
-                      <figure>
-                        <img src="/static/img/ordering-features-tables.webp?v=feature-panels" alt="Η Λειτουργία τραπεζιών του POSPal με ανοιχτά και διαθέσιμα τραπέζια." width="546" height="164" loading="lazy" decoding="async">
-                        <figcaption>Λειτουργία τραπεζιών</figcaption>
-                      </figure>
+                <article class="order-template-module order-feature-card" id="service-modes">
+                  <div class="order-template-media order-feature-stage order-illustration-stage">
+                    <div class="order-illustration-card order-mode-illustration" role="img" aria-label="Απλή λειτουργία για πάγκο χωρίς τραπέζια ή Λειτουργία τραπεζιών. Αλλάζεις λειτουργία στην ίδια συνδρομή.">
+                      <div class="order-mode-options" aria-hidden="true">
+                        <div class="order-mode-option">
+                          <svg viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 19v21h36V19M8 19l5-9h30l5 9H8Zm2 9h36m-28 0v12m20-12v12m-14-12v-5h8v5"/>
+                          </svg>
+                          <strong>Απλή λειτουργία</strong>
+                          <span>Χωρίς τραπέζια</span>
+                        </div>
+                        <div class="order-mode-option">
+                          <svg viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="11" y="7" width="14" height="14" rx="3"/><rect x="31" y="7" width="14" height="14" rx="3"/>
+                            <rect x="11" y="27" width="14" height="14" rx="3"/><rect x="31" y="27" width="14" height="14" rx="3"/>
+                            <g fill="currentColor" stroke="none" font-size="9" text-anchor="middle">
+                              <text x="18" y="17">1</text><text x="38" y="17">2</text><text x="18" y="37">3</text><text x="38" y="37">4</text>
+                            </g>
+                          </svg>
+                          <strong>Λειτουργία τραπεζιών</strong>
+                        </div>
+                        <svg class="order-mode-cursor" viewBox="0 0 18 22" aria-hidden="true">
+                          <path d="M2 2v16l4-4 3 6 3-1-3-6h6Z" fill="white" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                      <span class="order-mode-subscription" aria-hidden="true">Ίδια συνδρομή</span>
                     </div>
                   </div>
                   <div class="order-feature-copy">
