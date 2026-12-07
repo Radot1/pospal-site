@@ -1581,6 +1581,92 @@ body.first-order-page {
   .first-order-page .order-template-modules .order-content-link:hover { background: var(--order-guide-hover); }
 }
 
+.order-product-features .order-template-media {
+  height: auto;
+  min-width: 0;
+  aspect-ratio: auto;
+  padding: clamp(.625rem, 1.4vw, 1.25rem);
+}
+
+.order-product-features :is(.order-feature-pair, .order-feature-print) {
+  display: grid;
+  gap: clamp(.625rem, 1.6vw, 1.125rem);
+}
+
+.order-product-features .order-feature-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  justify-items: stretch;
+}
+
+.order-product-features .order-feature-print { grid-template-columns: minmax(0, 1fr); }
+
+.order-product-features .order-feature-qr {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.order-product-features .order-template-media img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--order-template-line);
+  border-radius: calc(var(--order-radius) / 2);
+  background: var(--order-stage-paper);
+}
+
+.order-product-features .order-feature-single img { width: min(57%, 14.5rem); }
+
+.order-product-features .order-feature-pair figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.order-product-features .order-feature-pair figcaption {
+  margin-top: .5rem;
+  color: var(--order-stage-muted);
+  font-size: .8125rem;
+}
+
+.order-feature-offer {
+  display: grid;
+  justify-items: center;
+  gap: .75rem;
+  margin: 0 auto;
+  padding: var(--order-template-heading-room) var(--order-gutter);
+  border-block-start: 1px solid var(--order-grid-line);
+  text-align: center;
+}
+
+.first-order-page .order-feature-offer p { max-width: 44rem; margin: 0; }
+.order-feature-price { white-space: nowrap; }
+.order-feature-offer .system-download { margin-block-start: .5rem; }
+
+@media (max-width: 760px) {
+  .order-product-features :is(.order-feature-qr, .order-feature-modes) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .order-product-features .order-feature-qr figure:last-child {
+    width: min(75%, 15rem);
+    justify-self: center;
+  }
+}
+
+@media (min-width: 761px) {
+  .order-product-features .order-template-spotlights .order-template-media {
+    min-height: clamp(16rem, 29vw, 24rem);
+    align-content: center;
+  }
+
+  .order-product-features .order-template-modules .order-template-grid > .order-feature-wide {
+    grid-column: 1 / -1;
+    border-block-start: 1px solid var(--order-grid-line);
+    border-inline-start: 0;
+  }
+}
+
 .first-order-page .order-page-template h3 {
   font-size: clamp(1.15rem, 2vw, 1.45rem);
   text-wrap: pretty;
