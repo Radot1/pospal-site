@@ -32,7 +32,7 @@
   <meta property="article:modified_time" content="2026-11-12">
   <link rel="stylesheet" href="/static/css/article-navigation.css?v=20261111">
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
-  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=print-split">
+  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=print-split-stations">
   <script defer src="/static/js/order-showcase-preview.js?v=scroll-autoplay"></script>
   <script defer src="/static/js/system-ordering-preview.js?v=offline-motion"></script>
 </head>
@@ -329,12 +329,27 @@
                 </article>
                 <article class="order-template-module order-feature-card" id="print-routing">
                   <div class="order-template-media order-feature-stage order-illustration-stage">
-                    <div class="order-illustration-card order-print-split" role="img" aria-label="Μία παραγγελία χωρίζεται σε δύο, για το μπαρ και την κουζίνα.">
-                      <strong aria-hidden="true">Παραγγελία</strong>
-                      <svg aria-hidden="true" viewBox="0 0 208 80" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M104 4c1 10 0 18 0 25m0 0c-2 23-45 16-52 45m52-45c3 23 43 15 52 45M48 66l4 8 8-5m88 0 8 5 4-9"/>
+                    <div class="order-illustration-card order-print-split" role="img" aria-label="Μία παραγγελία με έναν καφέ και ένα σάντουιτς χωρίζεται στα δύο. Ο καφές εκτυπώνεται στον θερμικό εκτυπωτή του μπαρ και το σάντουιτς στον θερμικό εκτυπωτή της κουζίνας.">
+                      <div class="order-print-items" aria-hidden="true">
+                        <strong>Παραγγελία</strong>
+                        <span>1 καφές · 1 σάντουιτς</span>
+                      </div>
+                      <svg aria-hidden="true" viewBox="0 0 208 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <defs>
+                          <g id="order-thermal-printer" stroke="currentColor" stroke-width="1.75">
+                            <rect x="-18" y="6" width="36" height="19" rx="3"/>
+                            <path fill="var(--order-stage-paper)" d="M-9 12V0l3 2 3-2 3 2 3-2 3 2 3-2v12Z"/>
+                            <path d="M-13 12h26m-26 7h3"/>
+                          </g>
+                        </defs>
+                        <path class="order-print-fork" stroke="currentColor" stroke-width="2" d="M104 4c1 7 0 12 0 17m0 0c-2 20-45 12-52 41m52-41c3 20 43 11 52 41M48 54l4 8 8-5m88 0 8 5 4-9"/>
+                        <use href="#order-thermal-printer" x="52" y="69"/>
+                        <use href="#order-thermal-printer" x="156" y="69"/>
                       </svg>
-                      <div class="order-print-destinations" aria-hidden="true"><span>Μπαρ</span><span>Κουζίνα</span></div>
+                      <div class="order-print-destinations" aria-hidden="true">
+                        <div class="order-print-items"><strong>Μπαρ</strong><span>1 καφές</span></div>
+                        <div class="order-print-items"><strong>Κουζίνα</strong><span>1 σάντουιτς</span></div>
+                      </div>
                     </div>
                   </div>
                   <div class="order-feature-copy">

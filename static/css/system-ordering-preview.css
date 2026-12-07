@@ -1687,7 +1687,21 @@ body.first-order-page {
 .order-print-split svg {
   display: block;
   width: 100%;
+}
+
+.order-print-fork {
   color: var(--order-action);
+}
+
+.order-print-items {
+  display: grid;
+  gap: .125rem;
+  line-height: 1.25;
+}
+
+.order-print-items span {
+  color: var(--order-stage-muted);
+  font-size: .8125rem;
 }
 
 .order-print-destinations {
