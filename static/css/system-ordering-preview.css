@@ -1678,67 +1678,59 @@ body.first-order-page {
 }
 
 .order-print-illustration {
-  --order-print-line: var(--order-action);
-  justify-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  padding-block: 1.5rem;
   color: var(--order-stage-ink);
   line-height: 1.25;
 }
 
-.order-print-table {
-  padding: .5rem .875rem;
-  border: 1px solid var(--order-template-line);
-  border-radius: .375rem;
-  color: var(--order-action);
-  font-size: .9375rem;
-}
-
-.order-print-tickets {
-  position: relative;
+.order-print-station {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .5rem;
-  width: 100%;
-  padding-block-start: 1.75rem;
-}
-
-.order-print-tickets::before {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 2px;
-  height: .75rem;
-  margin-inline: auto;
-  background: var(--order-print-line);
-  content: "";
-}
-
-.order-print-tickets::after {
-  position: absolute;
-  inset: .75rem calc(25% - .125rem) auto;
-  height: 1rem;
-  border: 2px solid var(--order-print-line);
-  border-block-end: 0;
-  border-radius: .375rem .375rem 0 0;
-  content: "";
-}
-
-.order-print-ticket {
-  display: grid;
-  align-content: start;
-  padding: .5rem;
-  border: 1px solid var(--order-template-line);
-  border-radius: .25rem;
+  justify-items: center;
+  gap: .25rem;
   text-align: center;
 }
 
-.order-print-ticket strong {
-  padding-block-end: .375rem;
-  border-block-end: 1px dashed var(--order-template-line);
-  font-size: .875rem;
+.order-print-station + .order-print-station {
+  border-inline-start: 1px solid var(--order-template-line);
 }
 
-.order-print-ticket span {
-  margin-block-start: .375rem;
-  font-size: clamp(.75rem, 5.5cqi, .875rem);
+.order-print-station > span:last-child {
+  color: var(--order-stage-muted);
+  font-size: .8125rem;
+}
+
+.order-print-symbol {
+  position: relative;
+  width: 3.25rem;
+  height: 1.5rem;
+  margin-block: .75rem .375rem;
+  border: 2px solid currentColor;
+  border-radius: .375rem;
+  background: linear-gradient(currentColor, currentColor) center 65% / 52% 2px no-repeat;
+}
+
+.order-print-symbol::before,
+.order-print-symbol::after {
+  position: absolute;
+  content: "";
+}
+
+.order-print-symbol::before {
+  inset: -.75rem .5rem auto;
+  height: .75rem;
+  border: 2px solid currentColor;
+  border-block-end: 0;
+  border-radius: .25rem .25rem 0 0;
+}
+
+.order-print-symbol::after {
+  inset: .25rem .3rem auto auto;
+  width: .25rem;
+  height: .25rem;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .order-offline-illustration {
