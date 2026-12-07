@@ -2019,6 +2019,13 @@ body.first-order-page {
 
 .order-comparison .order-content-heading { margin-block-end: 1.75rem; }
 
+.first-order-page .order-comparison-hint {
+  display: none;
+  margin: 0 0 .5rem;
+  color: var(--order-muted);
+  font-size: .875rem;
+}
+
 .order-comparison-scroll {
   overflow-x: auto;
   border: 1px solid var(--order-template-line);
@@ -2032,14 +2039,17 @@ body.first-order-page {
 
 .order-comparison-table {
   width: 100%;
-  min-width: 39rem;
-  border-collapse: collapse;
+  min-width: 40rem;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
   color: var(--order-stage-ink);
+  font-size: .9375rem;
+  line-height: 1.45;
   text-align: start;
 }
 
 .order-comparison-table :is(th, td) {
-  width: 25%;
   padding: .875rem clamp(.75rem, 2vw, 1.5rem);
   border-inline-end: 1px solid var(--order-grid-line);
   text-align: start;
@@ -2049,8 +2059,22 @@ body.first-order-page {
 .order-comparison-table tr > :last-child { border-inline-end: 0; }
 .order-comparison-table thead { background: var(--order-template-band); }
 .order-comparison-table thead th { vertical-align: middle; }
-.order-comparison-table tbody tr { border-block-start: 1px solid var(--order-grid-line); }
+.order-comparison-table thead th:first-child { width: 18%; }
+.order-comparison-table tbody tr > * { border-block-start: 1px solid var(--order-grid-line); }
 .order-comparison-table tbody th { background: var(--order-template-paper); }
+.order-comparison-table tbody td:nth-child(2) { background: var(--order-grid-ground); }
+
+@media (max-width: 700px) {
+  .first-order-page .order-comparison-hint { display: block; }
+
+  .order-comparison-table tr > :first-child {
+    position: sticky;
+    z-index: 1;
+    inset-inline-start: 0;
+  }
+
+  .order-comparison-table thead th:first-child { background: var(--order-template-band); }
+}
 
 .order-comparison-brand {
   display: flex;
@@ -2063,6 +2087,15 @@ body.first-order-page {
   width: 2.75rem;
   height: 2rem;
   object-fit: contain;
+}
+
+.order-comparison-fit {
+  display: grid;
+  gap: .5rem;
+  margin: 1rem 0 0;
+  padding-inline-start: 1.25rem;
+  color: var(--order-stage-ink);
+  font-size: .9375rem;
 }
 
 .first-order-page .order-comparison-sources {

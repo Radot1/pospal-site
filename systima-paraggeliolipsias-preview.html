@@ -32,7 +32,7 @@
   <meta property="article:modified_time" content="2026-11-12">
   <link rel="stylesheet" href="/static/css/article-navigation.css?v=20261111">
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
-  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=grid-trails">
+  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=verified-comparison">
   <script defer src="/static/js/order-showcase-preview.js?v=scroll-autoplay"></script>
   <script defer src="/static/js/system-ordering-preview.js?v=grid-trails"></script>
 </head>
@@ -454,10 +454,11 @@
         <section class="order-template-band order-comparison" id="comparison" aria-labelledby="order-comparison-title">
           <div class="order-shell">
             <header class="order-content-heading order-content-heading-left">
-              <h2 id="order-comparison-title">Σύγκρινε πώς θα δουλεύεις στη βάρδια</h2>
-              <p id="order-comparison-note">Σύγκριση από το POSPal. Οι δυνατότητες μπορεί να εξαρτώνται από το πακέτο και τον εξοπλισμό.</p>
+              <h2 id="order-comparison-title">Σύγκρινε τα συστήματα παραγγελιοληψίας στην πράξη.</h2>
+              <p>Δες τι προσφέρει κάθε σύστημα και πώς λειτουργεί στην καθημερινότητα της επιχείρησής σου.</p>
             </header>
-            <div class="order-comparison-scroll" role="region" aria-labelledby="order-comparison-title" tabindex="0">
+            <p class="order-comparison-hint" id="order-comparison-hint">Σύρε τον πίνακα προς τα πλάγια για να δεις όλες τις στήλες.</p>
+            <div class="order-comparison-scroll" role="region" aria-labelledby="order-comparison-title" aria-describedby="order-comparison-hint" tabindex="0">
               <table class="order-comparison-table" aria-labelledby="order-comparison-title" aria-describedby="order-comparison-note">
                 <thead>
                   <tr>
@@ -468,15 +469,80 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">Πού τρέχει το σύστημα</th><td>Σε υπολογιστή Windows x64 στο κατάστημα</td><td>Στο cloud, μέσω του Butler Panel</td><td>Σε τοπικό δίκτυο, στο cloud ή υβριδικά</td></tr>
-                  <tr><th scope="row">Κινητό για το προσωπικό</th><td>Browser στο τοπικό δίκτυο</td><td>Browser ή εφαρμογή για Android και iOS</td><td>Εφαρμογή για Android και iOS</td></tr>
-                  <tr><th scope="row">Πώς φτάνει στην κουζίνα</th><td>Οθόνη κουζίνας ή εκτύπωση δελτίου</td><td>Οθόνη Butler KDS ή εκτύπωση δελτίου</td><td>Εκτύπωση στα σημεία παρασκευής</td></tr>
-                  <tr><th scope="row">Τι κάνει ο πελάτης με το QR</th><td>Βλέπει το ψηφιακό μενού</td><td>Βλέπει το μενού και μπορεί να παραγγείλει και να πληρώσει</td><td>Βλέπει το μενού και μπορεί να παραγγείλει μέσω Easy Orders</td></tr>
-                  <tr><th scope="row">Έκδοση φορολογικών αποδείξεων</th><td>Συνεχίζεις να τις εκδίδεις από το σύστημα που ήδη χρησιμοποιείς</td><td>Ηλεκτρονική έκδοση από το Butler Panel</td><td>Μέσω συμβατής ταμειακής, ΦΗΜΑΣ ή παρόχου myDATA</td></tr>
+                  <tr>
+                    <th scope="row">Πού λειτουργεί</th>
+                    <td>Σε υπολογιστή Windows x64 στο κατάστημα.</td>
+                    <td>Στο cloud. Για δικτυακές εκτυπώσεις χρησιμοποιεί τοπικό Butler Connect Hub.</td>
+                    <td>Σε τοπικό δίκτυο, στο cloud ή σε συνδυασμό των δύο. Υπάρχει και έκδοση με κεντρική συσκευή Android.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Κινητά προσωπικού</th>
+                    <td>Σε συμβατό κινητό ή tablet, από τον browser μέσω του τοπικού δικτύου.</td>
+                    <td>Μέσω Butler Panel στον browser ή στην εφαρμογή Android και iOS. Η παραγγελιοληψία σε τραπέζια περιλαμβάνεται στα POS και Enterprise.</td>
+                    <td>Με την εφαρμογή Mobile Anima Menu σε Android ή iOS.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Αν πέσει το ίντερνετ</th>
+                    <td>Συνεχίζεις μέσω τοπικού Wi-Fi. Αν το κινητό χάσει και τον υπολογιστή, κρατά παραγγελίες και υποστηριζόμενες καταχωρίσεις πληρωμών για συγχρονισμό.</td>
+                    <td>Το Hub εκτυπώνει εκκρεμή δελτία μετά την επανασύνδεση. Η καταχώριση νέων παραγγελιών χωρίς ίντερνετ δεν τεκμηριώνεται δημόσια.</td>
+                    <td>Η παραγγελιοληψία συνεχίζεται μέσω του τοπικού Wi-Fi, εφόσον λειτουργεί. Η συμπεριφορά φορητής συσκευής εκτός δικτύου δεν τεκμηριώνεται δημόσια.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Μπαρ και κουζίνα</th>
+                    <td>Οθόνη κουζίνας και εκτύπωση ανά κατηγορία σε διαφορετικούς συμβατούς εκτυπωτές Windows.</td>
+                    <td>Δελτία στους εκτυπωτές των πόστων ή οθόνη κουζίνας Butler KDS, ανά πακέτο.</td>
+                    <td>Κατανομή παραγγελίας σε διαφορετικούς τοπικούς ή απομακρυσμένους εκτυπωτές.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Κατάλογος QR</th>
+                    <td>Φιλοξενία, λογότυπο και χρώματα στη συνδρομή. Ενημερώνεις το μενού με το ίδιο QR.</td>
+                    <td>Ψηφιακή βιτρίνα με φιλοξενούμενο κατάλογο, φωτογραφίες και επεξεργασία από το Butler Panel.</td>
+                    <td>Κατάλογος με φωτογραφίες και περιγραφές. Η φιλοξενία περιλαμβάνεται στο ξεχωριστό πακέτο Easy Orders.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Παραγγελία και πληρωμή από QR</th>
+                    <td>Προβολή καταλόγου. Η ομάδα παίρνει την παραγγελία και χρησιμοποιεί το δικό της τερματικό για κάρτες.</td>
+                    <td>Ο πελάτης μπορεί να παραγγείλει και να προπληρώσει με κάρτα. Για την προπληρωμή απαιτείται Viva.com.</td>
+                    <td>Ο πελάτης μπορεί να παραγγείλει και να πληρώσει με κάρτα μέσω Easy Orders.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Αποδείξεις και τιμολόγια</th>
+                    <td>Τα εκδίδεις από το φορολογικό σύστημα που ήδη χρησιμοποιείς.</td>
+                    <td>Έκδοση από το Butler Panel με ρύθμιση ηλεκτρονικής τιμολόγησης.</td>
+                    <td>Έκδοση μέσω διασύνδεσης με συμβατή ταμειακή, ΦΗΜΑΣ ή πάροχο myDATA.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Χρέωση συσκευών</th>
+                    <td>Χωρίς επιπλέον χρέωση ανά συμβατό κινητό ή tablet.</td>
+                    <td>Ο δημόσιος τιμοκατάλογος δεν διευκρινίζει πόσες συσκευές περιλαμβάνονται ή αν χρεώνονται χωριστά.</td>
+                    <td>Μία συσκευή στο βασικό εξάμηνο. Απεριόριστες με ενιαία χρέωση +40&nbsp;€ ανά εξάμηνο.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Εγκατάσταση</th>
+                    <td>Άμεση λήψη για Windows. Το εγκαθιστάς με τους οδηγούς του POSPal.</td>
+                    <td>Ρύθμιση λογαριασμού στο Butler Panel. Διατίθενται υπηρεσίες εγκατάστασης και εκπαίδευσης.</td>
+                    <td>Η Poseidon προσφέρει ρύθμιση, εγκατάσταση και εκπαίδευση. Διατίθεται και απομακρυσμένο στήσιμο.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Συνδρομή</th>
+                    <td><strong>23,90&nbsp;€ / μήνα, τελική τιμή.</strong> 30 ημέρες δωρεάν, χωρίς λογαριασμό ή κάρτα. Το QR μενού περιλαμβάνεται.</td>
+                    <td><strong>Butler POS με τραπέζια από 58&nbsp;€ / μήνα + ΦΠΑ.</strong> Η ψηφιακή βιτρίνα έχει ξεχωριστά πακέτα. Ο εξοπλισμός και οι πρόσθετες υπηρεσίες εξαρτώνται από την επιλογή.</td>
+                    <td><strong>120&nbsp;€ / 6 μήνες + ΦΠΑ για μία συσκευή.</strong> Διαφημίζεται και μηνιαίο συμβόλαιο από 30&nbsp;€. Easy Orders και διασυνδέσεις τιμολογούνται ξεχωριστά.</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
-            <p class="order-comparison-sources">Πηγές που ελέγχθηκαν στις <time datetime="2026-12-03">3/12/2026</time>: <a href="/">POSPal</a>, <a href="https://www.butler.gr/">Butler</a>, <a href="https://help.butler.gr/en/articles/9826843-how-do-i-record-an-order-from-the-point-of-sale">Κέντρο βοήθειας Butler</a>, <a href="https://www.animamenu.gr/">Anima Menu</a>.</p>
+            <ul class="order-comparison-fit">
+              <li><strong>POSPal.</strong> Για παραγγελίες από την ομάδα, τοπική λειτουργία και εγκατάσταση με τους οδηγούς. Κρατάς το φορολογικό σύστημα που ήδη έχεις.</li>
+              <li><strong>Butler.</strong> Για διαχείριση στο cloud και ψηφιακή βιτρίνα όπου οι πελάτες μπορούν να παραγγείλουν και να πληρώσουν.</li>
+              <li><strong>Anima Menu.</strong> Για σάλα, πακέτο και διανομή, με επιλογές διασύνδεσης με ταμειακό εξοπλισμό, myDATA και πλατφόρμες παραγγελιών.</li>
+            </ul>
+            <p class="order-comparison-sources" id="order-comparison-note">Η σύγκριση έγινε από το POSPal με βάση δημόσιες πληροφορίες, που ελέγχθηκαν στις <time datetime="2026-12-07">7 Δεκεμβρίου 2026</time>. Οι δυνατότητες και οι χρεώσεις εξαρτώνται από το πακέτο και τον εξοπλισμό.</p>
+            <p class="order-comparison-sources">Πηγές<br>
+              <a href="/times.html">Τιμές POSPal</a> · <a href="/guides/qr-menu/">QR μενού POSPal</a> · <a href="/paraggeliolipsia-xoris-wifi.html">Παραγγελίες POSPal χωρίς Wi-Fi</a><br>
+              <a href="https://www.butler.gr/el-GR/services/pos">Πακέτα Butler POS</a> · <a href="https://www.butler.gr/el-GR/services/butler">Ψηφιακή βιτρίνα Butler</a> · <a href="https://www.butler.gr/el-GR/services/invoicing">Τιμολόγηση Butler</a> · <a href="https://help.butler.gr/en/articles/9752264-access-to-butler-panel">Πρόσβαση στο Butler Panel</a> · <a href="https://help.butler.gr/en/articles/10104908-the-system-stopped-printing-orders-and-receipts-what-should-i-do">Εκτυπώσεις Butler</a><br>
+              <a href="https://www.animamenu.gr/#faqSection">Δυνατότητες και FAQ Anima Menu</a> · <a href="https://www.animamenu.gr/allOffers.html">Πακέτα Anima Menu</a> · <a href="https://www.poseidon.gr/easyorders.htm">Easy Orders</a>.
+            </p>
           </div>
         </section>
 
