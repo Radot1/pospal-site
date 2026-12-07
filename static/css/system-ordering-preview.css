@@ -1605,6 +1605,17 @@ body.first-order-page {
   box-shadow: -3px 4px 0 var(--order-feature-accent);
 }
 
+.order-product-features .order-feature-stage-pda {
+  align-content: start;
+  padding: 0;
+  border-inline-start: 2px solid var(--order-feature-accent);
+}
+
+.order-feature-stage-pda img {
+  position: static;
+  height: auto;
+}
+
 .order-feature-panel > :is(img, figure, .order-feature-pair) { min-width: 0; }
 
 .order-feature-pair {
@@ -1795,7 +1806,7 @@ body.first-order-page {
 .order-feature-offer .system-download { margin-block-start: .5rem; }
 
 @media (min-width: 761px) {
-  .order-product-features .order-feature-card {
+  .order-template-modules .order-feature-card {
     display: grid;
     grid-row: span 2;
     grid-template-rows: subgrid;
