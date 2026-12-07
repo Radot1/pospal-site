@@ -1677,26 +1677,22 @@ body.first-order-page {
   font-size: clamp(1.25rem, 11cqi, 2.25rem);
 }
 
-.order-print-worktops {
-  margin: 0;
-  padding: 0;
+.order-print-split {
+  gap: .375rem;
+  padding-block: 1.25rem;
+  color: var(--order-stage-ink);
   text-align: center;
 }
 
-.order-print-worktops img {
-  position: static;
-  height: auto;
+.order-print-split svg {
+  display: block;
+  width: 100%;
+  color: var(--order-action);
 }
 
-.order-print-worktops > strong,
-.order-print-worktops figcaption {
-  padding-block: .5rem;
-  font-size: .875rem;
-}
-
-.order-print-worktops figcaption {
+.order-print-destinations {
   display: grid;
-  grid-template-columns: 47fr 53fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .order-offline-illustration {

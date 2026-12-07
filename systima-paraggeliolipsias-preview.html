@@ -32,7 +32,7 @@
   <meta property="article:modified_time" content="2026-11-12">
   <link rel="stylesheet" href="/static/css/article-navigation.css?v=20261111">
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
-  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=print-worktops">
+  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=print-split">
   <script defer src="/static/js/order-showcase-preview.js?v=scroll-autoplay"></script>
   <script defer src="/static/js/system-ordering-preview.js?v=offline-motion"></script>
 </head>
@@ -329,11 +329,13 @@
                 </article>
                 <article class="order-template-module order-feature-card" id="print-routing">
                   <div class="order-template-media order-feature-stage order-illustration-stage">
-                    <figure class="order-illustration-card order-print-worktops">
-                      <strong>Τραπέζι 5</strong>
-                      <img src="/static/img/ordering-print-worktops.webp" alt="Φρέντο εσπρέσο στον πάγκο του μπαρ και τοστ στον πάγκο της κουζίνας." width="960" height="640" loading="lazy" decoding="async">
-                      <figcaption><span>Μπαρ</span><span>Κουζίνα</span></figcaption>
-                    </figure>
+                    <div class="order-illustration-card order-print-split" role="img" aria-label="Μία παραγγελία χωρίζεται σε δύο, για το μπαρ και την κουζίνα.">
+                      <strong aria-hidden="true">Παραγγελία</strong>
+                      <svg aria-hidden="true" viewBox="0 0 208 80" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M104 4c1 10 0 18 0 25m0 0c-2 23-45 16-52 45m52-45c3 23 43 15 52 45M48 66l4 8 8-5m88 0 8 5 4-9"/>
+                      </svg>
+                      <div class="order-print-destinations" aria-hidden="true"><span>Μπαρ</span><span>Κουζίνα</span></div>
+                    </div>
                   </div>
                   <div class="order-feature-copy">
                     <h3>Κάθε παραγγελία στον σωστό εκτυπωτή.</h3>
