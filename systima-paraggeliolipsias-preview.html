@@ -32,9 +32,9 @@
   <meta property="article:modified_time" content="2026-11-12">
   <link rel="stylesheet" href="/static/css/article-navigation.css?v=20261111">
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
-  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=aligned-feature-cards">
+  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=grid-trails">
   <script defer src="/static/js/order-showcase-preview.js?v=scroll-autoplay"></script>
-  <script defer src="/static/js/system-ordering-preview.js?v=service-modes"></script>
+  <script defer src="/static/js/system-ordering-preview.js?v=grid-trails"></script>
 </head>
 <body class="pda-acquisition-page pda-editorial-page first-order-page">
   <a class="pda-skip" href="#main-content">Μετάβαση στο περιεχόμενο</a>
@@ -277,8 +277,8 @@
               </header>
               <div class="order-template-grid">
                 <article class="order-template-feature order-feature-card" id="fit">
-                  <div class="order-template-media order-feature-stage order-illustration-stage">
-                    <div class="order-illustration-card">
+                  <div class="order-template-media order-feature-stage order-illustration-stage" data-order-grid>
+                    <div class="order-illustration-card" data-order-grid-foreground>
                       <div class="order-offline-illustration" role="img" aria-label="Το κινητό βγήκε εκτός εμβέλειας Wi-Fi. Η παραγγελία αποθηκεύτηκε στη συσκευή.">
                         <span class="order-offline-wifi" aria-hidden="true"><span></span><span></span><span></span></span>
                         <span class="order-offline-link" aria-hidden="true"></span>
@@ -294,8 +294,8 @@
                   </div>
                 </article>
                 <article class="order-template-feature order-feature-card" id="why">
-                  <div class="order-template-media order-feature-stage order-feature-stage-pda">
-                    <img src="/static/img/ordering-showcase-phone.webp?v=paired-notifications" alt="Ολόκληρη η οθόνη παραγγελιοληψίας στο κινητό, με επιλεγμένο τραπέζι, κατηγορίες, προϊόντα και τιμές." width="816" height="1460" loading="lazy" decoding="async">
+                  <div class="order-template-media order-feature-stage order-illustration-stage order-feature-stage-pda" data-order-grid>
+                    <img src="/static/img/ordering-showcase-phone.webp?v=paired-notifications" alt="Ολόκληρη η οθόνη παραγγελιοληψίας στο κινητό, με επιλεγμένο τραπέζι, κατηγορίες, προϊόντα και τιμές." width="816" height="1460" loading="lazy" decoding="async" data-order-grid-foreground>
                   </div>
                   <div class="order-feature-copy">
                     <h3>Το κινητό σου γίνεται PDA.</h3>
@@ -311,8 +311,8 @@
             <div class="order-shell">
               <div class="order-template-grid">
                 <article class="order-template-module order-feature-card" id="qr-catalog">
-                  <div class="order-template-media order-feature-stage order-illustration-stage">
-                    <div class="order-illustration-card order-qr-illustration" role="img" aria-label="Η τιμή αλλάζει από 3,30 σε 3,50 ευρώ. Το QR μένει ίδιο.">
+                  <div class="order-template-media order-feature-stage order-illustration-stage" data-order-grid>
+                    <div class="order-illustration-card order-qr-illustration" role="img" aria-label="Η τιμή αλλάζει από 3,30 σε 3,50 ευρώ. Το QR μένει ίδιο." data-order-grid-foreground>
                       <img src="/static/qr-menu-live-code.png" alt="" width="576" height="576" loading="lazy" decoding="async">
                       <div class="order-qr-price" aria-hidden="true">
                         <s>3,30 €</s>
@@ -328,8 +328,8 @@
                   </div>
                 </article>
                 <article class="order-template-module order-feature-card" id="print-routing">
-                  <div class="order-template-media order-feature-stage order-illustration-stage">
-                    <div class="order-illustration-card order-print-split" role="img" aria-label="Μία παραγγελία με έναν καφέ και ένα σάντουιτς χωρίζεται στα δύο. Ο καφές εκτυπώνεται στον θερμικό εκτυπωτή του μπαρ και το σάντουιτς στον θερμικό εκτυπωτή της κουζίνας.">
+                  <div class="order-template-media order-feature-stage order-illustration-stage" data-order-grid>
+                    <div class="order-illustration-card order-print-split" role="img" aria-label="Μία παραγγελία με έναν καφέ και ένα σάντουιτς χωρίζεται στα δύο. Ο καφές εκτυπώνεται στον θερμικό εκτυπωτή του μπαρ και το σάντουιτς στον θερμικό εκτυπωτή της κουζίνας." data-order-grid-foreground>
                       <div class="order-print-items" aria-hidden="true">
                         <strong>Παραγγελία</strong>
                         <span>1 καφές · 1 σάντουιτς</span>
@@ -359,8 +359,8 @@
                   </div>
                 </article>
                 <article class="order-template-module order-feature-card" id="service-modes">
-                  <div class="order-template-media order-feature-stage order-illustration-stage">
-                    <div class="order-illustration-card order-mode-illustration" role="img" aria-label="Απλή λειτουργία για πάγκο χωρίς τραπέζια ή Λειτουργία τραπεζιών. Αλλάζεις λειτουργία στην ίδια συνδρομή.">
+                  <div class="order-template-media order-feature-stage order-illustration-stage" data-order-grid>
+                    <div class="order-illustration-card order-mode-illustration" role="img" aria-label="Απλή λειτουργία για πάγκο χωρίς τραπέζια ή Λειτουργία τραπεζιών. Αλλάζεις λειτουργία στην ίδια συνδρομή." data-order-grid-foreground>
                       <div class="order-mode-options" aria-hidden="true">
                         <div class="order-mode-option">
                           <svg viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">

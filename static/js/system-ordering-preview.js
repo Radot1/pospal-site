@@ -1,6 +1,7 @@
 (() => {
   const desktopMotion = window.matchMedia("(min-width: 761px) and (prefers-reduced-motion: no-preference)");
   const desktop = window.matchMedia("(min-width: 761px)");
+  const hoverMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
   // Show the full effect during local design review, even with reduced motion enabled.
   const localPreview = ["127.0.0.1", "localhost", "[::1]"].includes(window.location.hostname);
   const trailPalette = ["--order-action", "--order-accent", "--order-divider-amber", "--order-divider-blue"];
@@ -75,7 +76,13 @@
   function setupOrderGrid(stage) {
     const foreground = stage.querySelector("[data-order-grid-foreground], .order-video-space, .order-dispatch-table");
     if (localPreview) stage.setAttribute("data-local-grid-preview", "");
-    const trail = stage.querySelector(".order-stage-trail");
+    let trail = stage.querySelector(".order-stage-trail");
+    if (!trail) {
+      trail = document.createElement("div");
+      trail.className = "order-stage-trail";
+      trail.setAttribute("aria-hidden", "true");
+      stage.prepend(trail);
+    }
     const cellSize = Number.parseFloat(window.getComputedStyle(trail).getPropertyValue("--order-grid-cell"));
     const activeCells = new Map();
     let previousCell;
@@ -101,7 +108,7 @@
     }
 
     function paintTrail(event) {
-      if (!gridMotionEnabled() || event.pointerType !== "mouse" || foreground.contains(event.target)) {
+      if ((!hoverMotion.matches && !localPreview) || event.pointerType !== "mouse" || foreground?.contains(event.target)) {
         previousCell = undefined;
         return;
       }
@@ -133,15 +140,14 @@
     stage.addEventListener("pointermove", paintTrail, { passive: true });
     stage.addEventListener("pointerleave", () => { previousCell = undefined; });
     function clearInactiveGridMotion() {
-      if (gridMotionEnabled()) return;
+      if (hoverMotion.matches || localPreview) return;
 
       previousCell = undefined;
       activeCells.clear();
       trail.replaceChildren();
     }
 
-    desktop.addEventListener("change", clearInactiveGridMotion);
-    desktopMotion.addEventListener("change", clearInactiveGridMotion);
+    hoverMotion.addEventListener("change", clearInactiveGridMotion);
   }
 
   document.querySelectorAll("[data-order-grid]").forEach(setupOrderGrid);

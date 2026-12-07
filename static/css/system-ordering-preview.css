@@ -325,12 +325,52 @@ body.first-order-page {
 }
 
 .order-stage {
+  position: relative;
+  isolation: isolate;
   padding: clamp(1.5rem, 3vw, 2.25rem) var(--order-gutter);
   background: var(--order-stage-ground);
   border-top: 1px solid var(--order-stage-line);
 }
 
-.order-stage-decoration { display: none; }
+.order-stage-decoration {
+  position: absolute;
+  z-index: -1;
+  inset: var(--order-grid-rule) 0 0;
+  width: 100%;
+  height: calc(100% - var(--order-grid-rule));
+  width: round(down, 100%, var(--order-grid-cell));
+  height: round(down, calc(100% - var(--order-grid-rule)), var(--order-grid-cell));
+  margin: auto;
+  pointer-events: none;
+}
+
+.order-stage-decoration::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--order-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--order-grid-line) 1px, transparent 1px);
+  background-size: var(--order-grid-cell) var(--order-grid-cell);
+  mask-image: var(--order-grid-fade);
+  content: "";
+}
+
+.order-stage-trail {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.order-stage-trail-cell {
+  position: absolute;
+  inset: 1px auto auto 1px;
+  width: calc(var(--order-grid-cell) - 1px);
+  height: calc(var(--order-grid-cell) - 1px);
+  background-color: var(--order-trail-color);
+  --order-grid-animation-duration: 740ms;
+  animation: order-trail-fade var(--order-grid-animation-duration) ease-out both;
+}
 
 @media (min-width: 761px) {
   .first-order-page .site-header,
@@ -399,35 +439,9 @@ body.first-order-page {
   }
 
   .order-stage {
-    position: relative;
-    isolation: isolate;
     padding-block: calc(clamp(2.5rem, 3vw, 3.5rem) + .5rem);
     border-top: 0;
     background: var(--order-divider) top / 100% var(--order-grid-rule) no-repeat var(--order-grid-ground);
-  }
-
-  .order-stage-decoration {
-    position: absolute;
-    z-index: -1;
-    inset: var(--order-grid-rule) 0 0;
-    display: block;
-    width: 100%;
-    height: calc(100% - var(--order-grid-rule));
-    width: round(down, 100%, var(--order-grid-cell));
-    height: round(down, calc(100% - var(--order-grid-rule)), var(--order-grid-cell));
-    margin: auto;
-    pointer-events: none;
-  }
-
-  .order-stage-decoration::before {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, var(--order-grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--order-grid-line) 1px, transparent 1px);
-    background-size: var(--order-grid-cell) var(--order-grid-cell);
-    mask-image: var(--order-grid-fade);
-    content: "";
   }
 
   .order-stage-corner {
@@ -477,30 +491,14 @@ body.first-order-page {
     --order-cell-delay: 170ms;
   }
 
-  .order-stage-trail {
-    position: absolute;
-    inset: 0;
-  }
-}
-
-@media (min-width: 761px) {
   [data-order-grid] .order-stage-corner span {
     --order-grid-animation-duration: 3s;
     animation: order-corner-cycle var(--order-grid-animation-duration) ease-in-out calc(var(--order-corner-delay) + var(--order-cell-delay)) infinite;
   }
 
-  .order-stage-trail-cell {
-    position: absolute;
-    inset: 1px auto auto 1px;
-    width: calc(var(--order-grid-cell) - 1px);
-    height: calc(var(--order-grid-cell) - 1px);
-    background-color: var(--order-trail-color);
-    --order-grid-animation-duration: 740ms;
-    animation: order-trail-fade var(--order-grid-animation-duration) ease-out both;
-  }
 }
 
-@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   [data-order-grid]:not([data-local-grid-preview]) .order-stage-corner span {
     animation-name: none;
   }
@@ -1593,19 +1591,23 @@ body.first-order-page {
     var(--order-grid-ground);
 }
 
-.order-product-features .order-feature-stage-pda {
-  align-content: start;
-  padding: 0;
-  border-inline-start: 2px solid var(--order-feature-accent);
-}
-
 .order-feature-stage-pda img {
   position: static;
   height: auto;
+  border: 1px solid var(--order-template-line);
+  border-inline-start: 2px solid var(--order-feature-accent);
+  border-radius: var(--order-radius);
 }
 
 .order-product-features .order-illustration-stage {
+  isolation: isolate;
   padding: clamp(.875rem, 1.8vw, 1.625rem);
+}
+
+.order-illustration-stage > .order-stage-trail { z-index: -1; }
+
+.order-product-features .order-feature-stage-pda {
+  padding: calc(var(--order-grid-cell) + 1px);
 }
 
 .order-illustration-card {
