@@ -32,7 +32,7 @@
   <meta property="article:modified_time" content="2026-11-12">
   <link rel="stylesheet" href="/static/css/article-navigation.css?v=20261111">
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
-  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=qr-price">
+  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=qr-price-simple">
   <script defer src="/static/js/order-showcase-preview.js?v=scroll-autoplay"></script>
   <script defer src="/static/js/system-ordering-preview.js?v=offline-motion"></script>
 </head>
@@ -311,19 +311,11 @@
             <div class="order-shell">
               <div class="order-template-grid">
                 <article class="order-template-module order-feature-card" id="qr-catalog">
-                  <div class="order-template-media order-feature-stage">
-                    <div class="order-feature-panel order-qr-panel">
-                      <div class="order-qr-illustration" role="img" aria-label="Η τιμή του φρέντο εσπρέσο αλλάζει από 3,30 σε 3,50 ευρώ. Το QR στο τραπέζι μένει ίδιο.">
-                        <div class="order-qr-stand" aria-hidden="true">
-                          <span>Μενού</span>
-                          <img src="/static/qr-menu-live-code.png" alt="" width="576" height="576" loading="lazy" decoding="async">
-                        </div>
-                        <div class="order-qr-item" aria-hidden="true">
-                          <strong>Φρέντο εσπρέσο</strong>
-                          <s>3,30 €</s>
-                          <b>3,50 €</b>
-                        </div>
-                      </div>
+                  <div class="order-template-media order-feature-stage order-qr-illustration" role="img" aria-label="Η τιμή αλλάζει από 3,30 σε 3,50 ευρώ. Το QR μένει ίδιο.">
+                    <img src="/static/qr-menu-live-code.png" alt="" width="576" height="576" loading="lazy" decoding="async">
+                    <div class="order-qr-price" aria-hidden="true">
+                      <s>3,30 €</s>
+                      <strong>3,50 €</strong>
                     </div>
                   </div>
                   <div class="order-feature-copy">
