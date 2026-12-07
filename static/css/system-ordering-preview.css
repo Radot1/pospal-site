@@ -1642,13 +1642,19 @@ body.first-order-page {
   line-height: 1.35;
 }
 
-.order-product-features .order-qr-illustration {
+.order-product-features .order-qr-stage {
+  padding: clamp(.875rem, 1.8vw, 1.625rem);
+}
+
+.order-qr-illustration {
   container-type: inline-size;
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: clamp(.75rem, 2vw, 1.5rem);
-  min-block-size: 10rem;
-  padding: clamp(1rem, 3vw, 2rem);
+  gap: clamp(.625rem, 1.5vw, 1.25rem);
+  padding: clamp(.75rem, 1.25vw, 1.125rem);
+  border: 1px solid var(--order-template-line);
+  border-radius: var(--order-radius);
   background: var(--order-stage-paper);
 }
 
