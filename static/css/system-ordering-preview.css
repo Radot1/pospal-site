@@ -1677,60 +1677,26 @@ body.first-order-page {
   font-size: clamp(1.25rem, 11cqi, 2.25rem);
 }
 
-.order-print-illustration {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  padding-block: 1.5rem;
-  color: var(--order-stage-ink);
-  line-height: 1.25;
-}
-
-.order-print-station {
-  display: grid;
-  justify-items: center;
-  gap: .25rem;
+.order-print-worktops {
+  margin: 0;
+  padding: 0;
   text-align: center;
 }
 
-.order-print-station + .order-print-station {
-  border-inline-start: 1px solid var(--order-template-line);
+.order-print-worktops img {
+  position: static;
+  height: auto;
 }
 
-.order-print-station > span:last-child {
-  color: var(--order-stage-muted);
-  font-size: .8125rem;
+.order-print-worktops > strong,
+.order-print-worktops figcaption {
+  padding-block: .5rem;
+  font-size: .875rem;
 }
 
-.order-print-symbol {
-  position: relative;
-  width: 3.25rem;
-  height: 1.5rem;
-  margin-block: .75rem .375rem;
-  border: 2px solid currentColor;
-  border-radius: .375rem;
-  background: linear-gradient(currentColor, currentColor) center 65% / 52% 2px no-repeat;
-}
-
-.order-print-symbol::before,
-.order-print-symbol::after {
-  position: absolute;
-  content: "";
-}
-
-.order-print-symbol::before {
-  inset: -.75rem .5rem auto;
-  height: .75rem;
-  border: 2px solid currentColor;
-  border-block-end: 0;
-  border-radius: .25rem .25rem 0 0;
-}
-
-.order-print-symbol::after {
-  inset: .25rem .3rem auto auto;
-  width: .25rem;
-  height: .25rem;
-  border-radius: 50%;
-  background: currentColor;
+.order-print-worktops figcaption {
+  display: grid;
+  grid-template-columns: 47fr 53fr;
 }
 
 .order-offline-illustration {
