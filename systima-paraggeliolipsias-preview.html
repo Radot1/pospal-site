@@ -32,7 +32,7 @@
   <meta property="article:modified_time" content="2026-11-12">
   <link rel="stylesheet" href="/static/css/article-navigation.css?v=20261111">
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
-  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=feature-panels">
+  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=offline-illustration">
   <script defer src="/static/js/order-showcase-preview.js?v=scroll-autoplay"></script>
   <script defer src="/static/js/system-ordering-preview.js?v=scroll-autoplay"></script>
 </head>
@@ -279,14 +279,11 @@
                 <article class="order-template-feature order-feature-card" id="fit">
                   <div class="order-template-media order-feature-stage">
                     <div class="order-feature-panel">
-                      <figure>
-                        <img src="/static/img/ordering-features-offline-phone.webp?v=closeup" alt="Στο κινητό, μια παραγγελία για το τραπέζι 8 περιμένει στις εκκρεμότητες συγχρονισμού." width="376" height="135" loading="lazy" decoding="async">
-                        <figcaption>Στο κινητό, χωρίς σύνδεση</figcaption>
-                      </figure>
-                      <figure>
-                        <img src="/static/img/ordering-features-offline-kitchen.webp?v=closeup" alt="Η ίδια παραγγελία για το τραπέζι 8 εμφανίζεται στην οθόνη κουζίνας μετά την επανασύνδεση." width="520" height="256" loading="lazy" decoding="async">
-                        <figcaption>Στην κουζίνα, μετά την επανασύνδεση</figcaption>
-                      </figure>
+                      <div class="order-offline-illustration" role="img" aria-label="Το κινητό βγήκε εκτός εμβέλειας Wi-Fi. Η παραγγελία αποθηκεύτηκε στη συσκευή.">
+                        <span class="order-offline-wifi" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="order-offline-link" aria-hidden="true"></span>
+                        <span class="order-offline-phone" aria-hidden="true"><span class="order-offline-saved"></span></span>
+                      </div>
                     </div>
                   </div>
                   <div class="order-feature-copy">

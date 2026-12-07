@@ -1631,6 +1631,105 @@ body.first-order-page {
   line-height: 1.35;
 }
 
+.order-offline-illustration {
+  --order-offline-red: #b94137;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  color: var(--order-action);
+}
+
+.order-offline-wifi {
+  position: absolute;
+  inset: 32% auto auto 9%;
+  inline-size: 23%;
+  aspect-ratio: 1;
+  color: var(--order-offline-red);
+}
+
+.order-offline-wifi span {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  border: clamp(2px, .26vw, 4px) solid transparent;
+  border-block-start-color: currentColor;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.order-offline-wifi span:nth-child(2) { inset-block-start: 17%; inline-size: 70%; }
+.order-offline-wifi span:nth-child(3) { inset-block-start: 34%; inline-size: 39%; }
+
+.order-offline-wifi::after {
+  position: absolute;
+  inset: 53% auto auto 50%;
+  inline-size: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.order-offline-link {
+  position: absolute;
+  inset: 51.3% auto auto 20.5%;
+  inline-size: 42%;
+  block-size: 1px;
+  color: var(--order-offline-red);
+  background: linear-gradient(90deg, currentColor 77%, transparent 77% 92%, currentColor 92%);
+  transform: rotate(-6deg);
+  transform-origin: left center;
+}
+
+.order-offline-link::after {
+  position: absolute;
+  inset: -.3125rem 13% auto auto;
+  block-size: .625rem;
+  border-inline-start: 1px solid currentColor;
+  transform: rotate(38deg);
+  content: "";
+}
+
+.order-offline-phone {
+  position: absolute;
+  inset: 14% auto auto 68%;
+  display: grid;
+  place-items: center;
+  inline-size: 23%;
+  block-size: 70%;
+  border: 2px solid currentColor;
+  border-radius: 10% / 6%;
+  background: var(--order-stage-paper);
+  transform: rotate(-6deg);
+}
+
+.order-offline-phone::before {
+  position: absolute;
+  inset-block-start: 6%;
+  inline-size: 24%;
+  border-block-start: 1px solid currentColor;
+  content: "";
+}
+
+.order-offline-saved {
+  display: grid;
+  place-items: center;
+  inline-size: 45%;
+  aspect-ratio: 1;
+  border-radius: 9%;
+  background: currentColor;
+}
+
+.order-offline-saved::after {
+  inline-size: 47%;
+  block-size: 26%;
+  border-block-end: 2px solid var(--order-stage-paper);
+  border-inline-start: 2px solid var(--order-stage-paper);
+  transform: translateY(-17%) rotate(-45deg);
+  content: "";
+}
+
 .order-feature-offer {
   display: grid;
   justify-items: center;
