@@ -32,7 +32,7 @@
   <meta property="article:modified_time" content="2026-11-12">
   <link rel="stylesheet" href="/static/css/article-navigation.css?v=20261111">
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
-  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=pda-full-screen">
+  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=qr-price">
   <script defer src="/static/js/order-showcase-preview.js?v=scroll-autoplay"></script>
   <script defer src="/static/js/system-ordering-preview.js?v=offline-motion"></script>
 </head>
@@ -310,17 +310,20 @@
           <div class="order-template-band order-template-modules" id="requirements">
             <div class="order-shell">
               <div class="order-template-grid">
-                <article class="order-template-module order-feature-card">
+                <article class="order-template-module order-feature-card" id="qr-catalog">
                   <div class="order-template-media order-feature-stage">
-                    <div class="order-feature-panel">
-                      <figure>
-                        <img src="/static/img/ordering-features-catalog.webp?v=closeup" alt="Διαχείριση ειδών και τιμών στον κατάλογο του POSPal για Windows." width="550" height="229" loading="lazy" decoding="async">
-                        <figcaption>Στον υπολογιστή του μαγαζιού</figcaption>
-                      </figure>
-                      <figure>
-                        <img src="/static/img/ordering-features-qr.webp?v=closeup" alt="Το QR μενού του ίδιου δοκιμαστικού καφέ, με τις τιμές που βλέπουν οι πελάτες." width="636" height="193" loading="lazy" decoding="async">
-                        <figcaption>Στο κινητό του πελάτη</figcaption>
-                      </figure>
+                    <div class="order-feature-panel order-qr-panel">
+                      <div class="order-qr-illustration" role="img" aria-label="Η τιμή του φρέντο εσπρέσο αλλάζει από 3,30 σε 3,50 ευρώ. Το QR στο τραπέζι μένει ίδιο.">
+                        <div class="order-qr-stand" aria-hidden="true">
+                          <span>Μενού</span>
+                          <img src="/static/qr-menu-live-code.png" alt="" width="576" height="576" loading="lazy" decoding="async">
+                        </div>
+                        <div class="order-qr-item" aria-hidden="true">
+                          <strong>Φρέντο εσπρέσο</strong>
+                          <s>3,30 €</s>
+                          <b>3,50 €</b>
+                        </div>
+                      </div>
                     </div>
                   </div>
                   <div class="order-feature-copy">
