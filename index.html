@@ -94,8 +94,9 @@
   .hero-copy .hero-actions .button-secondary{min-height:44px;border:0;background:transparent;padding:.65rem;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:.9rem;font-weight:400}
 }
 </style>
-  <!-- Desktop: exact pre-promotion design (03446b9). Mobile: approved V5 design (November 6). -->
+  <!-- Desktop: restored design (03446b9). Mobile: V5 with the dedicated mobile layout. -->
   <link rel="stylesheet" href="/static/css/homepage-mobile-v5.css" media="(max-width:720px)">
+  <link rel="stylesheet" href="/static/css/homepage-mobile-layout.css?v=20261208" media="(max-width:720px)">
   <script src="/static/js/homepage-mobile-v5.js" defer></script>
   <style>
     .homepage-desktop{display:contents}.homepage-mobile{display:none}
@@ -605,7 +606,6 @@ setOrder(0);render();sync();
   <header class="header">
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="POSPal, αρχική"><img src="/static/img/pospal-mark-64.png" width="28" height="28" alt=""><span translate="no">POS<b>Pal</b></span></a>
-      <a class="button header-download" href="/download/">Κατέβασε για Windows</a>
       <details class="menu">
         <summary>Μενού</summary>
         <nav aria-label="Κύρια πλοήγηση">
@@ -614,26 +614,28 @@ setOrder(0);render();sync();
           <a href="#pricing">Τιμές</a>
           <a href="/guides/windows-installation/">Οδηγός εγκατάστασης</a>
           <a href="/arthra/">Άρθρα</a>
+          <a href="/download/">Κατέβασε για Windows</a>
         </nav>
       </details>
     </div>
   </header>
   <main id="mobile-main">
-    <section class="hero shell" aria-labelledby="mobile-hero-title">
-      <div class="hero-copy">
+    <section class="hero" aria-labelledby="mobile-hero-title">
+      <div class="hero-copy shell">
         <h1 id="mobile-hero-title">Από το κινητό<br>στην κουζίνα.</h1>
-        <p class="lead">Παραγγελιοληψία για εστίαση.<br>Το <span translate="no">POSPal</span> τρέχει σε Windows.</p>
+        <p class="lead">Παραγγελιοληψία για εστίαση. Το <span translate="no">POSPal</span> τρέχει σε Windows.</p>
+        <div class="hero-actions">
+          <a class="button hero-download" href="/download/">Κατέβασε για Windows</a>
+          <a class="button hero-workflow" href="#workflow">Δες πώς λειτουργεί</a>
+        </div>
         <p class="hero-offer"><strong>30 ημέρες δωρεάν.</strong><span>Μετά, <a href="#pricing">23,90&nbsp;€/μήνα</a>.</span></p>
-        <a class="button hero-download" href="/download/">Κατέβασε για Windows</a>
-        <p class="trial-note">Χωρίς όνομα, email, λογαριασμό ή στοιχεία κάρτας.</p>
-        <a class="phone-handoff" href="/download/#mobile-note-title">Από κινητό; Κράτησε τον σύνδεσμο.</a>
+        <p class="trial-note">Χωρίς λογαριασμό ή κάρτα.</p>
       </div>
       <figure class="hero-proof">
-        <a class="image-link" href="/static/img/pda-send-mobile.webp" data-enlarge="Παραγγελία στο κινητό" aria-label="Μεγέθυνση οθόνης: παραγγελία στο κινητό">
-          <img src="/static/img/pda-send-mobile.webp" width="720" height="1285" fetchpriority="high" alt="Οθόνη POSPal στο κινητό με παραγγελία για το τραπέζι 2 και αποστολή στην κουζίνα">
-          <span class="zoom-label" aria-hidden="true">Μεγέθυνση</span>
+        <a class="image-link" href="/static/img/ordering-showcase-desktop.webp?v=paired-notifications" data-enlarge="POSPal σε Windows" aria-label="Μεγέθυνση οθόνης POSPal σε Windows">
+          <img src="/static/img/ordering-showcase-desktop.webp?v=paired-notifications" width="1920" height="1200" fetchpriority="high" alt="POSPal σε Windows με την παραγγελία του τραπεζιού 5 ανοιχτή δίπλα στον κατάλογο">
         </a>
-        <figcaption>Το <span translate="no">POSPal</span> στο κινητό της ομάδας.</figcaption>
+        <figcaption class="shell"><span translate="no">POSPal</span> για Windows · Πάτησε την εικόνα για μεγέθυνση.</figcaption>
       </figure>
     </section>
 
@@ -645,12 +647,11 @@ setOrder(0);render();sync();
         <li><h3>Κουζίνα</h3><p>Στη ροή ή σε δελτίο.</p></li>
       </ol>
       <p class="network-note">Στο ίδιο τοπικό δίκτυο του καταστήματος.</p>
-      <figure class="desktop-proof">
-        <a class="image-link" href="/static/img/pospal-desktop-order.webp" data-enlarge="POSPal σε Windows" aria-label="Μεγέθυνση οθόνης: POSPal σε Windows">
-          <img src="/static/img/pospal-desktop-order.webp" width="1280" height="900" loading="lazy" alt="POSPal σε Windows, με κατάλογο και ανοιχτή παραγγελία">
-          <span class="zoom-label" aria-hidden="true">Μεγέθυνση</span>
+      <figure class="workflow-proof">
+        <a class="image-link" href="/static/img/ordering-showcase-phone.webp?v=paired-notifications" data-enlarge="Παραγγελία στο κινητό" aria-label="Μεγέθυνση οθόνης παραγγελιοληψίας στο κινητό">
+          <img src="/static/img/ordering-showcase-phone.webp?v=paired-notifications" width="816" height="1460" loading="lazy" alt="Η ίδια παραγγελία του τραπεζιού 5 στην οθόνη του κινητού">
         </a>
-        <figcaption>Τα Windows. Ξεχωριστό παράδειγμα παραγγελίας.</figcaption>
+        <figcaption>Η ίδια παραγγελία στο κινητό της ομάδας.</figcaption>
       </figure>
     </section>
 
@@ -719,6 +720,7 @@ setOrder(0);render();sync();
       <h2 id="mobile-closing-title">Πρώτα η δοκιμή.<br>Μετά η βάρδια.</h2>
       <p>Κατέβασε. Πέρασε τον κατάλογο.<br>Στείλε μια δοκιμαστική παραγγελία.</p>
       <a class="button" href="/download/">Κατέβασε για Windows</a>
+      <a class="phone-handoff" href="/download/#mobile-note-title">Από κινητό; Κράτησε τον σύνδεσμο.</a>
       <a class="guide-link" href="/guides/windows-installation/">Με τον οδηγό εγκατάστασης</a>
     </section>
   </main>
@@ -742,7 +744,7 @@ setOrder(0);render();sync();
   </footer>
   <dialog class="image-dialog" aria-labelledby="image-title">
     <div class="dialog-head"><h2 id="image-title">Οθόνη POSPal</h2><div class="viewer-actions"><button class="zoom-button" type="button" aria-pressed="false">Μεγέθυνση</button><button class="close-button" type="button">Κλείσιμο</button></div></div>
-    <div class="image-viewport" tabindex="0" role="region" aria-label="Οθόνη POSPal, κύλιση με τα βέλη μετά τη μεγέθυνση"><img class="dialog-image" src="/static/img/pda-send-mobile.webp" width="720" height="1285" alt=""></div>
+    <div class="image-viewport" tabindex="0" role="region" aria-label="Οθόνη POSPal, κύλιση με τα βέλη μετά τη μεγέθυνση"><img class="dialog-image" src="/static/img/ordering-showcase-desktop.webp?v=paired-notifications" width="1920" height="1200" loading="lazy" alt=""></div>
   </dialog>
 </div>
 </body>
