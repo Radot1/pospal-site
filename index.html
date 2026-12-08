@@ -15,12 +15,12 @@
   <meta property="og:url" content="https://pospal.gr/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/app_icon.ico">
-  <link rel="stylesheet" href="/prototype/homepage-v3/styles.css">
+  <link media="(width > 720px)" rel="stylesheet" href="/prototype/homepage-v3/styles.css">
   <script src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
   <script defer src="/static/js/ga-events.js"></script>
   <script>document.documentElement.classList.remove('no-js');</script>
-  <link rel="stylesheet" href="/static/css/legal-links.css">
-<style>
+  <link media="(width > 720px)" rel="stylesheet" href="/static/css/legal-links.css">
+<style media="(width > 720px)">
 
 .hero-grid{isolation:isolate}
 .taste-art{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;overflow-anchor:none}
@@ -74,20 +74,34 @@
 @media(max-width:1000px){.home-footer-grid{grid-template-columns:1fr 1fr;gap:2rem}.home-footer-brand p{max-width:36ch}}
 @media(max-width:560px){.home-footer-grid{gap:1.5rem 1rem}.home-footer-brand{grid-column:1/-1}.home-footer-grid nav:last-child{grid-column:1/-1}.home-footer nav a{font-size:.86rem}.home-footer-legal{gap:0 1rem;margin-top:1.5rem}}
 .hero-lead-mobile{display:none}
-@media (max-width:720px){
-  .hero-grid{padding-top:2rem}
-  .hero h1{font-size:clamp(2rem,7.8vw,3rem);text-wrap:balance}
-  .hero-grid>.offer-panel{width:min(100%,22rem)}
-  .hero-grid>.taste-art{display:block;height:250px;margin-top:0}
-  .taste-paper-window{height:214px}
-  .taste-printer{right:4px;width:min(170px,57%)}
+/* Approved mobile hero refinement; desktop composition is preserved. */
+@media(max-width:720px){
+  .hero-grid{padding-top:1.75rem;gap:0;text-align:left}
+  .hero-copy{display:flex;flex-direction:column;align-items:stretch;text-align:left}
+  .hero-copy .signal-label{margin-bottom:1rem}
+  .hero h1{font-size:clamp(2rem,8.7vw,2.75rem);line-height:1.08;margin-bottom:1rem;text-wrap:balance}
+  .hero-lead-desktop{display:none}
+  .hero-lead-mobile{display:block;font-size:1rem;line-height:1.5;margin:0 0 1.25rem}
+  .hero-copy .offer-panel{order:initial;width:100%;margin:0 0 .75rem;padding:0;background:transparent;border:0;color:var(--ink);text-align:left;display:flex;flex-direction:column}
+  .hero-copy .offer-panel>strong{order:-1;color:var(--ink);font-size:2rem;line-height:1.15;margin:0 0 .4rem}
+  .hero-copy .offer-panel small{color:var(--ink);font-size:.9rem;margin-left:.2rem}
+  .hero-copy .offer-panel>span{color:var(--ink);font-size:.8rem;font-weight:600}
+  .hero-copy .offer-panel p{max-width:none;font-size:.8rem;line-height:1.45;color:var(--muted);margin-top:.25rem}
+  .hero-copy .offer-panel .offer-details{color:var(--ink);margin-top:0}
+  .hero-copy .trial-line{margin:0 0 1rem;font-size:.85rem;line-height:1.5;max-width:34ch}
+  .hero-copy .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:none;margin:0;gap:.25rem;justify-items:stretch}
+  .hero-copy .hero-actions .button-primary{width:100%;max-width:none;justify-self:stretch}
+  .hero-copy .hero-actions .button-secondary{min-height:44px;border:0;background:transparent;padding:.65rem;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:.9rem;font-weight:400}
 }
-@media (max-width:720px) and (prefers-reduced-motion:no-preference){
-  .hero-grid>.taste-replay{display:inline-block;bottom:1.5rem;left:0}
-}
-.homepage-desktop{display:contents}
-.homepage-mobile{display:none}
 </style>
+  <!-- Desktop: restored design (03446b9). Mobile: V5 with the dedicated mobile layout. -->
+  <link rel="stylesheet" href="/static/css/homepage-mobile-v5.css" media="(max-width:720px)">
+  <link rel="stylesheet" href="/static/css/homepage-mobile-layout.css?v=20261208" media="(max-width:720px)">
+  <script src="/static/js/homepage-mobile-v5.js" defer></script>
+  <style>
+    .homepage-desktop{display:contents}.homepage-mobile{display:none}
+    @media(max-width:720px){.homepage-desktop{display:none}.homepage-mobile{display:contents}}
+  </style>
   <link rel="stylesheet" href="/static/css/homepage-hallmark-polish.css?v=20261115">
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
 </head>
@@ -515,7 +529,28 @@
     });
   </script>
 
-  <script src="/prototype/homepage-v3/motion.js?v=responsive" defer></script>
+  <script>
+    (() => {
+      const mobile = matchMedia('(max-width:720px)');
+      const copy = document.querySelector('.hero-copy');
+      const offer = document.querySelector('.offer-panel');
+      const actions = copy.querySelector('.hero-actions');
+      const trial = copy.querySelector('.trial-line');
+      const grid = copy.parentElement;
+      function arrangeHero() {
+        if (mobile.matches) {
+          copy.insertBefore(offer, actions);
+          copy.insertBefore(trial, actions);
+        } else {
+          grid.appendChild(offer);
+          copy.appendChild(trial);
+        }
+      }
+      arrangeHero();
+      mobile.addEventListener('change', arrangeHero);
+    })();
+  </script>
+  <script src="/prototype/homepage-v3/motion.js" defer></script>
 <script>
 (() => {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
