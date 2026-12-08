@@ -2188,6 +2188,13 @@ body.first-order-page {
   object-fit: contain;
 }
 
+.order-comparison-brand .order-comparison-pospal-logo {
+  flex-basis: 2rem;
+  width: 2rem;
+  margin-inline: .375rem;
+  border-radius: .5rem;
+}
+
 .order-comparison-fit {
   display: grid;
   gap: .5rem;
