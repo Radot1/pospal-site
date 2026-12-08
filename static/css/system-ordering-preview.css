@@ -2195,22 +2195,6 @@ body.first-order-page {
   border-radius: .5rem;
 }
 
-.order-comparison-fit {
-  display: grid;
-  gap: .5rem;
-  margin: 1rem 0 0;
-  padding-inline-start: 1.25rem;
-  color: var(--order-stage-ink);
-  font-size: .9375rem;
-}
-
-.first-order-page .order-comparison-sources {
-  max-width: none;
-  margin: .875rem 0 0;
-  color: var(--order-muted);
-  font-size: .875rem;
-}
-
 .order-reading-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
