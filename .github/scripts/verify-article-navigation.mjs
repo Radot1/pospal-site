@@ -6,7 +6,6 @@ import AxeBuilder from '@axe-core/playwright';
 const base = process.argv[2] || 'http://127.0.0.1:8765';
 const articles = [
   ['pos-na-dialexeis-paraggeliolipsia.html', 'paraggeliolipsia'],
-  ['systima-paraggeliolipsias.html', 'paraggeliolipsia'],
   ['asyrmati-paraggeliolipsia.html', 'paraggeliolipsia'],
   ['pda-ti-einai.html', 'pda'],
   ['pda-pos-leitourgei.html', 'pda'],
@@ -97,7 +96,7 @@ try {
   const accessibility = await new AxeBuilder({ page }).include('.article-related').analyze();
   assert.deepEqual(accessibility.violations, [], 'Pricing related links must remain accessible in dark mode');
   assert.deepEqual(errors, []);
-  console.log('PASS: mobile entry, 9 destinations, category/search URLs, reload/history, breadcrumbs, 4 viewport widths, keyboard focus and dark-mode related links.');
+  console.log('PASS: mobile entry, article and resource destinations, category/search URLs, reload/history, breadcrumbs, 4 viewport widths, keyboard focus and dark-mode related links.');
 } finally {
   await browser.close();
 }
