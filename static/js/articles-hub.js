@@ -19,7 +19,7 @@
     });
     venueSection.hidden = !venueSection.querySelector('[data-category]:not([hidden])');
     document.querySelector('#empty-results').hidden = count > 0;
-    document.querySelector('#result-status').textContent = `${count} αποτελέσματα`;
+    document.querySelector('#result-status').textContent = count === 1 ? '1 αποτέλεσμα' : `${count} αποτελέσματα`;
   }
 
   function restore() {
@@ -50,4 +50,5 @@
   window.addEventListener('popstate', restore);
   window.addEventListener('pageshow', restore);
   restore();
+  search.closest('.article-toolbar').hidden = false;
 })();

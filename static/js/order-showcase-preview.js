@@ -105,6 +105,15 @@
   }
 
   toggle.addEventListener("click", () => {
+    if (failed) {
+      failed = false;
+      toggle.removeAttribute("data-video-retry");
+      toggle.textContent = "";
+      status.textContent = "";
+      status.classList.add("order-visually-hidden");
+      for (const { button } of chapters) button.disabled = false;
+    }
+
     if (wantsPlayback) {
       manuallyPaused = true;
       pause();
@@ -152,12 +161,16 @@
   });
   video.addEventListener("error", () => {
     if (!video.hasAttribute("src")) return;
+    pendingSeek = null;
     stopChapterProgress();
     failed = true;
     pause();
     video.removeAttribute("src");
     video.load();
-    for (const button of controls.querySelectorAll("button")) button.disabled = true;
+    for (const { button } of chapters) button.disabled = true;
+    toggle.setAttribute("data-video-retry", "");
+    toggle.setAttribute("aria-label", "Δοκίμασε ξανά");
+    toggle.textContent = "Δοκίμασε ξανά";
     status.classList.remove("order-visually-hidden");
     status.textContent = "Το βίντεο δεν είναι διαθέσιμο αυτή τη στιγμή.";
   });

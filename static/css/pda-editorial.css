@@ -760,6 +760,24 @@ body.pda-editorial-page {
   }
 }
 
+@media (max-width: 560px) {
+  .pda-editorial-page .site-header:has(.section-bar) {
+    position: static;
+  }
+
+  .section-bar {
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    padding-block: .25rem;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .section-bar a {
+    min-height: 2rem;
+  }
+}
+
 @media (max-height: 500px) and (orientation: landscape) {
   .site-header {
     position: static;

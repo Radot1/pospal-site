@@ -286,6 +286,7 @@
 .venue-articles ul { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; padding: 0; list-style: none; }
 .venue-articles a { display: inline-flex; align-items: center; min-height: 44px; color: #155d32; }
 .article-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+.article-toolbar[hidden] { display: none; }
 .article-toolbar .filters { order: 0; margin-bottom: 0; }
 .article-search { order: 1; width: 260px; flex-shrink: 0; }
 @media(max-width:900px) {

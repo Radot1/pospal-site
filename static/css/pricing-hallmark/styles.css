@@ -7,8 +7,6 @@
 /* Hallmark · reworded "Τιμές προγράμματος παραγγελιοληψίας" to "Παραγγελιοληψία. Μία συνδρομή." · approved SEO audit repair, retain the category in the hero */
 /* Hallmark · reworded "Τι πληρώνεις και τι χρειάζεται να έχεις;" to "Πρόγραμμα, εξοπλισμός και στήσιμο." · 58, the question remains as its supporting line */
 /* Hallmark · reworded long article link labels to their subjects · 49a and 49b, keep each destination legible on phones; removed repeated price from the setup table under 69 */
-@import url("./tokens.css");
-@import url("./base.css");
 @font-face { font-family: Commissioner; src: url("/static/fonts/Inter-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Commissioner; src: url("/static/fonts/Inter-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: Commissioner; src: url("/static/fonts/Inter-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }

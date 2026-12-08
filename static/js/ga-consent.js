@@ -587,20 +587,20 @@
     panel.innerHTML =
       '<h2 class="pospal-consent-title">' + (english ? "Cookie settings" : "Ρυθμίσεις cookies") + '</h2>' +
       '<div class="pospal-consent-row">' +
-      '<div><strong>' + (english ? "Necessary" : "Απαραίτητα") + '</strong><span>' + (english ? "Required for basic site functions." : "Απαιτούνται για τη βασική λειτουργία του site.") + '</span></div>' +
-      '<input class="pospal-consent-switch" type="checkbox" checked disabled />' +
+      '<div><strong id="pospal-necessary-label">' + (english ? "Necessary" : "Απαραίτητα") + '</strong><span id="pospal-necessary-description">' + (english ? "Required for basic site functions." : "Απαιτούνται για τη βασική λειτουργία του site.") + '</span></div>' +
+      '<input class="pospal-consent-switch" type="checkbox" checked disabled aria-labelledby="pospal-necessary-label" aria-describedby="pospal-necessary-description" />' +
       "</div>" +
       '<div class="pospal-consent-row">' +
-      '<div><strong>' + (english ? "Analytics" : "Στατιστικά") + '</strong><span>' + (english ? "Traffic and usage measurement with Google Analytics, Microsoft Clarity and Ahrefs. Ahrefs does not use cookies." : "Μέτρηση επισκεψιμότητας και χρήσης με Google Analytics, Microsoft Clarity και Ahrefs. Το Ahrefs δεν χρησιμοποιεί cookies.") + '</span></div>' +
-      '<input class="pospal-consent-switch" type="checkbox" data-pospal-consent-measurement />' +
+      '<div><strong id="pospal-measurement-label">' + (english ? "Analytics" : "Στατιστικά") + '</strong><span id="pospal-measurement-description">' + (english ? "Traffic and usage measurement with Google Analytics, Microsoft Clarity and Ahrefs. Ahrefs does not use cookies." : "Μέτρηση επισκεψιμότητας και χρήσης με Google Analytics, Microsoft Clarity και Ahrefs. Το Ahrefs δεν χρησιμοποιεί cookies.") + '</span></div>' +
+      '<input class="pospal-consent-switch" type="checkbox" data-pospal-consent-measurement aria-labelledby="pospal-measurement-label" aria-describedby="pospal-measurement-description" />' +
       "</div>" +
       '<div class="pospal-consent-row">' +
-      '<div><strong>Marketing</strong><span>' + (english ? "Advertising cookies and advertising data." : "Διαφημιστικά cookies και δεδομένα διαφήμισης.") + '</span></div>' +
-      '<input class="pospal-consent-switch" type="checkbox" data-pospal-consent-marketing />' +
+      '<div><strong id="pospal-marketing-label">Marketing</strong><span id="pospal-marketing-description">' + (english ? "Advertising cookies and advertising data." : "Διαφημιστικά cookies και δεδομένα διαφήμισης.") + '</span></div>' +
+      '<input class="pospal-consent-switch" type="checkbox" data-pospal-consent-marketing aria-labelledby="pospal-marketing-label" aria-describedby="pospal-marketing-description" />' +
       "</div>" +
       '<div class="pospal-consent-row">' +
-      '<div><strong>' + (english ? "External media" : "Εξωτερικά μέσα") + '</strong><span>' + (english ? "Embedded YouTube videos." : "Ενσωματωμένα βίντεο YouTube.") + '</span></div>' +
-      '<input class="pospal-consent-switch" type="checkbox" data-pospal-consent-external-media />' +
+      '<div><strong id="pospal-external-media-label">' + (english ? "External media" : "Εξωτερικά μέσα") + '</strong><span id="pospal-external-media-description">' + (english ? "Embedded YouTube videos." : "Ενσωματωμένα βίντεο YouTube.") + '</span></div>' +
+      '<input class="pospal-consent-switch" type="checkbox" data-pospal-consent-external-media aria-labelledby="pospal-external-media-label" aria-describedby="pospal-external-media-description" />' +
       "</div>" +
       '<div class="pospal-consent-row">' +
       '<div><strong id="pospal-preferred-sources-label">' + preferredSourcesTitle + '</strong><span id="pospal-preferred-sources-description">' + preferredSourcesDescription + '</span></div>' +
