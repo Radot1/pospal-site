@@ -1052,15 +1052,13 @@ body.first-order-page {
 .order-template-small { grid-column: span 2; }
 
 .order-template-interlude {
-  padding-block: var(--order-template-space);
+  display: none;
   border-block: 1px solid var(--order-template-line);
   background: var(--order-template-band);
 }
 
-.order-dispatch { display: none; }
-
 @media (min-width: 761px) {
-  .order-template-interlude { padding-block-start: 0; }
+  .order-template-interlude { display: block; }
 
   .order-dispatch {
     --order-grid-rule: 0px;
@@ -1069,7 +1067,6 @@ body.first-order-page {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-block-end: clamp(2.5rem, 5vw, 4.5rem);
     padding: 1.75rem clamp(2.5rem, 7vw, 7.5rem);
     border: 1px solid var(--order-template-line);
     border-block-start: 0;
@@ -1239,10 +1236,6 @@ body.first-order-page {
     margin-inline-start: 1.45em;
     color: var(--order-stage-muted);
   }
-}
-
-.order-template-interlude-inner {
-  min-block-size: clamp(6rem, 15vw, 12rem);
 }
 
 .order-template-stories {
@@ -2103,55 +2096,9 @@ body.first-order-page {
   color: var(--order-muted);
 }
 
-.order-template-interlude-inner {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: .75rem;
-  text-align: center;
-}
-
-.first-order-page .order-template-interlude p { margin: 0; }
-
-.order-trial-bridge-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem 1rem;
-  margin-block-start: .5rem;
-}
-
-.first-order-page .order-trial-bridge-details {
-  color: var(--order-stage-muted);
-  font-size: .875rem;
-}
-
 .order-close-questions summary:focus-visible {
   outline: 3px solid var(--order-focus);
   outline-offset: 3px;
-}
-
-@media (min-width: 761px) {
-  .order-template-interlude { padding-block-end: 0; }
-
-  .order-dispatch { margin-block-end: 0; }
-
-  .order-trial-bridge {
-    padding-block: clamp(2.75rem, 5vw, 4.75rem);
-    color: var(--order-stage-ink);
-    background: var(--order-stage-paper);
-  }
-
-  .order-trial-bridge .order-template-interlude-inner {
-    min-block-size: 0;
-    justify-items: start;
-    padding-inline: var(--order-template-gutter);
-    text-align: start;
-  }
-
-  .order-trial-bridge-actions { justify-content: start; }
-
 }
 
 .order-comparison { border-block-start: 1px solid var(--order-grid-line); }
