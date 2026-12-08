@@ -153,7 +153,7 @@ body.first-order-page {
 
 .first-order-page main a { text-underline-offset: .19em; }
 .first-order-page main a:not(.system-download) { color: var(--order-link); text-decoration: underline; }
-.first-order-page main a:not(.system-download):hover { color: var(--order-ink); }
+.first-order-page main a:not(.system-download, .order-content-link):hover { color: var(--order-ink); }
 
 .first-order-page .article-breadcrumbs { margin: 12px 0 0; }
 .first-order-page .article-breadcrumbs ol { justify-content: flex-start; }
@@ -1529,12 +1529,26 @@ body.first-order-page {
   }
 }
 
-.order-content-link {
+.first-order-page main a.order-content-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  max-width: 100%;
   min-height: 44px;
-  font-weight: 600;
+  padding: .375rem .875rem;
+  border: 1px solid var(--order-guide-line);
+  border-radius: calc(var(--order-radius) / 2);
+  background: var(--order-guide-surface);
+  color: #141414;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
 }
+
+.first-order-page main a.order-content-link:hover { background: var(--order-guide-hover); }
+
+.order-feature-copy .order-content-link { margin-block-start: .5rem; }
 
 .order-page-template .order-template-feature,
 .order-page-template .order-template-module {
@@ -1695,20 +1709,6 @@ body.first-order-page {
   }
 
   .order-module-roles > span + span { border-block-start: 1px solid var(--order-grid-line); }
-
-  .first-order-page .order-product-features .order-feature-copy .order-content-link {
-    max-width: 100%;
-    margin-block-start: .5rem;
-    padding: .375rem .75rem;
-    border: 1px solid var(--order-guide-line);
-    border-radius: calc(var(--order-radius) / 2);
-    color: var(--order-stage-ink);
-    background: var(--order-guide-surface);
-    font-size: .875rem;
-    text-decoration: none;
-  }
-
-  .first-order-page .order-product-features .order-feature-copy .order-content-link:hover { background: var(--order-guide-hover); }
 }
 
 .order-feature-card { --order-feature-accent: var(--order-action); }
@@ -2430,8 +2430,8 @@ body.first-order-page {
   margin-block: .75rem 1rem;
 }
 
-.first-order-page main .order-template-close a:not(.system-download) { color: var(--order-trace-link); }
-.first-order-page main .order-template-close a:not(.system-download):hover { color: var(--order-ink); }
+.first-order-page main .order-template-close a:not(.system-download, .order-content-link) { color: var(--order-trace-link); }
+.first-order-page main .order-template-close a:not(.system-download, .order-content-link):hover { color: var(--order-ink); }
 
 .order-close-questions {
   width: min(100%, 42rem);
