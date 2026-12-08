@@ -37,12 +37,13 @@ if (stage && toggle) {
     });
 
     if ('IntersectionObserver' in window) {
+      const narrow = window.matchMedia('(max-width: 720px)').matches;
       const observer = new IntersectionObserver((entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         observer.disconnect();
         startRoute();
       }, { threshold: 0.25 });
-      observer.observe(stage);
+      observer.observe(narrow ? stage.querySelector('.route-scene-label') : stage);
     } else {
       startRoute();
     }
