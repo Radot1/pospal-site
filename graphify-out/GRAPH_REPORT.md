@@ -1,5 +1,9 @@
 # Graph Report - pospal-site  (2026-09-03)
 
+## Ordering page and repository consolidation (2026-12-08)
+
+The production ordering landing page is `systima-paraggeliolipsias.html`. It loads `static/css/system-ordering-preview.css`, `static/js/order-showcase-preview.js`, and `static/js/system-ordering-preview.js`. The former preview URL is a compatibility redirect. Use the existing `pospal-site` checkout on `main` and obtain explicit approval before creating a branch or worktree. The older graph entries describe earlier page versions. See [website consolidation notes](../docs/seo/website-consolidation-2026-12-08.md) for recovered draft and research context.
+
 ## Homepage polish refresh — 2026-11-15
 
 Updated the curated dependency graph for the dedicated `static/css/homepage-hallmark-polish.css` loaded by the desktop/mobile homepage. This additive stylesheet polishes lower-section type, surfaces and keyboard focus; the original homepage body, animation code, heroes and separate 720px variants stay intact. Existing homepage CSS/JS, download and guides entry pages and shared assets are unchanged. Prototype and verification artifacts are excluded from publication.

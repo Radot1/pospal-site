@@ -103,18 +103,11 @@ Guidance for agents working on the POSPal marketing site.
 - If new generated-artifact locations appear, add them to `.gitignore` in the same change that introduces them.
 
 ## Workflow constraints
-- Do not edit the website without explicit approval, except under the redesign branch mandate below.
+- Use the main `pospal-site` checkout on `main`. Ask for the user's explicit approval before creating any branch or worktree.
+- Do not edit the website without explicit approval.
 - Draft copy/structure first, then implement after approval.
 - Ground all outputs in repository context files (for example this `AGENTS.md` and `MARKETING_PLAN.md`) before drafting or editing.
 - Permanent lock: `index.html`, `download/index.html`, and `guides/index.html` are locked forever unless the user explicitly replaces this rule. Do not edit these files, and do not change shared CSS or JS in a way that alters their rendering.
-
-## Redesign branch mandate
-- On `redesign/new-website`, the user has explicitly approved experimental website edits, throwaway prototypes, and substantial visual departures without per-change approval.
-- Improvise boldly and surprise the user; the existing site is product/SEO context, not a visual template that must be preserved.
-- Prototype multiple genuinely different structures before promoting a direction into production files.
-- Product truth, Greek-only public copy, download rules, fiscal-POS clarity, real asset requirements, and the ban on fabricated proof remain mandatory.
-- Preserve existing search equity through measured URL decisions and tested one-hop redirects; do not rewrite ranking URLs for aesthetics alone.
-- Do not deploy, push, or merge the redesign unless the user explicitly requests it.
 
 ## Testing
 - No automated tests required (static site).
