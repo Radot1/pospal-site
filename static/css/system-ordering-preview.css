@@ -60,7 +60,7 @@
     var(--order-divider-blue) 73% 100%);
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (width > 760px) {
   :root {
     --order-paper: #14241a;
     --order-field: #1c3124;
@@ -85,6 +85,11 @@ body.first-order-page {
   font-family: var(--order-face);
   color-scheme: light dark;
   scrollbar-color: var(--order-line) var(--order-paper);
+}
+
+@media (max-width: 760px) {
+  :root,
+  body.first-order-page { color-scheme: only light; }
 }
 
 .first-order-page *,
