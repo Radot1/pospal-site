@@ -2407,6 +2407,8 @@ body.first-order-page {
   margin-bottom: .75rem;
 }
 
+.order-template-footer-brand img { border-radius: .5rem; }
+
 @media (max-width: 760px) {
   .order-template-grid,
   .order-faq-layout,
