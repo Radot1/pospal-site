@@ -585,6 +585,7 @@
   setupOrderDispatch(document.querySelector("[data-order-dispatch]"));
 
   const bannerMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  const mobileBanner = window.matchMedia("(max-width: 760px)");
   const banner = document.querySelector("[data-feature-banner]");
   const bannerWindow = banner.querySelector(".order-banner-window");
   const featureList = banner.querySelector(".order-banner-list");
@@ -598,6 +599,8 @@
   let previousBannerTime;
   let bannerPosition = 0;
   let bannerVisible = false;
+  let bannerTouchPaused = false;
+  let bannerTouchStart;
   const playbackKey = "pospal-feature-banner-playback";
   let bannerPlayback;
   try {
@@ -617,8 +620,12 @@
     bannerFrame = window.requestAnimationFrame(scrollBanner);
   }
 
+  function bannerIsPlaying() {
+    return !(mobileBanner.matches && bannerTouchPaused) && (bannerPlayback ?? bannerMotion.matches);
+  }
+
   function updateBanner() {
-    const playing = bannerPlayback ?? bannerMotion.matches;
+    const playing = bannerIsPlaying();
     bannerToggle.hidden = false;
     const label = playing ? "Παύση κίνησης" : "Έναρξη κίνησης";
     bannerToggle.setAttribute("aria-label", label);
@@ -653,8 +660,22 @@
   });
   bannerWindow.addEventListener("focus", updateBanner);
   bannerWindow.addEventListener("blur", updateBanner);
+  bannerWindow.addEventListener("touchstart", (event) => {
+    if (!mobileBanner.matches) return;
+    const { clientX, clientY } = event.touches[0];
+    bannerTouchStart = { clientX, clientY };
+  }, { passive: true });
+  bannerWindow.addEventListener("touchmove", (event) => {
+    if (!mobileBanner.matches || !bannerTouchStart || !bannerIsPlaying()) return;
+    const { clientX, clientY } = event.touches[0];
+    const horizontal = Math.abs(clientX - bannerTouchStart.clientX);
+    if (horizontal < 8 || horizontal <= Math.abs(clientY - bannerTouchStart.clientY)) return;
+    bannerTouchPaused = true;
+    updateBanner();
+  }, { passive: true });
   bannerToggle.addEventListener("click", () => {
-    bannerPlayback = !(bannerPlayback ?? bannerMotion.matches);
+    bannerPlayback = !bannerIsPlaying();
+    bannerTouchPaused = false;
     try {
       window.localStorage.setItem(playbackKey, bannerPlayback ? "play" : "pause");
     } catch {
@@ -663,6 +684,7 @@
     updateBanner();
   });
   bannerMotion.addEventListener("change", updateBanner);
+  mobileBanner.addEventListener("change", updateBanner);
   const bannerObserver = new IntersectionObserver(([entry]) => {
     bannerVisible = entry.isIntersecting;
     updateBanner();

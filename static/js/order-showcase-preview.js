@@ -3,11 +3,13 @@
   const controls = document.querySelector("[data-showcase-controls]");
   const toggle = controls.querySelector("[data-video-toggle]");
   const status = controls.querySelector("[data-video-status]");
+  const chapterRail = controls.querySelector(".order-video-chapters");
   const chapters = [...controls.querySelectorAll("[data-video-time]")].map(button => ({
     button,
     time: Number(button.dataset.videoTime),
   }));
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const mobile = matchMedia("(max-width: 760px)");
   const startThreshold = .15;
 
   let visible = false;
@@ -20,6 +22,58 @@
   let wantsPlayback = false;
   let activeChapter = chapters[0];
   let progressFrame = 0;
+  let mobileNavigation;
+  let chapterBrowseUntil = 0;
+
+  function revealChapter() {
+    if (!mobile.matches) return;
+    const rail = chapterRail.getBoundingClientRect();
+    const chapter = activeChapter.button.getBoundingClientRect();
+    const inset = parseFloat(getComputedStyle(chapterRail).paddingInlineStart);
+    if (chapter.left >= rail.left + inset - 1 && chapter.right <= rail.right - inset + 1) return;
+    chapterRail.scrollLeft += chapter.left - rail.left - (rail.width - chapter.width) / 2;
+  }
+
+  function updateMobileNavigation() {
+    if (!mobileNavigation) return;
+    const index = chapters.indexOf(activeChapter);
+    mobileNavigation.previous.setAttribute("aria-disabled", String(failed || index === 0));
+    mobileNavigation.next.setAttribute("aria-disabled", String(failed || index === chapters.length - 1));
+    mobileNavigation.positions.forEach((dot, position) => dot.toggleAttribute("data-current", position === index));
+  }
+
+  function syncMobileNavigation() {
+    if (!mobile.matches) {
+      mobileNavigation?.element.remove();
+      mobileNavigation = undefined;
+      return;
+    }
+    if (mobileNavigation) return;
+    const element = document.createElement("div");
+    element.className = "order-video-navigation";
+    const indicator = document.createElement("span");
+    indicator.className = "order-video-positions";
+    indicator.setAttribute("aria-hidden", "true");
+    const positions = chapters.map(() => indicator.appendChild(document.createElement("span")));
+    const makeArrow = (offset, label) => {
+      const arrow = document.createElement("button");
+      arrow.type = "button";
+      arrow.setAttribute("aria-label", label);
+      arrow.setAttribute("aria-controls", video.id);
+      arrow.addEventListener("click", () => {
+        const target = chapters[chapters.indexOf(activeChapter) + offset];
+        if (target && !failed) startAt(target.time);
+      });
+      return arrow;
+    };
+    const previous = makeArrow(-1, "Προηγούμενη σκηνή");
+    const next = makeArrow(1, "Επόμενη σκηνή");
+    element.append(previous, indicator, next);
+    toggle.before(element);
+    mobileNavigation = { element, previous, next, positions };
+    updateMobileNavigation();
+    revealChapter();
+  }
 
   function showPlaybackAction(playing) {
     toggle.toggleAttribute("data-video-playing", playing);
@@ -70,6 +124,8 @@
       activeChapter.button.style.removeProperty("--order-chapter-progress");
       active.button.setAttribute("aria-current", "true");
       activeChapter = active;
+      updateMobileNavigation();
+      if (performance.now() >= chapterBrowseUntil) revealChapter();
     }
 
     const end = chapters[index + 1]?.time ?? video.duration;
@@ -100,6 +156,7 @@
       if (video.readyState >= 1) video.currentTime = time;
       else pendingSeek = time;
       showChapterProgress(time);
+      revealChapter();
     }
     play();
   }
@@ -112,6 +169,7 @@
       status.textContent = "";
       status.classList.add("order-visually-hidden");
       for (const { button } of chapters) button.disabled = false;
+      updateMobileNavigation();
     }
 
     if (wantsPlayback) {
@@ -168,6 +226,7 @@
     video.removeAttribute("src");
     video.load();
     for (const { button } of chapters) button.disabled = true;
+    updateMobileNavigation();
     toggle.setAttribute("data-video-retry", "");
     toggle.setAttribute("aria-label", "Δοκίμασε ξανά");
     toggle.textContent = "Δοκίμασε ξανά";
@@ -176,6 +235,9 @@
   });
 
   for (const group of controls.querySelectorAll("[role='group']")) group.hidden = false;
+  chapterRail.addEventListener("touchmove", () => { chapterBrowseUntil = performance.now() + 1800; }, { passive: true });
+  mobile.addEventListener("change", syncMobileNavigation);
+  syncMobileNavigation();
   reducedMotion.addEventListener("change", () => {
     if (reducedMotion.matches) {
       manuallyStarted = false;
