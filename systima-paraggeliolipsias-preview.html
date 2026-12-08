@@ -32,7 +32,7 @@
   <meta property="article:modified_time" content="2026-11-12">
   <link rel="stylesheet" href="/static/css/article-navigation.css?v=20261111">
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
-  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=preview-polish">
+  <link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=dionserve-comparison">
   <script defer src="/static/js/order-showcase-preview.js?v=retry-video"></script>
   <script defer src="/static/js/system-ordering-preview.js?v=grid-trails"></script>
 </head>
@@ -466,6 +466,7 @@
                     <th scope="col"><span class="order-comparison-brand"><img src="/static/img/pospal-icon-96.png" alt="" width="96" height="96" loading="lazy" decoding="async">POSPal</span></th>
                     <th scope="col"><span class="order-comparison-brand"><img src="/static/img/butler-preview.png" alt="" width="96" height="96" loading="lazy" decoding="async">Butler</span></th>
                     <th scope="col"><span class="order-comparison-brand"><img src="/static/img/anima-menu-preview.webp" alt="" width="300" height="133" loading="lazy" decoding="async">Anima Menu</span></th>
+                    <th scope="col"><span class="order-comparison-brand"><img src="/static/img/dionserve-preview.webp" alt="" width="96" height="96" loading="lazy" decoding="async">DionServe</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -474,60 +475,70 @@
                     <td>Σε υπολογιστή Windows x64 στο κατάστημα.</td>
                     <td>Στο cloud. Για δικτυακές εκτυπώσεις χρησιμοποιεί τοπικό Butler Connect Hub.</td>
                     <td>Σε τοπικό δίκτυο, στο cloud ή σε συνδυασμό των δύο. Υπάρχει και έκδοση με κεντρική συσκευή Android.</td>
+                    <td>Στο cloud με ePrint. Για θερμική εκτύπωση, εγκαθίσταται server στο κατάστημα.</td>
                   </tr>
                   <tr>
                     <th scope="row">Κινητά προσωπικού</th>
                     <td>Σε συμβατό κινητό ή tablet, από τον browser μέσω του τοπικού δικτύου.</td>
                     <td>Μέσω Butler Panel στον browser ή στην εφαρμογή Android και iOS. Η παραγγελιοληψία σε τραπέζια περιλαμβάνεται στα POS και Enterprise.</td>
                     <td>Με την εφαρμογή Mobile Anima Menu σε Android ή iOS.</td>
+                    <td>Σε κινητά και tablet, μέσω browser ή εφαρμογής Android.</td>
                   </tr>
                   <tr>
                     <th scope="row">Αν πέσει το ίντερνετ</th>
                     <td>Συνεχίζεις μέσω τοπικού Wi-Fi. Αν το κινητό χάσει και τον υπολογιστή, κρατά παραγγελίες και υποστηριζόμενες καταχωρίσεις πληρωμών για συγχρονισμό.</td>
                     <td>Το Hub εκτυπώνει εκκρεμή δελτία μετά την επανασύνδεση. Η καταχώριση νέων παραγγελιών χωρίς ίντερνετ δεν τεκμηριώνεται δημόσια.</td>
                     <td>Η παραγγελιοληψία συνεχίζεται μέσω του τοπικού Wi-Fi, εφόσον λειτουργεί. Η συμπεριφορά φορητής συσκευής εκτός δικτύου δεν τεκμηριώνεται δημόσια.</td>
+                    <td>Δεν διευκρινίζονται η καταχώριση χωρίς σύνδεση και ο συγχρονισμός μετά την επανασύνδεση.</td>
                   </tr>
                   <tr>
                     <th scope="row">Μπαρ και κουζίνα</th>
                     <td>Οθόνη κουζίνας και εκτύπωση ανά κατηγορία σε διαφορετικούς συμβατούς εκτυπωτές Windows.</td>
                     <td>Δελτία στους εκτυπωτές των πόστων ή οθόνη κουζίνας Butler KDS, ανά πακέτο.</td>
                     <td>Κατανομή παραγγελίας σε διαφορετικούς τοπικούς ή απομακρυσμένους εκτυπωτές.</td>
+                    <td>Παραγγελίες σε οθόνες μέσω ePrint ή σε θερμικούς εκτυπωτές με εγκατεστημένο server.</td>
                   </tr>
                   <tr>
                     <th scope="row">Κατάλογος QR</th>
                     <td>Φιλοξενία, λογότυπο και χρώματα στη συνδρομή. Ενημερώνεις το μενού με το ίδιο QR.</td>
                     <td>Ψηφιακή βιτρίνα με φιλοξενούμενο κατάλογο, φωτογραφίες και επεξεργασία από το Butler Panel.</td>
                     <td>Κατάλογος με φωτογραφίες και περιγραφές. Η φιλοξενία περιλαμβάνεται στο ξεχωριστό πακέτο Easy Orders.</td>
+                    <td>Δεν διευκρινίζεται αν παρέχεται φιλοξενούμενος κατάλογος QR για πελάτες.</td>
                   </tr>
                   <tr>
                     <th scope="row">Παραγγελία και πληρωμή από QR</th>
                     <td>Προβολή καταλόγου. Η ομάδα παίρνει την παραγγελία και χρησιμοποιεί το δικό της τερματικό για κάρτες.</td>
                     <td>Ο πελάτης μπορεί να παραγγείλει και να προπληρώσει με κάρτα. Για την προπληρωμή απαιτείται Viva.com.</td>
                     <td>Ο πελάτης μπορεί να παραγγείλει και να πληρώσει με κάρτα μέσω Easy Orders.</td>
+                    <td>Δεν διευκρινίζεται αν ο πελάτης μπορεί να παραγγείλει ή να πληρώσει μέσω QR.</td>
                   </tr>
                   <tr>
                     <th scope="row">Αποδείξεις και τιμολόγια</th>
                     <td>Τα εκδίδεις από το φορολογικό σύστημα που ήδη χρησιμοποιείς.</td>
                     <td>Έκδοση από το Butler Panel με ρύθμιση ηλεκτρονικής τιμολόγησης.</td>
                     <td>Έκδοση μέσω διασύνδεσης με συμβατή ταμειακή, ΦΗΜΑΣ ή πάροχο myDATA.</td>
+                    <td>Σύνδεση με συμβατή ταμειακή ή πάροχο ηλεκτρονικής έκδοσης παραστατικών.</td>
                   </tr>
                   <tr>
                     <th scope="row">Χρέωση συσκευών</th>
                     <td>Χωρίς επιπλέον χρέωση ανά συμβατό κινητό ή tablet.</td>
                     <td>Ο δημόσιος τιμοκατάλογος δεν διευκρινίζει πόσες συσκευές περιλαμβάνονται ή αν χρεώνονται χωριστά.</td>
                     <td>Μία συσκευή στο βασικό εξάμηνο. Απεριόριστες με ενιαία χρέωση +40&nbsp;€ ανά εξάμηνο.</td>
+                    <td>Πακέτα για 1, 3, 6 ή 10 tablet. Περιλαμβάνουν αντίστοιχα 1, 2, 2 ή 5 ePrint.</td>
                   </tr>
                   <tr>
                     <th scope="row">Εγκατάσταση</th>
                     <td>Άμεση λήψη για Windows. Το εγκαθιστάς με τους οδηγούς του POSPal.</td>
                     <td>Ρύθμιση λογαριασμού στο Butler Panel. Διατίθενται υπηρεσίες εγκατάστασης και εκπαίδευσης.</td>
                     <td>Η Poseidon προσφέρει ρύθμιση, εγκατάσταση και εκπαίδευση. Διατίθεται και απομακρυσμένο στήσιμο.</td>
+                    <td>Δημόσιο demo στον browser. Για το δικό σου κατάστημα, φόρμα ενδιαφέροντος και επικοινωνία με εκπρόσωπο.</td>
                   </tr>
                   <tr>
                     <th scope="row">Συνδρομή</th>
-                    <td><strong>23,90&nbsp;€ / μήνα, τελική τιμή.</strong> 30 ημέρες δωρεάν, χωρίς λογαριασμό ή κάρτα. Το QR μενού περιλαμβάνεται.</td>
+                    <td><strong>23,90&nbsp;€ / μήνα, τελική τιμή.</strong> 30 ημέρες δωρεάν στο κατάστημά σου, χωρίς λογαριασμό ή κάρτα. Το QR μενού περιλαμβάνεται.</td>
                     <td><strong>Butler POS με τραπέζια από 58&nbsp;€ / μήνα + ΦΠΑ.</strong> Η ψηφιακή βιτρίνα έχει ξεχωριστά πακέτα. Ο εξοπλισμός και οι πρόσθετες υπηρεσίες εξαρτώνται από την επιλογή.</td>
                     <td><strong>120&nbsp;€ / 6 μήνες + ΦΠΑ για μία συσκευή.</strong> Διαφημίζεται και μηνιαίο συμβόλαιο από 30&nbsp;€. Easy Orders και διασυνδέσεις τιμολογούνται ξεχωριστά.</td>
+                    <td><strong>25–100&nbsp;€ / μήνα, ανά πακέτο.</strong> Έκπτωση 10% στην ετήσια συνδρομή. Η σελίδα τιμών δεν διευκρινίζει αν περιλαμβάνεται ΦΠΑ.</td>
                   </tr>
                 </tbody>
               </table>
@@ -536,12 +547,14 @@
               <li><strong>POSPal.</strong> Για παραγγελίες από την ομάδα, τοπική λειτουργία και εγκατάσταση με τους οδηγούς. Κρατάς το φορολογικό σύστημα που ήδη έχεις.</li>
               <li><strong>Butler.</strong> Για διαχείριση στο cloud και ψηφιακή βιτρίνα όπου οι πελάτες μπορούν να παραγγείλουν και να πληρώσουν.</li>
               <li><strong>Anima Menu.</strong> Για σάλα, πακέτο και διανομή, με επιλογές διασύνδεσης με ταμειακό εξοπλισμό, myDATA και πλατφόρμες παραγγελιών.</li>
+              <li><strong>DionServe.</strong> Για σάλα, πακέτο και διανομή, με διαχείριση αποθήκης και στατιστικά πωλήσεων. Μπορείς να δεις τη ροή στο δημόσιο demo.</li>
             </ul>
-            <p class="order-comparison-sources" id="order-comparison-note">Η σύγκριση έγινε από το POSPal με βάση δημόσιες πληροφορίες, που ελέγχθηκαν στις <time datetime="2026-12-07">7 Δεκεμβρίου 2026</time>. Οι δυνατότητες και οι χρεώσεις εξαρτώνται από το πακέτο και τον εξοπλισμό.</p>
+            <p class="order-comparison-sources" id="order-comparison-note">Η σύγκριση έγινε από το POSPal με βάση δημόσιες πληροφορίες. Τελευταίος έλεγχος πηγών στις <time datetime="2026-12-07">7 Δεκεμβρίου 2026</time>. Οι δυνατότητες και οι χρεώσεις εξαρτώνται από το πακέτο και τον εξοπλισμό.</p>
             <p class="order-comparison-sources">Πηγές<br>
               <a href="/times.html">Τιμές POSPal</a> · <a href="/guides/qr-menu/">QR μενού POSPal</a> · <a href="/paraggeliolipsia-xoris-wifi.html">Παραγγελίες POSPal χωρίς Wi-Fi</a><br>
               <a href="https://www.butler.gr/el-GR/services/pos">Πακέτα Butler POS</a> · <a href="https://www.butler.gr/el-GR/services/butler">Ψηφιακή βιτρίνα Butler</a> · <a href="https://www.butler.gr/el-GR/services/invoicing">Τιμολόγηση Butler</a> · <a href="https://help.butler.gr/en/articles/9752264-access-to-butler-panel">Πρόσβαση στο Butler Panel</a> · <a href="https://help.butler.gr/en/articles/10104908-the-system-stopped-printing-orders-and-receipts-what-should-i-do">Εκτυπώσεις Butler</a><br>
-              <a href="https://www.animamenu.gr/#faqSection">Δυνατότητες και FAQ Anima Menu</a> · <a href="https://www.animamenu.gr/allOffers.html">Πακέτα Anima Menu</a> · <a href="https://www.poseidon.gr/easyorders.htm">Easy Orders</a>.
+              <a href="https://www.animamenu.gr/#faqSection">Δυνατότητες και FAQ Anima Menu</a> · <a href="https://www.animamenu.gr/allOffers.html">Πακέτα Anima Menu</a> · <a href="https://www.poseidon.gr/easyorders.htm">Easy Orders</a><br>
+              <a href="https://www.dionserve.gr/">Τιμές DionServe</a> · <a href="https://www.dionserve.gr/pos-leitourgei/">Πώς λειτουργεί</a> · <a href="https://www.dionserve.gr/created-with-passion/">Δυνατότητες DionServe</a> · <a href="https://www.dionserve.gr/register-your-company/">Εγγραφή DionServe</a> · <a href="https://demo.dionserve.com/">Δημόσιο demo DionServe</a>.
             </p>
           </div>
         </section>
