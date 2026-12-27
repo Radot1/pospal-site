@@ -367,10 +367,10 @@ const cafe = (() => {
   });
   pose(1,0);
 
-  function svgElement(parent, type, attributes) {
+  function svgElement(parent, type, attributes, before=null) {
     const node = document.createElementNS(svg.namespaceURI, type);
     for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
-    parent.append(node);
+    parent.insertBefore(node,before);
     return node;
   }
 
@@ -444,14 +444,9 @@ const cafe = (() => {
     const size=step*.86;
     const fragment=document.createDocumentFragment();
     const routes=paths.map(({cells:points,duration,endX,endY},index)=>{
-      const cells=points.map(point=>({...point}));
-      for(const cell of cells) {
-        cell.tile = svgElement(fragment,'rect',{
-          x:cell.x-size/2,y:cell.y-size/2,width:size,height:size,
-          fill:'var(--accent)',opacity:0,stroke:'var(--menu-bg)','stroke-width':step*.065
-        });
-        cell.time = cell.at*duration;
-      }
+      // The leading edge usually needs only a handful of squares. Attach
+      // each once, on its first visible frame, and reuse it on reverse.
+      const cells=points.map(point=>({...point,time:point.at*duration,opacity:0}));
       const arrival = svgElement(fragment,'g',{opacity:0});
       const text = svgElement(arrival,'text',{x:endX,y:endY-5,fill:'var(--signal)',
         'font-size':mobile ? 28 : 18,'font-weight':740,stroke:'#fffef8','stroke-width':mobile ? 7 : 5,
@@ -471,12 +466,24 @@ const cafe = (() => {
         if(!scrub && route.done) continue;
         running = true;
         if(!scrub && t<0) continue;
-        for(const cell of cells) {
+        // Walk backwards so even a jump into the middle of a route can
+        // insert missing tiles in their original SVG paint order.
+        let next=arrival;
+        for(let i=cells.length-1;i>=0;i--) {
+          const cell=cells[i];
+          if (cell.tile) next=cell.tile;
           const age = t-cell.time;
-          if(!scrub && age<0) break;
+          if(!scrub && age<0) continue;
           if(!scrub && cell.done) continue;
           // One saturated leading square and a short tail of fading ink.
           const opacity = age<0 ? 0 : Math.max(0,1-Math.max(0,(age-55)/265));
+          if (opacity && !cell.tile) {
+            cell.tile=svgElement(signals,'rect',{
+              x:cell.x-size/2,y:cell.y-size/2,width:size,height:size,
+              fill:'var(--accent)',opacity:0,stroke:'var(--menu-bg)','stroke-width':step*.065
+            },next);
+            next=cell.tile;
+          }
           if (cell.opacity!==opacity) cell.tile.style.opacity = opacity;
           cell.opacity=opacity;
           cell.done = opacity<=0;

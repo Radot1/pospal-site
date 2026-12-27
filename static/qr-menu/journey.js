@@ -192,6 +192,9 @@
     // The full-size interactive table and the vector plan share an anchor.
     // The plan is culled during the close-up, including its off-camera foliage.
     const visibility=end>=.58 ? 0 : ease(.36,.43,pull);
+    // Reuse the floor plan's raster while the camera moves. Release the
+    // layer at rest (even midway through a zoom) for a sharp vector repaint.
+    plan.style.willChange=frame && pull>.1 && pull<.996 ? 'transform' : '';
     slot.style.opacity=visibility;
     // Move the outer viewport, keeping the original vector drawing intact.
     // Compensate for the scale on the fixed-width tabletop outlines.
@@ -305,6 +308,7 @@
       table.style.removeProperty('--souvenir');
       scene.style.removeProperty('transform');
       settings.style.removeProperty('bottom');
+      plan.style.willChange='';
       resetPlan();
       demonstrate(.38);
       observeArrival();
