@@ -292,7 +292,7 @@ function gridMaterial(stage, scene, slot, plan) {
   stage.addEventListener('pointermove',event=>{
     if(!view || !assembled || view.p>.19 || event.pointerType==='touch') return;
     const {x,y,scale}=view;
-    const top=Math.max(0,view.start-scrollY);
+    const top=stage.getBoundingClientRect().top;
     const i=Math.floor(event.clientX/cellSize),j=Math.floor((event.clientY-top)/cellSize);
     const time=performance.now();
     for(let b=j-2;b<=j+2;b++) for(let a=i-2;a<=i+2;a++) {

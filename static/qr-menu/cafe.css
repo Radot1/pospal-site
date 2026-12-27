@@ -74,9 +74,9 @@
 }
 
 /* One pinned viewport. Without motion the three sections stay in normal flow. */
-.tracking {height:calc(100svh + var(--travel)); position:relative; overflow-anchor:none}
+.tracking {height:calc(100svh - var(--site-bar) + var(--travel)); position:relative; overflow-anchor:none}
 .tracking .stage {
-  position:sticky; top:0; height:100svh; overflow:clip; isolation:isolate;
+  position:sticky; top:var(--site-bar); height:calc(100svh - var(--site-bar)); overflow:clip; isolation:isolate;
   background:linear-gradient(var(--paper),var(--ground) 62%);
 }
 .tracking .opening,.tracking .dispatch {
@@ -102,16 +102,24 @@
 .tracking .dispatch {height:100%; min-height:0; padding-block:8px; z-index:0}
 .tracking .dispatch .grid,.tracking .preview,.tracking .anchor,.tracking .reveal-point {display:none}
 .tracking .cafe {aspect-ratio:5/4}
-.tracking .cafe > svg {height:100%}
+.tracking .cafe > svg {height:100%;transform-origin:0 0}
 .tracking .scene .routes {
   position:absolute; inset:0; z-index:2; width:100%; overflow:visible;
   font:600 16px Commissioner,sans-serif; text-anchor:middle;
 }
+/* Only the matching pseudo-element needs each per-frame opacity.
+   Older engines fall back to ordinary custom property inheritance. */
+@property --drawing {syntax:"<number>";inherits:false;initial-value:0}
+@property --wash {syntax:"<number>";inherits:false;initial-value:0}
+@property --arrival {syntax:"<number>";inherits:false;initial-value:0}
+@property --tilt {syntax:"<number>";inherits:false;initial-value:1}
 .tracking .stage::before {
+  --drawing:inherit;
   content:""; position:absolute; inset:0; z-index:-1;
   background:#f9f8f2; opacity:var(--drawing);
 }
 .tracking .scene::before {
+  --wash:inherit;
   content:""; position:absolute; inset:-100vmax; z-index:1;
   background:#f7f5ee; opacity:var(--wash); pointer-events:none;
 }

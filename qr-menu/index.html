@@ -62,11 +62,16 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/static/qr-menu/page.css">
-<link rel="stylesheet" href="/static/qr-menu/cafe.css">
+<link rel="stylesheet" href="/static/css/pda-editorial.css?v=20260921-2">
+<link rel="stylesheet" href="/static/css/legal-links.css">
+<link rel="stylesheet" href="/static/css/article-navigation.css?v=20261111">
+<link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
+<link rel="stylesheet" href="/static/css/system-ordering-preview.css?v=footer-logo-radius">
+<link rel="stylesheet" href="/static/qr-menu/page.css?v=20261227-2">
+<link rel="stylesheet" href="/static/qr-menu/cafe.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/coasters.css">
-<link rel="stylesheet" href="/static/qr-menu/menu.css">
-<link rel="stylesheet" href="/static/qr-menu/print.css">
+<link rel="stylesheet" href="/static/qr-menu/menu.css?v=20261227-2">
+<link rel="stylesheet" href="/static/qr-menu/print.css?v=20261227-2">
 <noscript><style>.intro :is(strong,p,.action,small) {animation:none!important}</style></noscript>
 <script>
   // Set the starting poses before a direct #setup visit can paint the finished artwork.
@@ -78,23 +83,32 @@
   }
 </script>
 <script defer src="/static/qr-menu/menu.js"></script>
-<script defer src="/static/qr-menu/cafe.js"></script>
+<script defer src="/static/qr-menu/cafe.js?v=20261227-2"></script>
 <script defer src="/static/qr-menu/identities.js"></script>
-<script defer src="/static/qr-menu/print.js"></script>
+<script defer src="/static/qr-menu/print.js?v=20261227-2"></script>
 <script defer src="/static/qr-menu/page.js"></script>
 <script defer src="/static/qr-menu/logo.js"></script>
-<script defer src="/static/qr-menu/material.js"></script>
+<script defer src="/static/qr-menu/material.js?v=20261227-2"></script>
 <script defer src="/static/qr-menu/finale.js"></script>
-<script defer src="/static/qr-menu/journey.js"></script>
+<script defer src="/static/qr-menu/journey.js?v=20261227-2"></script>
 <script defer src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
 <script defer src="/static/js/ga-events.js"></script>
 <script defer src="/static/qr-menu/events.js"></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="/"><img src="/static/img/pospal-icon-96.png" width="36" height="36" alt="">POSPal</a>
-  <nav><a href="#day-31">Τι είναι δωρεάν;</a><a href="#setup">Πώς ξεκινάω;</a></nav>
-</header>
+<div class="first-order-page site-frame">
+<header class="site-header">
+    <div class="brand-bar">
+      <a class="brand" href="/" aria-label="POSPal, αρχική"><img src="/static/img/pospal-icon-96.png" alt="" width="36" height="36"><span translate="no">POS<b>Pal</b></span></a>
+      <nav class="article-site-nav" aria-label="Κύρια πλοήγηση">
+        <a href="/arthra/">Άρθρα</a>
+        <a href="/guides/" class="order-header-guides">Οδηγοί</a>
+        <a href="/times.html">Τιμές</a>
+      </nav>
+      <a class="header-download" href="/download/" aria-label="Κατέβασε για Windows">Κατέβασε<span class="order-header-platform"> για Windows</span></a>
+    </div>
+  </header>
+</div>
 <main data-clarity-mask="true">
   <div class="journey">
   <div class="stage">
@@ -315,6 +329,41 @@
     </section>
   </div>
 </main>
+<div class="first-order-page site-frame">
+<footer class="site-footer">
+    <div class="order-template-footer">
+      <div>
+        <a class="order-template-footer-brand" href="/" aria-label="POSPal, αρχική"><img src="/static/img/pospal-icon-96.png" alt="" width="32" height="32"><strong>POSPal</strong></a>
+        <p>Παραγγελιοληψία και ροή κουζίνας για Windows. Δεν είναι φορολογικό POS ή ταμειακή.</p>
+      </div>
+      <nav aria-label="Ξεκίνα με το POSPal">
+        <a href="/download/">Κατέβασε για Windows</a>
+        <a href="/times.html">Τιμές</a>
+        <a href="/guides/">Οδηγοί</a>
+      </nav>
+      <nav aria-label="Περισσότερα για την παραγγελιοληψία">
+        <a href="/arthra/">Άρθρα</a>
+        <a href="/asyrmati-paraggeliolipsia.html">Ασύρματη παραγγελιοληψία</a>
+        <a href="/pda-gia-servitoro/">Το κινητό ως PDA σερβιτόρου</a>
+      </nav>
+    </div>
+
+    <!-- POSPAL-LEGAL-LINKS:START -->
+    <p class="pospal-legal-links pospal-legal-links--sitewide">POSPal · ΖΟΥΜΠΟΥΛΗΣ ΕΡΗ ΡΟΜΠΕΡΤΟΣ · ΓΕΜΗ 195335742000</p>
+    <section class="directory-badges directory-badges--sitewide" aria-labelledby="footer-directory-title">
+      <h2 id="footer-directory-title">Βρείτε μας επίσης στο</h2>
+      <div class="directory-badges-list">
+        <a href="https://fazier.com/launches/pospal.gr" target="_blank" rel="noopener noreferrer"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&amp;theme=light" width="182" height="43" alt="Launched on Fazier" loading="lazy"></a>
+        <a href="https://twelve.tools" target="_blank" rel="noopener noreferrer"><img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" width="148" height="40" loading="lazy"></a>
+        <a href="https://launchbuck.com/p/pospal" target="_blank" rel="noopener noreferrer"><img src="https://launchbuck.com/badges/pill-neutral.png" alt="POSPal — Featured on LaunchBuck" width="168" height="49" loading="lazy"></a>
+        <a href="https://sourceforge.net/software/product/POSPal/" target="_blank" rel="noopener noreferrer"><img src="https://b.sf-syn.com/badge_img/4170665/light-default?variant_id=sf" width="125" height="143" alt="Το POSPal στο SourceForge" loading="lazy" referrerpolicy="no-referrer"></a>
+        <a class="preferred-source-link" referrerpolicy="no-referrer" href="https://www.google.com/preferences/source?q=pospal.gr&amp;hl=el" aria-label="Προσθήκη στις Προτιμώμενες πηγές στο Google"><img src="/static/img/google-preferred-sources-logo.svg" width="22" height="22" alt="" loading="lazy"><span>Προσθήκη στις Προτιμώμενες πηγές</span></a>
+      </div>
+    </section>
+    <nav class="pospal-legal-links pospal-legal-links--sitewide" aria-label="Νομικά κείμενα"><a href="/legal/">Νομικά</a><a href="/privacy/">Απόρρητο</a><a href="/cookies/">Cookies</a><a href="/terms/">Όροι</a><a href="/eula/">EULA</a><a href="/dpa/">DPA</a><a href="/subprocessors/">Πάροχοι</a></nav>
+    <!-- POSPAL-LEGAL-LINKS:END -->
+</footer>
+</div>
 <dialog data-clarity-mask="true" id="my-menu" aria-label="Προεπισκόπηση μενού">
   <button type="button" class="exit-preview" aria-label="Κλείσιμο προεπισκόπησης" autofocus>×</button>
   <div class="phone" data-menu></div>

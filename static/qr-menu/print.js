@@ -131,7 +131,7 @@ function animatePrint() {
   },{once:true});
 }
 
-function startPrint(){
+function startPrint(unpin){
   document.documentElement.classList.add('print-ready');
   document.fonts.ready.then(()=>{placeCode();animatePrint()});
   underlinePromise();
@@ -157,7 +157,7 @@ function startPrint(){
     square.style.setProperty('--delay',i*20+'ms');
     seam.append(square);
   }
-  let frame=0;
+  let frame=0, docked=false;
   function revealPaper(progress) {
     receipt.style.setProperty('--border-in',smooth(progress/.36));
     receipt.style.setProperty('--seam-in',smooth((progress-.06)/.38));
@@ -168,7 +168,8 @@ function startPrint(){
   // The sticky stage starts moving up exactly when the cafe camera stops.
   function placeCode() {
     const tracking=stage.parentElement.classList.contains('tracking') && !reduced.matches;
-    const travel=tracking ? -stage.getBoundingClientRect().top : 0;
+    const inset=tracking ? parseFloat(getComputedStyle(stage).top) : 0;
+    const travel=tracking ? inset-stage.getBoundingClientRect().top : 0;
     const flying=travel>0;
     const show=flying || !tracking;
     const previous=show?source:target;
@@ -180,6 +181,7 @@ function startPrint(){
     if(flying) source.style.visibility='hidden';
     note.style.visibility=show?'hidden':'';
     caption.style.visibility=show?'visible':'';
+    docked=false;
     if(!show) {
       receipt.classList.remove('landed');
       revealPaper(0);
@@ -194,13 +196,14 @@ function startPrint(){
       const remaining=to.top+to.height/2-anchor;
       const distance=remaining+travel;
       // Finish the handoff within the receipt anchor, even on a short laptop screen.
-      const landing=Math.max(1,Math.min(distance,travel+table.getBoundingClientRect().top));
+      const landing=Math.max(1,Math.min(distance,travel+table.getBoundingClientRect().top-inset));
       progress=travel/landing;
       const t=smooth(progress);
       dy=-Math.max(0,remaining)*(1-smooth((progress-.64)/.36));
       dx=(from.left+from.width/2-to.left-to.width/2)*(1-t);
       scale+=(from.width/to.width-1)*(1-t);
     }
+    docked=flying && progress>=1;
     revealPaper(progress);
     receipt.style.setProperty('--named',smooth(1+dy/12));
     if(dy < -1) receipt.classList.remove('landed');
@@ -219,7 +222,13 @@ function startPrint(){
     if(!frame) frame=requestAnimationFrame(check);
   }
   new ResizeObserver(schedule).observe(table);
-  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('scroll',()=>{
+    const end=unpin();
+    // Always handle the first reverse frame back across the seam.
+    if(end!=null && scrollY<end-1 && target.hidden) return;
+    if(end!=null && scrollY>end+innerHeight*1.6 && docked) return;
+    schedule();
+  },{passive:true});
   addEventListener('resize',schedule);
   reduced.addEventListener('change',schedule);
   document.fonts.ready.then(schedule);

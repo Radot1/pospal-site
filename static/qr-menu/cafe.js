@@ -374,6 +374,52 @@ const cafe = (() => {
     return node;
   }
 
+  // Geometry is independent of the displayed price. Sample detached paths
+  // once per grid spacing, outside the scrolling frame when idle time permits.
+  let geometry;
+  function routeGeometry(width) {
+    // Use the same axis-aligned squares as the marble wave. Quantise in
+    // floor-plan space so a camera move keeps the trails attached to the room.
+    const step = Math.min(20, cellSize * 1000 / Math.max(1,width));
+    if (geometry?.step===step) return geometry;
+    const routes = tables.map(({x,y,phone:[px,py]}, index) => {
+      const endX = x + px;
+      const endY = y + py;
+      // A cubic for each table. Terrace paths turn through the doorway.
+      const route = [
+        'M484 224 C484 318 545 280',
+        'M484 224 C484 342 251 249',
+        'M530 199 C639 199 595 131',
+        'M484 224 C484 316 746 239',
+        'M484 224 C484 325 593 231 593 474 C593 523 283 474',
+        'M484 224 C484 315 631 253 631 472 C631 556 489 533',
+        'M484 224 C484 314 656 225 671 453 C683 543 725 557'
+      ][index];
+      const d = `${route} ${endX} ${endY}`;
+      const path = document.createElementNS(svg.namespaceURI,'path');
+      path.setAttribute('d',d);
+      const length = path.getTotalLength();
+      const cells = [];
+      const snap = n=>Math.round(n/step)*step;
+      for(let distance=0;distance<length;distance+=step/3) {
+        const point = path.getPointAtLength(distance);
+        const x = snap(point.x), y = snap(point.y);
+        const previous = cells.at(-1);
+        if(previous && previous.x===x && previous.y===y) continue;
+        if(Math.hypot(endX-x,endY-y)<step*.85) continue;
+        cells.push({x,y,at:distance/length});
+      }
+      cells.push({x:endX,y:endY,at:1});
+      const duration = 920 + (length-190)*.49;
+      return {cells,duration,endX,endY};
+    });
+    geometry={step,routes};
+    return geometry;
+  }
+  window.requestIdleCallback?.(()=>{
+    if (motionOK.matches && !geometry) routeGeometry(stage.clientWidth);
+  });
+
   let active;
   const plants = svg.querySelector('.plants');
   function broadcast(value, animate, onFirstArrival, scrub=false) {
@@ -392,48 +438,21 @@ const cafe = (() => {
       {transform:'translate(0,0)'},{transform:'translate(3px,-2px)',offset:.38},
       {transform:'translate(-1px,1px)',offset:.7},{transform:'translate(0,0)'}
     ],{delay:1450,duration:2700,easing:'ease-in-out'});
-    const mobile = stage.clientWidth < 520;
-    // Use the same axis-aligned squares as the marble wave. Quantise in
-    // floor-plan space so a camera move keeps the trails attached to the room.
-    const step = Math.min(20, cellSize * 1000 / Math.max(1,stage.clientWidth));
-    const size = step * .86;
-    const routes = tables.map(({x,y,phone:[px,py]}, index) => {
-      const endX = x + px;
-      const endY = y + py;
-      // A cubic for each table. Terrace paths turn through the doorway.
-      const route = [
-        'M484 224 C484 318 545 280',
-        'M484 224 C484 342 251 249',
-        'M530 199 C639 199 595 131',
-        'M484 224 C484 316 746 239',
-        'M484 224 C484 325 593 231 593 474 C593 523 283 474',
-        'M484 224 C484 315 631 253 631 472 C631 556 489 533',
-        'M484 224 C484 314 656 225 671 453 C683 543 725 557'
-      ][index];
-      const d = `${route} ${endX} ${endY}`;
-      const path = svgElement(signals,'path',{d,fill:'none'});
-      const length = path.getTotalLength();
-      const cells = [];
-      const snap = n=>Math.round(n/step)*step;
-      for(let distance=0;distance<length;distance+=step/3) {
-        const point = path.getPointAtLength(distance);
-        const x = snap(point.x), y = snap(point.y);
-        const previous = cells.at(-1);
-        if(previous && previous.x===x && previous.y===y) continue;
-        if(Math.hypot(endX-x,endY-y)<step*.85) continue;
-        cells.push({x,y,at:distance/length});
-      }
-      path.remove();
-      cells.push({x:endX,y:endY,at:1});
-      const duration = 920 + (length-190)*.49;
+    const width=stage.clientWidth;
+    const mobile=width<520;
+    const {step,routes:paths}=routeGeometry(width);
+    const size=step*.86;
+    const fragment=document.createDocumentFragment();
+    const routes=paths.map(({cells:points,duration,endX,endY},index)=>{
+      const cells=points.map(point=>({...point}));
       for(const cell of cells) {
-        cell.tile = svgElement(signals,'rect',{
+        cell.tile = svgElement(fragment,'rect',{
           x:cell.x-size/2,y:cell.y-size/2,width:size,height:size,
           fill:'var(--accent)',opacity:0,stroke:'var(--menu-bg)','stroke-width':step*.065
         });
         cell.time = cell.at*duration;
       }
-      const arrival = svgElement(signals,'g',{opacity:0});
+      const arrival = svgElement(fragment,'g',{opacity:0});
       const text = svgElement(arrival,'text',{x:endX,y:endY-5,fill:'var(--signal)',
         'font-size':mobile ? 28 : 18,'font-weight':740,stroke:'#fffef8','stroke-width':mobile ? 7 : 5,
         'paint-order':'stroke','stroke-linejoin':'round'});
@@ -441,6 +460,7 @@ const cafe = (() => {
       return {cells,duration,arrival,price:prices[index],delay:[0,115,65,215,470,340,405][index]};
     });
 
+    signals.append(fragment);
     const start = performance.now();
     function draw(now) {
       let running = false;

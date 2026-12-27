@@ -8,7 +8,8 @@
 .menu,.sheet {color:var(--menu-ink);font:400 4cqw/1.26 var(--serif);text-align:left}
 .menu {position:absolute;inset:11cqw 5.65cqw 9cqw;display:flex;flex-direction:column}
 .preview .menu {bottom:max(25cqw,calc(10cqw + 44px))}
-.tracking .scene .menu {bottom:calc(9cqw + var(--tools,0) * max(16cqw,1cqw + 44px))}
+@property --menu-controls {syntax:"<number>";inherits:false;initial-value:0}
+.tracking .scene .menu {bottom:calc(9cqw + var(--menu-controls,0) * max(16cqw,1cqw + 44px))}
 .menu button,.sheet button {border:none;background:none;cursor:pointer;color:inherit;padding:0;font:inherit}
 .menu :focus-visible,.sheet :focus-visible {outline:2px solid currentColor;outline-offset:-2px}
 .menu button:hover,.sheet button:hover {text-decoration:underline;text-underline-offset:.2em}

@@ -13,11 +13,25 @@
   const grid = stage.querySelector('.grid');
   const slot = stage.querySelector('.cafe');
   const plan = slot.querySelector('svg');
+  const fixedStrokes=Array.from(plan.querySelectorAll('[vector-effect="non-scaling-stroke"]'),
+    node=>({node,width:Number(node.getAttribute('stroke-width'))}));
+  function resetPlan() {
+    if (!plan.style.transform) return;
+    plan.style.transform='';
+    for(const {node} of fixedStrokes) node.style.strokeWidth='';
+  }
   const signals = plan.querySelector('.signals');
   const material = gridMaterial(stage,scene,slot,plan);
   const ending = menuFinale(stage,scene,slot,material);
   const close = document.querySelector('.close');
   const guide=document.querySelector('.guidebook');
+  const paper=guide.querySelector('#day-31');
+  const table=scene.querySelector('.table');
+  const venue=phone.querySelector('.venue');
+  const menu=phone.querySelector('.menu');
+  // The sticky stage releases at this document offset. Share it with the
+  // receipt so it needn't measure the animated stage while it is pinned.
+  const unpin=()=>dims && dims.start+dims.travel+dims.hold+dims.tail;
   const regions=[intro,code,phone,settings,lookToggle.parentElement,editor,guest,close];
   function syncAccess() {
     for(const region of regions) {
@@ -82,7 +96,7 @@
     const targetRect=close.querySelector('.code').getBoundingClientRect();
     const next={w,h,mobile,hold,tail,qx:targetRect.left+targetRect.width/2-stageRect.left,
       qy:targetRect.top+targetRect.height/2-stageRect.top,qrSize:targetRect.width,diameter,rest,fieldTop:fieldTop+2*offset,width,slotWidth:slotRect.width,
-      left,top,introHeight,travel,start:track.getBoundingClientRect().top+scrollY};
+      left,top,introHeight,travel,start:track.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(stage).top)};
     if (dims && Object.keys(next).every(key=>dims[key]===next[key])) return;
     dims=next;
     track.style.setProperty('--travel',(travel+hold+tail)+'px');
@@ -120,7 +134,7 @@
     // without changing the speed of the lens.
     const zoom=approach*(1-ease(0,.54,pull));
     cafe.setMoment(ease(.82,.952,p),p>=.9 && !end);
-    scene.style.setProperty('--seated',ease(.54,.78,pull));
+    table.style.setProperty('--seated',ease(.54,.78,pull));
     const room=ease(.26,.87,pull);
     const shift=ease(.435,.985,pull);
     const closeX=mobile ? w/2-px*drawingScale : w/2+Math.min(w*.156,235)-px*closeScale;
@@ -135,13 +149,14 @@
     const stageStyle=stage.style;
     // Keep the bottom line clear of the rim, even on short landscape screens.
     const clearance=introHeight+20-(y-r*drawingScale);
-    stageStyle.setProperty('--rise',-Math.min(Math.max(p*travel,clearance),introHeight+50)+'px');
+    intro.style.setProperty('--rise',-Math.min(Math.max(p*travel,clearance),introHeight+50)+'px');
     openingProgress=Math.max(openingProgress,clamp(p/.11));
     stageStyle.setProperty('--drawing',room*(1-ease(.18,.6,end)));
     const focus=ease(.48,.91,zoom);
     scene.style.setProperty('--wash',focus*(mobile ? .95 : .76));
-    scene.style.setProperty('--props',1-focus);
-    phone.style.setProperty('--mast',ease(.23,.334,p));
+    table.style.setProperty('--props',1-focus);
+    code.style.opacity=1-focus;
+    venue.style.setProperty('--mast',ease(.23,.334,p));
     scene.style.transform=`translate(${x-size/2}px,${y-size/2}px) scale(${drawingScale/closeScale})`;
     phone.style.setProperty('--tilt',1-zoom);
     grid.style.opacity=(1-.53*room+.53*ease(.15,.55,end))*(1-.8*ease(.7,.95,end));
@@ -155,15 +170,17 @@
     reveal(intro,1-ease(.046,.109,p));
     demonstrate(p);
     reveal(lookToggle.parentElement,edit);
-    if(edit<.8) setLooks(false);
+    if(edit<.8 && !looks.hidden) setLooks(false);
     reveal(settings,controls);
-    scene.style.setProperty('--tools',controls);
+    venue.style.setProperty('--tools',controls);
+    toolsPanel.style.opacity=controls;
+    menu.style.setProperty('--menu-controls',controls);
     if (controls<=.75 && scene.classList.contains('editing')) {
       phone.dispatchEvent(new Event('dismissmenu'));
     }
     scene.classList.toggle('editing',controls>.75);
     if(controls<.5 && options.open) options.open=false;
-    scene.style.setProperty('--souvenir',scene.classList.contains('has-print') ? ease(.045,.215,pull) : 0);
+    table.style.setProperty('--souvenir',scene.classList.contains('has-print') ? ease(.045,.215,pull) : 0);
     settings.style.setProperty('--stack',1-ease(.303,.37,p)*(1-ease(.515,.57,p)));
     reveal(editor,edit);
     if (edit<.8 && !guest.classList.contains('offstage')) {
@@ -176,17 +193,17 @@
     // The plan is culled during the close-up, including its off-camera foliage.
     const visibility=end>=.58 ? 0 : ease(.36,.43,pull);
     slot.style.opacity=visibility;
-    if (visibility && !end) {
-      plan.setAttribute('viewBox',[
-        ax+(left-x)/drawingScale,ay+(top-y)/drawingScale,
-        slotWidth/drawingScale,slotWidth*.8/drawingScale
-      ].join(' '));
-    }
-    if(end && plan.getAttribute('viewBox')!=='0 0 1000 800') plan.setAttribute('viewBox','0 0 1000 800');
+    // Move the outer viewport, keeping the original vector drawing intact.
+    // Compensate for the scale on the fixed-width tabletop outlines.
+    if (visibility && pull<1) {
+      const k=drawingScale/wideScale;
+      plan.style.transform=`translate(${x-left-ax*drawingScale}px,${y-top-ay*drawingScale}px) scale(${k})`;
+      for(const {node,width} of fixedStrokes) node.style.strokeWidth=width/k;
+    } else resetPlan();
     material.update({w,h,x,y,scale:drawingScale,closeScale,p,pull,left,top,zoom,start:dims.start});
     ending.draw(dims,end,x,y,closeScale/wideScale);
     const arrivalProgress=ease(.78,.97,end);
-    guide.style.setProperty('--arrival',arrivalProgress);
+    paper.style.setProperty('--arrival',arrivalProgress);
     stageStyle.setProperty('--arrival',arrivalProgress);
     syncAccess();
     if(displaced && (edit>.8 || controls>.8 || end>.94 || p<.046)) {
@@ -262,10 +279,10 @@
       measure();
     } else {
       cafe.setMoment(1,true);
-      scene.style.removeProperty("--seated");
+      table.style.removeProperty("--seated");
       ending.reset();
       for(const region of regions) region.inert=false;
-      guide.style.removeProperty('--arrival');
+      paper.style.removeProperty('--arrival');
       guide.style.removeProperty('--peek');
       track.after(close);
       material.reset();
@@ -280,12 +297,15 @@
         el.classList.remove('offstage');
         el.style.removeProperty('opacity');
       }
+      toolsPanel.style.removeProperty('opacity');
+      venue.style.removeProperty('--tools');
+      menu.style.removeProperty('--menu-controls');
       phone.style.removeProperty('--tilt');
-      scene.style.removeProperty('--props');
-      scene.style.removeProperty('--souvenir');
+      table.style.removeProperty('--props');
+      table.style.removeProperty('--souvenir');
       scene.style.removeProperty('transform');
       settings.style.removeProperty('bottom');
-      plan.setAttribute('viewBox','0 0 1000 800');
+      resetPlan();
       demonstrate(.38);
       observeArrival();
     }
@@ -334,6 +354,6 @@
   const observer=new ResizeObserver(measure);
   for (const el of [stage,settings,slot,intro,close]) observer.observe(el);
   configure();
-  startPrint();
+  startPrint(unpin);
   document.fonts.ready.then(measure);
 })();
