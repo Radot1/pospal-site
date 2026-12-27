@@ -1,0 +1,260 @@
+/* The room and price editor share the same sticky stage. */
+
+.service {position:relative}
+.dispatch {
+  display:grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.65fr);
+  grid-template-rows:auto auto;
+  align-content:center;
+  gap:20px 2vw;
+  padding:44px max(3vw,calc((100vw - 1500px)/2));
+  min-height:80svh;
+}
+.cafe {
+  grid-area:1/2/3/3;
+  justify-self:center;
+  width:min(100%,112svh);
+  transform-origin:50% 48.75%;
+  pointer-events:none;
+}
+.cafe > svg {display:block; width:100%; overflow:visible; font:600 16px Commissioner,sans-serif; text-anchor:middle}
+.dispatch {background:#f9f8f2}
+.dispatch .grid {opacity:.48; --rule:#d8dbce}
+.cafe {
+  --upholstery:color-mix(in srgb,var(--accent) 32%,#fffef7);
+  --signal:var(--accent);
+}
+.dispatch .guest .mast {display:none}
+.scene {--seated:0}
+.tracking .scene .phone.offstage .venue {visibility:hidden}
+@media(prefers-color-scheme:dark) {
+  .dispatch {background:var(--ground)}
+  .dispatch .grid {--rule:#3a5143}
+}
+.reveal-point {position:absolute; bottom:35%; height:1px; width:1px}
+.editor {grid-area:1/1; align-self:end; justify-self:center; width:100%; max-width:440px}
+.editor h2 {font-size:clamp(28px,min(2.7vw,5.2svh),44px)}
+.editor h2 span {display:block}
+@media(min-width:761px) and (max-height:720px) {
+  .tracking .editor h2 {font-size:clamp(24px,4.2svh,30px)}
+  .tracking .editor p {margin-block:10px}
+  .tracking .guest {width:min(100%,34svh)}
+}
+.editor p {font-size:clamp(16px,1.35vw,20px); margin-block:18px}
+.guest {
+  grid-area:2/1;
+  align-self:start;
+  justify-self:center;
+  margin:0;
+  width:min(100%,310px,39svh);
+  aspect-ratio:1.13;
+  mask-image:linear-gradient(to bottom,black 91%,transparent);
+}
+@media(min-width:761px) and (max-width:1040px) {
+  .dispatch {grid-template-columns: minmax(290px,1fr) 1.65fr}
+  .dispatch .action {padding:15px 10px; font-size:14px}
+  .controls input {width:5em}
+}
+@media(max-width:760px) {
+  .dispatch {grid-template-columns:100%; grid-template-rows:auto auto auto; padding:24px 12px; gap:18px; text-align:center}
+  .cafe {grid-area:1/1; width:min(104%,52svh)}
+  .editor {grid-area:2/1; max-width:450px}
+  .editor h2 {font-size:clamp(24px,6.6vw,32px)}
+  .editor p {margin:10px auto 16px; max-width:32ch}
+  .guest {grid-area:3/1; width:min(65vw,26svh); aspect-ratio:1.19}
+  .controls {gap:6px}
+  .dispatch .action {padding:14px 10px}
+  .dispatch input {padding:13px 10px}
+}
+@media(max-width:760px) and (max-height:739px) {
+  .dispatch {gap:12px; padding-block:12px}
+  .cafe {width:min(100%,49svh)}
+  .editor p {margin-block:8px 10px}
+  .guest {width:min(65vw,24svh)}
+}
+
+/* One pinned viewport. Without motion the three sections stay in normal flow. */
+.tracking {height:calc(100svh + var(--travel)); position:relative; overflow-anchor:none}
+.tracking .stage {
+  position:sticky; top:0; height:100svh; overflow:clip; isolation:isolate;
+  background:linear-gradient(var(--paper),var(--ground) 62%);
+}
+.tracking .opening,.tracking .dispatch {
+  position:absolute; inset:0; pointer-events:none; background:none; overflow:visible;
+}
+.tracking .opening {isolation:auto}
+.tracking .opening .grid {mask-image:linear-gradient(transparent,#000 38%)}
+.tracking .intro,.tracking .editor,.tracking .guest {pointer-events:auto}
+.tracking .intro {transform:translateY(var(--rise))}
+.tracking .scene {
+  position:absolute; top:0; left:0; margin:0; z-index:1;
+  width:var(--diameter); transform-origin:center;
+}
+.tracking .scene .table {display:block}
+.tracking .customize,.tracking .service {display:contents}
+.tracking .settings {
+  --ink:#11261a; --green:#106334; --paper:#f8f6ef;
+  position:absolute; z-index:4; left:max(7%,calc(50% - 515px));
+  top:50%; width:min(38%,450px); color:var(--ink);
+  transform:translateY(-50%);
+}
+.tracking .settings h2 {font-size:clamp(35px,3.8vw,56px); margin-bottom:24px}
+.tracking .dispatch {height:100%; min-height:0; padding-block:8px; z-index:0}
+.tracking .dispatch .grid,.tracking .preview,.tracking .anchor,.tracking .reveal-point {display:none}
+.tracking .cafe {aspect-ratio:5/4}
+.tracking .cafe > svg {height:100%}
+.tracking .scene .routes {
+  position:absolute; inset:0; z-index:2; width:100%; overflow:visible;
+  font:600 16px Commissioner,sans-serif; text-anchor:middle;
+}
+.tracking .stage::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:#f9f8f2; opacity:var(--drawing);
+}
+.tracking .scene::before {
+  content:""; position:absolute; inset:-100vmax; z-index:1;
+  background:#f7f5ee; opacity:var(--wash); pointer-events:none;
+}
+.tracking .scene .code {z-index:0; opacity:var(--props)}
+.tracking .scene .phone {z-index:1}
+.tracking .offstage,.tracking .offstage * {pointer-events:none}
+.tracking .stage>.opening canvas {z-index:2}
+@media (prefers-color-scheme:dark) {
+  .tracking .stage::before {background:var(--ground)}
+}
+@media(max-width:760px) {
+  .tracking .settings {
+    width:min(88%,410px); left:50%; top:auto; bottom:3svh;
+    transform:translateX(-50%);
+  }
+  .tracking .settings h2 {font-size:clamp(24px,3.55svh,32px); margin-bottom:8px}
+  .tracking .settings #venue {font-size:19px; padding-block:7px}
+  .tracking .settings #venue:focus-visible {outline-offset:1px}
+  .tracking .upload {margin-top:4px; gap:0 10px}
+  .tracking .settings fieldset {margin:9px 0}
+  .tracking .settings input[type=color] {height:clamp(32px,5svh,44px)}
+  .tracking .settings .reset {font-size:14px}
+  .tracking .settings fieldset label {font-size:14px; gap:5px}
+  .tracking .dispatch {gap:12px}
+}
+@media(max-height:700px) {
+  .tracking .settings fieldset {margin-block:6px}
+  .tracking .settings h2 {margin-bottom:12px}
+}
+
+.room {
+  grid-area:1/2/3/3; align-self:center;
+  display:grid; justify-items:center; gap:5px;
+}
+.room .cafe {grid-area:auto; width:min(100%,calc((100svh - 104px)*1.25))}
+.swatches {
+  display:flex; align-items:stretch; width:100%;
+  margin:20px auto 23px; color:var(--ink);
+  pointer-events:auto;
+}
+.swatches button {
+  position:relative; flex:1; border:none; padding:0;
+  background:var(--swatch); color:var(--stock);
+  height:clamp(64px,9svh,85px); cursor:pointer;
+}
+.swatches svg {display:block; width:72%; height:74%; margin:auto; transform:translateY(-2px); overflow:visible}
+.swatches button:focus-visible {z-index:1}
+@media (prefers-reduced-motion:no-preference) {
+  .swatches button,.swatches button::before {transition:transform .18s ease-out}
+  .swatches button:focus-visible {transform:translateY(-4px)}
+  @media (hover:hover) {
+    .swatches button:hover {transform:translateY(-4px)}
+  }
+  .venue svg {animation:imprint .28s ease-out}
+  @keyframes imprint {from {opacity:.2}}
+  .phone {transition:background-color .27s}
+  .cafe [fill="var(--accent)"] {transition:fill .27s}
+}
+.room .swatches {width:min(94%,380px); margin:0 auto 9px}
+.room .swatches button {height:58px}
+.venue[data-sample]:not([data-sample=""]) strong {display:none}
+.venue svg {width:52%; color:var(--accent)}
+.tracking .settings h2 {font-size:clamp(34px,3.35vw,50px)}
+.tracking .settings fieldset {margin-top:20px}
+@media(max-width:760px) {
+  .room {grid-area:1/1; gap:0}
+  .room .cafe {width:min(100%,47svh);--lane-ends:inline}
+  .room .swatches {width:min(95%,325px)}
+  .swatches button,.room .swatches button {height:clamp(46px,6.6svh,56px)}
+  .settings .swatches {margin:10px auto 12px}
+  .tracking .settings {bottom:2svh}
+  .tracking .settings h2 {font-size:clamp(22px,3.1svh,28px); margin-bottom:0}
+  .tracking .settings fieldset {margin-block:5px}
+  .tracking .settings .upload label {min-height:36px}
+  .tracking .settings .reset {padding-block:5px}
+  .tracking .dispatch {gap:8px}
+  .dispatch .guest {
+    aspect-ratio:auto;height:119px;width:min(78vw,265px);
+    mask-image:linear-gradient(black 93%,transparent);overflow:hidden;
+  }
+  .dispatch .guest .phone {height:auto;aspect-ratio:1/2;border-radius:12cqw}
+  .dispatch .guest .phone::before {
+    content:"";position:absolute;top:3cqw;left:38%;width:24%;height:4cqw;
+    border-radius:4cqw;background:#19201c;
+  }
+  .dispatch .guest .menu {inset:10cqw 6cqw auto}
+  .dispatch .guest .catalog {flex:none}
+  .dispatch .guest .veil {height:106px;place-items:start center;padding-top:4px}
+  .dispatch .guest .sheet {max-height:100%;padding:6px 12px}
+  .dispatch .guest .sheet h3 {margin:0 34px 3px 0}
+  .dispatch .guest .extra {padding:4px 34px 4px 0}
+  .dispatch .guest .sheet .dismiss {top:0;right:2px;border:none}
+}
+@media(max-width:760px) and (max-height:700px) {
+  .room .cafe {width:min(100%,43svh)}
+  .tracking .settings h2 {font-size:20px}
+  .tracking .settings .upload {font-size:13px}
+}
+
+.material {position:absolute;inset:0;pointer-events:none;z-index:0}
+.material.rubbing {z-index:1}
+.journey:not(.tracking) .material {display:none}
+
+/* Final frame stays on the same grid as the opening table. */
+.last-print {position:absolute;inset:0;pointer-events:none;z-index:0}
+.offer h2 strong {color:var(--green)}
+.tracking .close {
+  position:absolute;z-index:3;inset:0;width:100%;height:fit-content;
+  max-width:1100px;grid-template-columns:1fr minmax(214px,32%);
+  gap:5svh 7%;align-items:center;padding:3svh 5vw;
+}
+.tracking .offer h2 {font-size:clamp(34px,min(4.4vw,7.4svh),62px)}
+.tracking .offer p {margin:1.2em 0;max-width:36ch}
+.tracking .close>small {padding-top:2svh}
+.tracking .close .souvenir {align-self:center}
+@media(max-width:760px){
+  .tracking .close {display:flex;text-align:center;padding:2svh 5vw;gap:3svh}
+  .tracking .souvenir {display:block;width:min(56vw,29svh,240px)}
+  .tracking .souvenir .code {width:100%;padding:4.7%}
+  .tracking .offer h2 {font-size:clamp(29px,4.7svh,42px)}
+  .tracking .offer p {font-size:clamp(15px,2.1svh,18px);line-height:1.35;margin:1.6svh auto}
+  .tracking .offer a {margin:0 auto 1svh}
+  .tracking .offer small {margin-bottom:1svh}
+  .tracking .offer a:last-child {display:block;font-size:14px;margin-bottom:0}
+  .tracking .close>small {font-size:12px;line-height:1.4;max-width:56ch}
+}
+@media(max-height:700px) and (max-width:760px){
+  .tracking .close {gap:2svh}
+  .tracking .offer .action {padding:12px 16px}
+  .tracking .souvenir {width:25svh}
+  .tracking .offer small {font-size:12px}
+}
+
+
+@media(max-width:760px) and (max-height:700px) {
+  .tracking .editor p {font-size:15px;margin:6px auto}
+  .tracking .editor h2 {font-size:clamp(18px,5.5vw,22px)}
+  .tracking .controls {margin-top:5px}
+  .tracking .guest {width:min(78vw,248px);height:111px}
+  .tracking .offer p {margin-block:8px}
+}
+
+@media(prefers-color-scheme:dark) {
+  .cafe {--terrace:#789282;--joints:#657f71;--floor:#9fb3a5}
+  .cafe .room-frame {stroke:#dbeae0}
+}

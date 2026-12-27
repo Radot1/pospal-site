@@ -38,6 +38,10 @@
   }
 
   function resolvePageType(pathname) {
+    if (/^\/qr-menu(?:\/index\.html|\/)?$/.test(pathname)) {
+      return "qr_menu";
+    }
+
     if (pathname === "/" || pathname === "/index.html") {
       return "home";
     }
@@ -356,6 +360,10 @@
 
         var trigger = target.closest("[data-faq-trigger], summary");
         if (!trigger) {
+          return;
+        }
+        // The menu designer also uses a disclosure for colour controls.
+        if (PAGE_TYPE === "qr_menu" && !trigger.closest(".questions, .ordering")) {
           return;
         }
 
