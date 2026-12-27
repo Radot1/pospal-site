@@ -195,7 +195,7 @@ function gridMaterial(stage, scene, slot, plan) {
   // mapped back through the existing camera, including chair and tree overhang.
   function resolve(table,t) {
     const {w,h,x,y,scale,closeScale,left,top}=view;
-    const step=cellSize;
+    const step=table ? cellSize : 28;
     const ratio=table ? closeScale/scale : 1;
     const localX=table ? x-66*scale : left;
     const localY=table ? y-66*scale : top;

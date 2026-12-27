@@ -101,7 +101,13 @@
 .tracking .settings h2 {font-size:clamp(35px,3.8vw,56px); margin-bottom:24px}
 .tracking .dispatch {height:100%; min-height:0; padding-block:8px; z-index:0}
 .tracking .dispatch .grid,.tracking .preview,.tracking .anchor,.tracking .reveal-point {display:none}
-.tracking .cafe {aspect-ratio:5/4}
+.tracking .cafe {position:relative;aspect-ratio:5/4}
+/* Include both ends of the terrace beyond the 1000-unit SVG viewport. */
+.cafe-cache {
+  position:absolute;left:-20%;top:0;width:140%;height:100%;
+  transform-origin:50% 48.75%;pointer-events:none;
+}
+.cafe-cache:not([hidden]) {will-change:transform}
 .tracking .cafe > svg {height:100%;transform-origin:0 0}
 .tracking .scene .routes {
   position:absolute; inset:0; z-index:2; width:100%; overflow:visible;

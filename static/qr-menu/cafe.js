@@ -365,6 +365,11 @@ const cafe = (() => {
     if(!motionOK.matches) {elapsed=0;pose(moment,0);}
     syncMotion();
   });
+  // Capture the entrance pose once. Never bake the animated central
+  // table, price trails, or a visitor's uploaded artwork into this layer.
+  pose(0,0);
+  const still=svg.cloneNode(true);
+  still.querySelectorAll('.anchor,.signals').forEach(node=>node.remove());
   pose(1,0);
 
   function svgElement(parent, type, attributes, before=null) {
@@ -520,5 +525,5 @@ const cafe = (() => {
     active = requestAnimationFrame(draw);
   }
 
-  return {setUpdating, setMoment, broadcast, anchor:tables[0]};
+  return {setUpdating, setMoment, broadcast, still, anchor:tables[0]};
 })();

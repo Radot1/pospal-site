@@ -35,7 +35,9 @@ function menuFinale(stage,scene,slot,material) {
     const particles=[];
     const unit=slotWidth/1000;
     const x=left+500*unit, y=top+390*unit;
-    const step=Math.min(cellSize,Math.max(7,Math.round(slotWidth/48)));
+    // Use 12px on phones. Scale up on wide floor plans to keep the particle
+    // budget bounded, including at the desktop breakpoint.
+    const step=Math.max(12,Math.round(slotWidth/34));
     const rows=[];
     for(let j=Math.floor((y-456*unit)/step);j<Math.ceil((y+456*unit)/step);j++){
       const cells=[];

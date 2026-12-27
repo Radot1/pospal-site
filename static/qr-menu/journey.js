@@ -13,6 +13,79 @@
   const grid = stage.querySelector('.grid');
   const slot = stage.querySelector('.cafe');
   const plan = slot.querySelector('svg');
+  // A single, bounded bitmap for the masked zoom. The live SVG remains
+  // mounted for its shared definitions, interactions and animated poses.
+  const snapshot=document.createElement('canvas');
+  snapshot.className='cafe-cache';
+  snapshot.setAttribute('aria-hidden','true');
+  snapshot.hidden=true;
+  slot.append(snapshot);
+  const dark=matchMedia('(prefers-color-scheme:dark)');
+  const compact=matchMedia('(max-width:760px)');
+  const idle=window.requestIdleCallback || (fn=>setTimeout(fn,60));
+  let requested='', ready='', pending=false;
+
+  function prepareRoom() {
+    pending=false;
+    if(!requested || requested===ready || !eligible.matches) return;
+    const key=requested;
+    const [paper,ink,accent]=key.split('|');
+    const drawing=cafe.still;
+    drawing.setAttribute('viewBox','-200 0 1400 800');
+    drawing.setAttribute('width',1400);
+    drawing.setAttribute('height',800);
+    drawing.style.cssText=`--menu-bg:${paper};--menu-ink:${ink};--accent:${accent};
+      --upholstery:color-mix(in srgb,var(--accent) 32%,#fffef7);
+      font:600 16px sans-serif;text-anchor:middle;color:#11261a`;
+    const palette=getComputedStyle(plan);
+    for(const name of ['--lane-ends','--floor','--terrace','--joints'])
+      drawing.style.setProperty(name,palette.getPropertyValue(name));
+    drawing.querySelector('.room-frame').style.stroke=dark.matches?'#dbeae0':'';
+    // Self-contained SVG images cannot load external resources. Reuse
+    // the same QR modules as the opening instead of fetching an image.
+    const qr=drawing.querySelector('#print image');
+    if(qr) {
+      const path=document.createElementNS(plan.namespaceURI,'path');
+      let d='';
+      modules.forEach((row,j)=>[...row].forEach((bit,i)=>{
+        if(bit==='1') d+='M'+i+' '+j+'h1v1h-1Z';
+      }));
+      path.setAttribute('d',d);
+      path.setAttribute('transform','translate(-12 -12) scale('+24/33+')');
+      path.setAttribute('fill','#07120b');
+      qr.replaceWith(path);
+    }
+    const image=new Image();
+    image.onload=()=>{
+      if(requested!==key || !eligible.matches) return;
+      const ctx=snapshot.getContext('2d');
+      if(!ctx) return;
+      snapshot.width=1400;
+      snapshot.height=800;
+      ctx.drawImage(image,0,0);
+      ready=key;
+    };
+    image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(drawing));
+  }
+
+  function warmRoom() {
+    if(!eligible.matches) return;
+    // At the end of the automatic phone demo the second preset is active.
+    const palette=manual ? colors.map(field=>field.value) : identities[1].colors;
+    const key=[...palette,dark.matches,compact.matches].join('|');
+    if(requested===key) return;
+    requested=key;
+    if(!pending && key!==ready) {
+      pending=true;
+      idle(prepareRoom);
+    }
+  }
+  function showSnapshot(show) {
+    if(snapshot.hidden===!show) return;
+    snapshot.hidden=!show;
+    plan.style.opacity=show?'0':'';
+    if(!show) snapshot.style.transform='';
+  }
   const fixedStrokes=Array.from(plan.querySelectorAll('[vector-effect="non-scaling-stroke"]'),
     node=>({node,width:Number(node.getAttribute('stroke-width'))}));
   function resetPlan() {
@@ -133,7 +206,8 @@
     // Follow the handset into the room, then move the framing sideways
     // without changing the speed of the lens.
     const zoom=approach*(1-ease(0,.54,pull));
-    cafe.setMoment(ease(.82,.952,p),p>=.9 && !end);
+    // Let the last construction tiles clear before the walk and service begin.
+    cafe.setMoment(ease(.912,1,p),p>=1 && !end);
     table.style.setProperty('--seated',ease(.54,.78,pull));
     const room=ease(.26,.87,pull);
     const shift=ease(.435,.985,pull);
@@ -169,6 +243,7 @@
         (zoom>.48 && code.contains(active))) displaced=true;
     reveal(intro,1-ease(.046,.109,p));
     demonstrate(p);
+    if(!requested || (manual && p<.74)) warmRoom();
     reveal(lookToggle.parentElement,edit);
     if(edit<.8 && !looks.hidden) setLooks(false);
     reveal(settings,controls);
@@ -194,11 +269,17 @@
     const visibility=end>=.58 ? 0 : ease(.36,.43,pull);
     // Reuse the floor plan's raster while the camera moves. Release the
     // layer at rest (even midway through a zoom) for a sharp vector repaint.
-    plan.style.willChange=frame && pull>.1 && pull<.996 ? 'transform' : '';
+    const cached=visibility>0 && pull<.955 && ready!=='' && ready===requested &&
+      !publication && !priceEdited;
+    showSnapshot(cached);
+    plan.style.willChange=!cached && frame && pull>.1 && pull<.996 ? 'transform' : '';
     slot.style.opacity=visibility;
     // Move the outer viewport, keeping the original vector drawing intact.
     // Compensate for the scale on the fixed-width tabletop outlines.
-    if (visibility && pull<1) {
+    if(cached) {
+      resetPlan();
+      snapshot.style.transform=`translate(${x-left-ax*wideScale}px,${y-top-ay*wideScale}px) scale(${drawingScale/wideScale})`;
+    } else if (visibility && pull<1) {
       const k=drawingScale/wideScale;
       plan.style.transform=`translate(${x-left-ax*drawingScale}px,${y-top-ay*drawingScale}px) scale(${k})`;
       for(const {node,width} of fixedStrokes) node.style.strokeWidth=width/k;
@@ -308,6 +389,9 @@
       table.style.removeProperty('--souvenir');
       scene.style.removeProperty('transform');
       settings.style.removeProperty('bottom');
+      showSnapshot(false);
+      requested=ready='';
+      snapshot.width=snapshot.height=0;
       plan.style.willChange='';
       resetPlan();
       demonstrate(.38);
@@ -357,6 +441,12 @@
   eligible.addEventListener('change',configure);
   const observer=new ResizeObserver(measure);
   for (const el of [stage,settings,slot,intro,close]) observer.observe(el);
+  for(const field of fields) field.addEventListener('change',warmRoom);
+  stage.addEventListener('click',event=>{
+    if(event.target.closest('.swatches button,.reset')) warmRoom();
+  });
+  dark.addEventListener('change',warmRoom);
+  compact.addEventListener('change',warmRoom);
   configure();
   startPrint(unpin);
   document.fonts.ready.then(measure);
