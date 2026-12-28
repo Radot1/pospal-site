@@ -1,0 +1,31 @@
+.dispatch {--surface:#f9f8f2;background:var(--surface);position:relative;isolation:isolate}
+@media(prefers-color-scheme:dark){.dispatch{--surface:var(--ground)}}
+.room {min-width:0;width:100%}
+.room .cafe {position:relative;aspect-ratio:5/4}
+.cafe-reveal {
+  position:absolute;inset:0 -20%;overflow:hidden;pointer-events:none;
+  background:transparent;
+}
+.cafe-reveal canvas {display:block;width:100%;height:100%;image-rendering:pixelated}
+.souvenir .code {position:relative;display:block;padding:4.7%;background:white;aspect-ratio:1}
+.souvenir .code img {display:block;width:100%;height:100%}
+.souvenir .code canvas {position:absolute;inset:9.73%;width:80.54%;height:80.54%;image-rendering:pixelated;pointer-events:none}
+#receipt-hint {visibility:visible}
+@media(max-width:760px){
+  .dispatch {padding-block:32px;gap:20px;min-height:0}
+  .room .cafe {width:min(100%,52svh)}
+  .editor h2 {text-wrap:balance}
+  .guest {justify-self:center}
+}
+
+.interactive .close {display:block;text-align:center;padding-bottom:0}
+.offer p {margin:1em auto 1.25em;text-wrap:balance}
+.offer .action {margin-inline:auto}
+.souvenir .code .open-menu {width:17%}
+#day-31 {padding-top:32px}
+@media(max-width:760px){.receipt-code.souvenir {width:min(52vw,205px)}}
+@media(min-width:761px) {
+  .room {overflow:clip}
+  .room .cafe {width:min(88%, max(240px, calc((100svh - 160px) * 1.25)))}
+  .editor,.guest {z-index:1}
+}

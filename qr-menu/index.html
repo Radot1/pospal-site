@@ -72,6 +72,7 @@
 <link rel="stylesheet" href="/static/qr-menu/coasters.css">
 <link rel="stylesheet" href="/static/qr-menu/menu.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/print.css?v=20261227-2">
+<link rel="stylesheet" href="/static/qr-menu/construction.css?v=1">
 <noscript><style>.intro :is(strong,p,.action,small) {animation:none!important}</style></noscript>
 <script>
   // Set the starting poses before a direct #setup visit can paint the finished artwork.
@@ -83,14 +84,14 @@
   }
 </script>
 <script defer src="/static/qr-menu/menu.js"></script>
-<script defer src="/static/qr-menu/cafe.js?v=20261227-4"></script>
 <script defer src="/static/qr-menu/identities.js"></script>
 <script defer src="/static/qr-menu/print.js?v=20261227-2"></script>
 <script defer src="/static/qr-menu/page.js"></script>
+<script defer src="/static/qr-menu/cafe.js?v=20261227-4"></script>
 <script defer src="/static/qr-menu/logo.js"></script>
 <script defer src="/static/qr-menu/material.js?v=20261227-4"></script>
-<script defer src="/static/qr-menu/finale.js?v=20261227-4"></script>
-<script defer src="/static/qr-menu/journey.js?v=20261227-4"></script>
+<script defer src="/static/qr-menu/opening.js?v=1"></script>
+<script defer src="/static/qr-menu/construction.js?v=1"></script>
 <script defer src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
 <script defer src="/static/js/ga-events.js"></script>
 <script defer src="/static/qr-menu/events.js"></script>
@@ -163,10 +164,11 @@
       <div class="phone" data-menu></div>
     </div>
   </section>
+  </div>
+  </div>
   <div class="service">
   <section class="dispatch" aria-labelledby="price-title">
-    <div class="grid" aria-hidden="true"></div>
-    <div class="room">
+    <div class="room" id="cafe">
     <div class="cafe" role="img" aria-label="Πελάτες στα τραπέζια του καφέ και στο στενό έξω. Σε κάθε τραπέζι υπάρχει ένα QR και ένα κινητό."></div>
     <div class="room-choices">
       <button type="button" class="change-look" aria-expanded="false" aria-controls="looks">Άλλαξε εμφάνιση</button>
@@ -189,16 +191,8 @@
   </section>
   <div class="reveal-point" aria-hidden="true"></div>
   </div>
-  </div>
-  </div>
   <section class="close">
-    <div class="souvenir">
-      <button class="code show-tap ready" type="button" aria-haspopup="dialog" aria-controls="my-menu">
-        <img src="/static/qr-menu-live-code.png" width="576" height="576" alt="Άνοιξε την προεπισκόπηση του μενού σου">
-        <span class="open-menu" aria-hidden="true"><i></i><i></i><i></i></span>
-      </button>
-      <span class="scan-note">Πάτησε για το μενού σου.<br>Σκάναρε για το δείγμα του POSPal.</span>
-    </div>
+
     <div class="offer">
     <h2>Και την 31η μέρα;<br><strong>Δωρεάν.</strong></h2>
     <p>Η δοκιμή της παραγγελιοληψίας τελειώνει. Το QR μενού σου μένει ενεργό.</p>
@@ -227,7 +221,10 @@
         <div class="perforation" aria-hidden="true"></div>
         <div class="receipt-stub">
           <span class="receipt-name" dir="auto"></span>
-          <div class="receipt-code"></div>
+          <div class="receipt-code souvenir"><button class="code show-tap ready" aria-describedby="receipt-hint" type="button" aria-haspopup="dialog" aria-controls="my-menu">
+        <img src="/static/qr-menu-live-code.png" width="576" height="576" alt="Άνοιξε την προεπισκόπηση του μενού σου">
+        <span class="open-menu" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button></div>
           <span id="receipt-hint">Πάτησε για το μενού σου.<br>Σκάναρε για το δείγμα του POSPal.</span>
         </div>
         <p class="bill">Για πάντα. <strong id="total">0,00 €</strong></p>
