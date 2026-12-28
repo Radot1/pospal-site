@@ -1,0 +1,39 @@
+.dispatch {--surface:#f9f8f2;background:var(--surface);position:relative;isolation:isolate}
+@media(prefers-color-scheme:dark){.dispatch{--surface:var(--ground)}}
+.room {min-width:0;width:100%}
+.room .cafe {position:relative;aspect-ratio:5/4}
+.cafe-reveal {
+  position:absolute;inset:0 -20%;overflow:hidden;pointer-events:none;
+  background:transparent;
+}
+.cafe-reveal canvas {display:block;width:100%;height:100%;image-rendering:pixelated}
+.souvenir .code {position:relative;display:block;padding:4.7%;background:white;aspect-ratio:1}
+.souvenir .code img {display:block;width:100%;height:100%}
+.souvenir .code canvas {position:absolute;inset:9.73%;width:80.54%;height:80.54%;image-rendering:pixelated;pointer-events:none}
+#receipt-hint {visibility:visible}
+@media(max-width:760px){
+  .dispatch {padding-block:32px;gap:20px;min-height:0}
+  .room .cafe {width:min(100%,52svh)}
+  .editor h2 {text-wrap:balance}
+  .guest {justify-self:center}
+}
+
+.interactive .close {display:block;text-align:center;padding-bottom:0}
+.offer p {margin:1em auto 1.25em;text-wrap:balance}
+.offer .action {margin-inline:auto}
+.souvenir .code .open-menu {width:17%}
+#day-31 {padding-top:32px}
+@media(max-width:760px){.receipt-code.souvenir {width:min(52vw,205px)}}
+.awning {
+  background:linear-gradient(to bottom,#0a231600 84%,#0a231630 85%,transparent 87%),
+    repeating-linear-gradient(90deg,var(--accent) 0 6.25%,var(--menu-bg) 6.25% 12.5%);
+  border-top:4px solid var(--menu-ink);
+  clip-path:polygon(0 0,100% 0,100% 96%,100% 96%,99% 96%,99% 100%,94.75% 100%,94.75% 96%,93.75% 96%,93.75% 96%,92.75% 96%,92.75% 100%,88.5% 100%,88.5% 96%,87.5% 96%,87.5% 96%,86.5% 96%,86.5% 100%,82.25% 100%,82.25% 96%,81.25% 96%,81.25% 96%,80.25% 96%,80.25% 100%,76% 100%,76% 96%,75% 96%,75% 96%,74% 96%,74% 100%,69.75% 100%,69.75% 96%,68.75% 96%,68.75% 96%,67.75% 96%,67.75% 100%,63.5% 100%,63.5% 96%,62.5% 96%,62.5% 96%,61.5% 96%,61.5% 100%,57.25% 100%,57.25% 96%,56.25% 96%,56.25% 96%,55.25% 96%,55.25% 100%,51% 100%,51% 96%,50% 96%,50% 96%,49% 96%,49% 100%,44.75% 100%,44.75% 96%,43.75% 96%,43.75% 96%,42.75% 96%,42.75% 100%,38.5% 100%,38.5% 96%,37.5% 96%,37.5% 96%,36.5% 96%,36.5% 100%,32.25% 100%,32.25% 96%,31.25% 96%,31.25% 96%,30.25% 96%,30.25% 100%,26% 100%,26% 96%,25% 96%,25% 96%,24% 96%,24% 100%,19.75% 100%,19.75% 96%,18.75% 96%,18.75% 96%,17.75% 96%,17.75% 100%,13.5% 100%,13.5% 96%,12.5% 96%,12.5% 96%,11.5% 96%,11.5% 100%,7.25% 100%,7.25% 96%,6.25% 96%,6.25% 96%,5.25% 96%,5.25% 100%,1% 100%,1% 96%,0% 96%);
+}
+.awning::after {content:"";position:absolute;inset:auto 0 0;bottom:13%;height:1%;border:0;background:var(--menu-ink);opacity:.28}
+
+@media(min-width:761px) {
+  .room .cafe {width:min(90%,calc((100svh - 160px)*1.25));min-width:50%}
+  .cafe-reveal {inset:0 -8% 0 -7%}
+  .editor,.guest {z-index:1}
+}
