@@ -45,7 +45,7 @@
     });
   }
 
-  let raf=0, shutter, played=false, start=0, last=-1;
+  let raf=0, shutter, played=false, start=null, last=-1;
   function clearCover() {
     cancelAnimationFrame(raf);
     shutter?.cancel();
@@ -59,8 +59,11 @@
     last=n;
   }
   function tick(now) {
+    // Use the browser's frame clock throughout. Its first timestamp can
+    // precede the click handler's performance.now() on a busy device.
+    start ??= now;
     const n=Math.floor((now-start)*frames.length/duration);
-    if(n>=8) return clearCover();
+    if(n>=frames.length) return clearCover();
     if(n!==last) showFrame(n);
     raf=requestAnimationFrame(tick);
   }
@@ -71,7 +74,7 @@
     } else if(pixels) {
       paintFrames();
       showFrame(0);
-      start=performance.now();
+      start=null;
       raf=requestAnimationFrame(tick);
     } else {
       shutter=layer.animate([{transform:'translateY(0)'},{transform:'translateY(-101%)'}],
@@ -101,6 +104,9 @@
   }
   replay.addEventListener('click',()=>{
     skip();
+    if(pixels && room.getBoundingClientRect().top<72) {
+      room.scrollIntoView({block:'center',behavior:'instant'});
+    }
     cover.hidden=false;
     reveal();
   });
@@ -110,6 +116,8 @@
   dispatch.addEventListener('focusin',onControl);
   dispatch.addEventListener('pointerdown',onControl,{passive:true});
   motion.addEventListener('change',skip);
+  // A restored tab can start with the café already in view.
+  if(pixels) arm();
   new IntersectionObserver(entries=>{
     for(const entry of entries) {
       if(!entry.isIntersecting) {
