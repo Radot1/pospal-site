@@ -19,6 +19,34 @@
 <link rel="stylesheet" href="/static/qr-menu/menu.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/print.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-check-7cb9/test.css?v=2">
+<style>
+  @media (min-width:761px) {
+    #cafe {
+      scroll-margin-top:12px;
+      padding-bottom:8px;
+      grid-template-columns:1fr auto auto 1fr;
+      align-items:center;
+      gap:10px 16px;
+      overflow:clip;
+    }
+    #cafe .cafe {
+      grid-column:1/-1;
+      width:min(88%, max(300px, calc((100svh - 168px) * 1.25)));
+    }
+    #cafe .cafe-reveal {inset:0 -20%}
+    #cafe .replay {grid-column:2;margin:0}
+    #cafe .room-choices {grid-column:3;width:auto}
+    #cafe .swatches {width:300px;left:auto;right:14px;translate:none}
+    #cafe .replay:hover {box-shadow:0 2px 0 currentColor}
+    #cafe .replay:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+  }
+  @media (min-width:761px) and (max-width:980px) {
+    #cafe {grid-template-columns:100%;gap:4px}
+    #cafe .cafe {width:min(88%, max(300px, calc((100svh - 210px) * 1.25)))}
+    #cafe .replay,#cafe .room-choices {grid-column:1}
+    #cafe .swatches {left:50%;right:auto;translate:-50% 0}
+  }
+</style>
 <noscript><style>.intro :is(strong,p,.action,small) {animation:none!important}</style></noscript>
 <script>
   // Set the starting poses before a direct #setup visit can paint the finished artwork.
@@ -112,7 +140,7 @@
   </div>
   <div class="service">
   <section class="dispatch" aria-labelledby="price-title">
-    <div class="room">
+    <div class="room" id="cafe">
     <div class="cafe" role="img" aria-label="Πελάτες στα τραπέζια του καφέ και στο στενό έξω. Σε κάθε τραπέζι υπάρχει ένα QR και ένα κινητό."></div>
     <button type="button" class="replay"><span aria-hidden="true">↻</span> Επανάληψη · B — Τετράγωνα</button>
     <div class="room-choices">
