@@ -20,7 +20,8 @@
   const lean=(navigator.deviceMemory<=4 || navigator.hardwareConcurrency<=4);
   const end=20;
   let strip, ready=false, frame=0, position=0, target=0, drawn=-1;
-  let visible=0, above=false, generation=0, resume;
+  const enter=.72, center=.58;
+  let visible=0, above=false, generation=0, resume, interacted=false;
   function paint(value) {
     const stride=lean ? 2 : 1;
     const index=Math.floor(value/stride)*stride;
@@ -41,7 +42,7 @@
     target=position=value;
     paint(position);
     cafe.setMoment(1,value===end);
-    if(visible>=.58 && value===end) previewPrice(true);
+    if(visible>=center && value===end) previewPrice(true);
     else previewPrice(false);
   }
   function play(to) {
@@ -64,13 +65,34 @@
       if(t===1) {
         stop(to);
         // Never leave an unfinished café on screen when the reader pauses.
-        if(to<end && visible>=.3) resume=setTimeout(()=>play(end),750);
+        if(to<end && visible>=center) resume=setTimeout(()=>play(end),750);
         return;
       }
       paint(position);
       frame=requestAnimationFrame(tick);
     }
     frame=requestAnimationFrame(tick);
+  }
+  // Keep the centre table in view for the reveal. A small overshoot past
+  // the top edge still counts as a landing, even on a single wheel jump.
+  function update(previous) {
+    if(!ready) return;
+    if(!motion.matches || interacted) return stop(end);
+    if(visible>=enter) {
+      play(end);
+    } else if(above) {
+      if(visible<center && target!==end) stop(end);
+      else if(visible>=center) play(end);
+    } else if(visible<previous && position>0) {
+      play(Math.min(position,visible<.3 ? 4 : visible<center ? 9 : 14));
+    } else if(visible>=center && target!==end) {
+      // Allow a pause with the centre visible, without firing at the first sliver.
+      clearTimeout(resume);
+      resume=setTimeout(()=>play(end),400);
+    } else if(visible<center) {
+      clearTimeout(resume);
+    }
+    if(visible>=center && position===end) previewPrice(true);
   }
   function reload() {
     const request=++generation;
@@ -88,9 +110,9 @@
       strip=image;
       ready=true;
       drawn=-1;
-      if(!motion.matches || above || (visible>0 && position===end)) stop(end);
-      else if(visible>=.3) {stop(0);play(end)}
-      else stop(0);
+      // The timeout exposed the static illustration, not a completed playback.
+      stop(0);
+      update(0);
     }).catch(()=>{
       if(request!==generation) return;
       stop(end);
@@ -98,37 +120,33 @@
   }
   reload();
   dark.addEventListener('change',reload);
-  motion.addEventListener('change',()=>stop(end));
+  motion.addEventListener('change',()=>{
+    if(!ready || !motion.matches) return stop(end);
+    stop(0);
+    update(0);
+  });
   function interact(event) {
     if(event.target.closest('button,input,a')) {
+      interacted=true;
       stop(end);
     }
   }
   dispatch.addEventListener('focusin',interact);
   dispatch.addEventListener('pointerdown',interact,{passive:true});
-  // Follow crossings only. Leave part of the drawing visible if scrolling stops.
+  // Ignore tiny scroll reversals around the trigger. Rearm on a full exit.
   new IntersectionObserver(entries=>{
     for(const entry of entries) {
       const previous=visible;
       visible=entry.intersectionRatio;
       above=entry.boundingClientRect.top<0;
-      if(!entry.isIntersecting) {
+      if(!entry.isIntersecting || !visible) {
+        interacted=false;
         if(ready) stop(above || !motion.matches ? end : 0);
         continue;
       }
-      if(!ready) continue;
-      if(!motion.matches) {
-        stop(end);
-        continue;
-      }
-      if(above) {
-        if(target!==end) stop(end);
-      } else if(visible<previous && visible<.85) {
-        play(visible<.3 ? 4 : visible<.58 ? 9 : 14);
-      } else if(visible>=.3 && visible>=previous) play(end);
-      if(visible>=.58 && position===end) previewPrice(true);
+      update(previous);
     }
-  },{threshold:[0,.3,.58,.85]}).observe(room);
+  },{threshold:[0,.01,.3,center,enter]}).observe(room);
 })();
 
 (() => {
