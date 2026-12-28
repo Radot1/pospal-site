@@ -8,10 +8,11 @@
   cover.hidden=true;
   const pixels=variant==='b';
   const layer=document.createElement(pixels?'canvas':'div');
-  if(variant!=='a') {
-    cover.append(layer);
-    room.append(cover);
-  }
+  const replay=document.querySelector('.replay');
+  const duration=900;
+  room.append(cover);
+  if(variant==='a') cover.style.background='var(--surface)';
+  else cover.append(layer);
 
   // Eight tiny, deterministic frames. Nothing is calculated from scroll position.
   const frames=[];
@@ -58,20 +59,23 @@
     last=n;
   }
   function tick(now) {
-    const n=Math.floor((now-start)/45);
+    const n=Math.floor((now-start)*frames.length/duration);
     if(n>=8) return clearCover();
     if(n!==last) showFrame(n);
     raf=requestAnimationFrame(tick);
   }
   function reveal() {
-    if(pixels) {
+    if(variant==='a') {
+      // Brief reset, then the baseline café returns in one frame.
+      pause=setTimeout(clearCover,300);
+    } else if(pixels) {
       paintFrames();
       showFrame(0);
       start=performance.now();
       raf=requestAnimationFrame(tick);
     } else {
       shutter=layer.animate([{transform:'translateY(0)'},{transform:'translateY(-101%)'}],
-        {duration:420,easing:'steps(8,end)',fill:'forwards'});
+        {duration,easing:'steps(8,end)',fill:'forwards'});
       shutter.onfinish=clearCover;
     }
   }
@@ -95,8 +99,16 @@
     armed=false;
     clearCover();
   }
-  dispatch.addEventListener('focusin',skip);
-  dispatch.addEventListener('pointerdown',skip,{passive:true});
+  replay.addEventListener('click',()=>{
+    skip();
+    cover.hidden=false;
+    reveal();
+  });
+  function onControl(event) {
+    if(event.target.closest('input,button,a') && !replay.contains(event.target)) skip();
+  }
+  dispatch.addEventListener('focusin',onControl);
+  dispatch.addEventListener('pointerdown',onControl,{passive:true});
   motion.addEventListener('change',skip);
   new IntersectionObserver(entries=>{
     for(const entry of entries) {
@@ -106,16 +118,11 @@
         arm();
         continue;
       }
-      if(armed && (entry.boundingClientRect.top<0 || dispatch.matches(':focus-within'))) skip();
-      if(armed && entry.intersectionRatio<.45) {
-        clearTimeout(pause);
-        pause=setTimeout(()=>{if(armed){armed=false;reveal()}},450);
-      }
+      if(armed && entry.boundingClientRect.top<0) skip();
       if(entry.intersectionRatio>=.45 && armed) {
         clearTimeout(pause);
         armed=false;
-        if(entry.intersectionRatio>.85 || !motion.matches) clearCover();
-        else reveal();
+        reveal();
       }
 
       if(entry.intersectionRatio>=.58 && !played) {
