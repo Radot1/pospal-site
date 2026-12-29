@@ -181,13 +181,8 @@
   .customize .settings {display:contents}
   .settings h2 {order:-3;text-wrap:balance}
   .settings .try-name {order:-2;margin:4px auto 16px;font-size:15px}
-  .customize .preview {order:-1;width:clamp(154px,25svh,216px);margin-bottom:16px}
-  .customize .preview .phone {aspect-ratio:1/1.53}
-  .preview .menu>:not(.mast,.focus-menu),.preview .mast>:not(.venue) {display:none}
-  .preview .menu .focus-menu {display:block;margin-top:8cqw;font-size:max(12px,6cqw)}
-  .preview .menu .focus-menu h3 {font-size:15px}
-  .preview .menu .focus-menu>div {display:flex;justify-content:space-between;font-size:12px;padding:5cqw 0;background:none;font-weight:400}
-  .preview .menu .focus-menu b {font-size:inherit;color:inherit}
+  .customize .preview {order:-1;width:min(81vw,330px);margin-bottom:20px}
+  .preview .larger .catalog {font-size:max(15px,5.25cqw)}
   .settings .swatches {margin-bottom:12px}
   .settings #venue {font-size:16px;width:min(100%,340px)}
   .appearance {width:min(100%,340px)}
@@ -195,7 +190,6 @@
   .settings .swatches {height:min(20vw,74px)}
   .settings .swatches button {max-width:74px}
   .settings .local-note {padding-inline:12px}
-  .preview .menu:has(.long-name) .focus-menu>div {padding-block:3cqw}
 }
 #pospal-consent-root .pospal-consent-banner {width:min(1120px,calc(100% - 16px));margin:4px auto;padding:8px 12px}
 .pospal-consent-banner .pospal-consent-title {font-size:14px;margin-bottom:2px}

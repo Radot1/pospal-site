@@ -12,7 +12,6 @@ focusMenu.innerHTML='<h3>Καφέδες</h3>'+products.slice(0,3).map(([,name,ce
   '<div><span>'+name+'</span><b '+(i===0?'data-price':'')+'>'+euros(cents)+'</b></div>'
 ).join('');
 menuPhone.querySelector('.mast').after(focusMenu);
-document.querySelector('.preview .mast').after(focusMenu.cloneNode(true));
 amount.addEventListener('focus',()=>amount.select());
 function clearWave(){
   for(const id of wave) clearTimeout(id);
