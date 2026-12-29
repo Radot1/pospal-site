@@ -50,6 +50,70 @@ for (const grid of document.querySelectorAll('.grid')) {
   });
 }
 
+// The coasters now live outside the opening scene. Draw the ripple only
+// while it travels, with one half-resolution canvas behind the controls.
+const customizer=document.querySelector('.customize');
+let waveFrame=0;
+const waveLayer=document.createElement('canvas');
+waveLayer.className='coaster-wave';
+waveLayer.setAttribute('aria-hidden','true');
+function stopWave(){
+  cancelAnimationFrame(waveFrame);
+  waveLayer.remove();
+}
+motion.addEventListener('change',stopWave);
+customizer.querySelector('.reset').addEventListener('click',stopWave);
+customizer.querySelector('.swatches').addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button || !motion.matches) return;
+  stopWave();
+  const ctx=waveLayer.getContext('2d');
+  if(!ctx) return;
+  const box=customizer.getBoundingClientRect();
+  const rect=button.getBoundingClientRect();
+  const x=rect.left+rect.width/2-box.left;
+  const y=rect.top+rect.height/2-box.top;
+  const reach=Math.min(900,Math.hypot(Math.max(x,box.width-x),Math.max(y,box.height-y)));
+  const band=Math.min(126,Math.max(68,reach*.15));
+  const left=Math.max(0,Math.floor((x-reach)/14)*14);
+  const top=Math.max(0,Math.floor((y-reach)/14)*14);
+  waveLayer.width=Math.ceil((Math.min(box.width,x+reach)-left)/14)*7;
+  waveLayer.height=Math.ceil((Math.min(box.height,y+reach)-top)/14)*7;
+  Object.assign(waveLayer.style,{left:left+'px',top:top+'px',width:waveLayer.width*2+'px',height:waveLayer.height*2+'px'});
+  const quiet=Array.from(customizer.querySelectorAll('.settings > :not(.swatches),.preview'),el=>el.getBoundingClientRect());
+  const cells=[];
+  for(let j=0;j<waveLayer.height;j+=7) for(let i=0;i<waveLayer.width;i+=7){
+    const n=Math.random();
+    if(n<.29) continue;
+    const dx=left+i*2+7,dy=top+j*2+7;
+    const px=box.left+dx,py=box.top+dy;
+    if(quiet.some(r=>px>r.left-7 && px<r.right+7 && py>r.top-7 && py<r.bottom+7)) continue;
+    const distance=Math.hypot(dx-x,dy-y)+(Math.random()-.5)*band*.54;
+    if(distance<reach) cells.push({i,j,distance,n});
+  }
+  customizer.append(waveLayer);
+  const accent=colors[2].value;
+  const tint='color-mix(in srgb,'+accent+' 60%,white)';
+  const start=performance.now();
+  const smooth=t=>t*t*(3-2*t);
+  function draw(now){
+    const t=Math.max(0,(now-start)/1120);
+    if(t>=1) return stopWave();
+    const radius=reach-(reach-rect.width/2)*(1-t)**1.37;
+    const power=.84*(1-smooth(Math.max(0,(t-.66)/.34)));
+    ctx.clearRect(0,0,waveLayer.width,waveLayer.height);
+    for(const {i,j,distance,n} of cells){
+      const age=(radius-distance)/band;
+      if(age<=-.42 || age>=1) continue;
+      ctx.globalAlpha=power*(.26+.65*n)*(age<0?smooth(1+age/.42):1-smooth(age));
+      ctx.fillStyle=n>.5?accent:tint;
+      ctx.fillRect(i,j,6,6);
+    }
+    waveFrame=requestAnimationFrame(draw);
+  }
+  waveFrame=requestAnimationFrame(draw);
+});
+
 const amount=document.querySelector('#amount');
 const editor=document.querySelector('.editor');
 const pending=document.querySelector('#pending');
@@ -57,8 +121,7 @@ const espresso=document.querySelector('.scene .catalog [data-price]');
 const phonePreview=espresso.closest('.phone');
 const priceStage=editor.closest('.stage');
 const submitPrice=editor.querySelector('button');
-const replay=editor.querySelector('.replay');
-let activePulse, submitted, lastChange;
+let activePulse, submitted, messageTimer;
 
 amount.addEventListener('focus',()=>amount.select());
 
@@ -207,6 +270,7 @@ function sendPrice(){
   layer.append(pop);
   priceStage.append(layer);
   activePulse=layer;
+  priceVisibility.observe(espresso);
   submitPrice.animate([{transform:'scale(1)'},{transform:'scale(.95)'},{transform:'scale(1)'}],210);
   const swap=pop.animate([{opacity:0},{opacity:0}],reveal-30);
   const label=pop.animate([.65,1.34,1,1.09,1,1,.97].map((scale,i)=>({
@@ -218,23 +282,38 @@ function sendPrice(){
     applyPrice();
     espresso.classList.add('received');
   };
-  label.onfinish=()=>{if(layer===activePulse) finishPulse()};
+  label.onfinish=()=>{if(layer===activePulse) finishPulse(true)};
 }
 
 function applyPrice(){
   if(!submitted) return;
   for(const item of document.querySelectorAll('[data-price], .setup-price')) item.textContent=submitted;
-  pending.textContent='Νέα τιμή εσπρέσο '+submitted;
   submitted=null;
 }
-function finishPulse(){
+// Stop drawing as soon as the changed price scrolls out of sight.
+const priceVisibility=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting && (activePulse || messageTimer)) finishPulse();
+},{rootMargin:'-65px 0px 0px'});
+function showMessage(){
+  priceVisibility.disconnect();
+  messageTimer=null;
+  editor.classList.add('published');
+  pending.textContent='Νέα τιμή εσπρέσο '+espresso.textContent;
+}
+function finishPulse(pause=false){
+  if(messageTimer){
+    clearTimeout(messageTimer);
+    showMessage();
+  }
   if(!activePulse) return;
   for(const animation of activePulse.getAnimations({subtree:true})) animation.cancel();
   activePulse.remove();
   activePulse=null;
   espresso.classList.remove('received');
   applyPrice();
-  editor.classList.add('published');
+  // Hold the final price alone before moving attention back to the copy.
+  if(pause===true && motion.matches) messageTimer=setTimeout(showMessage,420);
+  else showMessage();
 }
 motion.addEventListener('change',finishPulse);
 phonePreview.addEventListener('pointerdown',finishPulse);
@@ -257,7 +336,7 @@ function play(value){
   if(motion.matches) sendPrice();
   else {
     applyPrice();
-    editor.classList.add('published');
+    showMessage();
   }
 }
 editor.querySelector('form').addEventListener('submit',event=>{
@@ -270,22 +349,8 @@ editor.querySelector('form').addEventListener('submit',event=>{
     pending.textContent='Η τιμή είναι ήδη '+value;
     return;
   }
-  lastChange=[espresso.textContent,value];
   play(value);
 });
-replay.onclick=()=>{
-  finishPulse();
-  if(!lastChange) {
-    editor.querySelector('form').requestSubmit();
-    return;
-  }
-  const [before,after]=lastChange;
-  submitted=before;
-  applyPrice();
-  amount.setCustomValidity('');
-  amount.value=after.slice(0,-2);
-  play(after);
-};
 
 (() => {
   const track = document.querySelector('.journey');
@@ -348,7 +413,7 @@ replay.onclick=()=>{
     const lift=Math.max(0,center-h/2);
     const rise=lift*clamp(p/.11);
     const zoom=mobile ? ease(.145,.285,p) : ease(.125,.32,p);
-    const fade=ease(.125,mobile ? .23 : .29,p);
+    const fade=ease(.115,mobile ? .21 : .20,p);
 
     // The opening moves together until the table is centred. After that
     // only the phone moves. No trailing frames after the user stops.
@@ -366,10 +431,16 @@ replay.onclick=()=>{
       const dy=mix(diameter*5/132,(mobile ? fieldTop : h)/2-center+lift,zoom);
       const scale=mix(diameter/5,width,zoom)/Math.max(width,220);
       const tilt=12*(1-zoom);
+      // Clear the lower corner of the rotating phone on shorter screens.
+      if(mobile){
+        const lowerEdge=center-rise+dy+mix(diameter/5,width,zoom)*(1+.1*(1-zoom));
+        editor.style.setProperty('--clearance',Math.max(0,lowerEdge-fieldTop)+'px');
+      }
       phone.style.transform='translate(-50%,-50%) translate3d('+dx+'px,'+dy+'px,0) rotate('+tilt+'deg) scale('+scale+')';
     }
     lastProgress=p;
     const ready=p>=(mobile ? .27 : .29);
+    stage.classList.toggle('question',p>=(mobile ? .17 : .19));
     stage.classList.toggle('managing',ready);
     if(!ready && activePulse) finishPulse();
     if(phone.inert===ready) {
@@ -395,7 +466,7 @@ replay.onclick=()=>{
     if(active) {
       measure();
     } else {
-      stage.classList.remove('managing');
+      stage.classList.remove('managing','question');
       phone.dispatchEvent(new Event('dismissmenu'));
       phone.inert=true;
 
