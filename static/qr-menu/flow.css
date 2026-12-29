@@ -49,6 +49,15 @@
 [data-price] {position:relative;transform-origin:center}
 
 .editor.published h2 {color:var(--green)}
+@media(prefers-reduced-motion:no-preference) {
+  .editor.published h2>span+span>span {animation:price-message .32s ease-out backwards}
+  .editor.published h2>span+span>span:last-child {animation-delay:.15s}
+  .editor.published p>span+span {animation:price-message .26s .32s ease-out backwards}
+  @keyframes price-message {
+    from {opacity:0;transform:translateY(7px)}
+    to {opacity:1;transform:translateY(0)}
+  }
+}
 .editor :is(h2,p) {display:grid;align-items:center}
 .editor :is(h2,p)>span {grid-area:1/1}
 .editor:not(.published) :is(h2,p)>span+span,.editor.published :is(h2,p)>span:first-child {visibility:hidden}

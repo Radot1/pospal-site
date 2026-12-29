@@ -57,7 +57,7 @@ const espresso=document.querySelector('.scene .catalog [data-price]');
 const phonePreview=espresso.closest('.phone');
 const priceStage=editor.closest('.stage');
 const submitPrice=editor.querySelector('button');
-let activePulse, submitted;
+let activePulse, submitted, messageTimer;
 
 amount.addEventListener('focus',()=>amount.select());
 
@@ -217,23 +217,33 @@ function sendPrice(){
     applyPrice();
     espresso.classList.add('received');
   };
-  label.onfinish=()=>{if(layer===activePulse) finishPulse()};
+  label.onfinish=()=>{if(layer===activePulse) finishPulse(true)};
 }
 
 function applyPrice(){
   if(!submitted) return;
   for(const item of document.querySelectorAll('[data-price], .setup-price')) item.textContent=submitted;
-  pending.textContent='Νέα τιμή εσπρέσο '+submitted;
   submitted=null;
 }
-function finishPulse(){
+function showMessage(){
+  messageTimer=null;
+  editor.classList.add('published');
+  pending.textContent='Νέα τιμή εσπρέσο '+espresso.textContent;
+}
+function finishPulse(pause=false){
+  if(messageTimer){
+    clearTimeout(messageTimer);
+    showMessage();
+  }
   if(!activePulse) return;
   for(const animation of activePulse.getAnimations({subtree:true})) animation.cancel();
   activePulse.remove();
   activePulse=null;
   espresso.classList.remove('received');
   applyPrice();
-  editor.classList.add('published');
+  // Hold the final price alone before moving attention back to the copy.
+  if(pause===true && motion.matches) messageTimer=setTimeout(showMessage,420);
+  else showMessage();
 }
 motion.addEventListener('change',finishPulse);
 phonePreview.addEventListener('pointerdown',finishPulse);
@@ -256,7 +266,7 @@ function play(value){
   if(motion.matches) sendPrice();
   else {
     applyPrice();
-    editor.classList.add('published');
+    showMessage();
   }
 }
 editor.querySelector('form').addEventListener('submit',event=>{
