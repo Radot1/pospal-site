@@ -270,6 +270,7 @@ function sendPrice(){
   layer.append(pop);
   priceStage.append(layer);
   activePulse=layer;
+  priceVisibility.observe(espresso);
   submitPrice.animate([{transform:'scale(1)'},{transform:'scale(.95)'},{transform:'scale(1)'}],210);
   const swap=pop.animate([{opacity:0},{opacity:0}],reveal-30);
   const label=pop.animate([.65,1.34,1,1.09,1,1,.97].map((scale,i)=>({
@@ -289,7 +290,12 @@ function applyPrice(){
   for(const item of document.querySelectorAll('[data-price], .setup-price')) item.textContent=submitted;
   submitted=null;
 }
+// Stop drawing as soon as the changed price scrolls out of sight.
+const priceVisibility=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting && (activePulse || messageTimer)) finishPulse();
+},{rootMargin:'-65px 0px 0px'});
 function showMessage(){
+  priceVisibility.disconnect();
   messageTimer=null;
   editor.classList.add('published');
   pending.textContent='Νέα τιμή εσπρέσο '+espresso.textContent;
@@ -407,7 +413,7 @@ editor.querySelector('form').addEventListener('submit',event=>{
     const lift=Math.max(0,center-h/2);
     const rise=lift*clamp(p/.11);
     const zoom=mobile ? ease(.145,.285,p) : ease(.125,.32,p);
-    const fade=ease(.125,mobile ? .23 : .29,p);
+    const fade=ease(.115,mobile ? .21 : .20,p);
 
     // The opening moves together until the table is centred. After that
     // only the phone moves. No trailing frames after the user stops.
@@ -425,10 +431,16 @@ editor.querySelector('form').addEventListener('submit',event=>{
       const dy=mix(diameter*5/132,(mobile ? fieldTop : h)/2-center+lift,zoom);
       const scale=mix(diameter/5,width,zoom)/Math.max(width,220);
       const tilt=12*(1-zoom);
+      // Clear the lower corner of the rotating phone on shorter screens.
+      if(mobile){
+        const lowerEdge=center-rise+dy+mix(diameter/5,width,zoom)*(1+.1*(1-zoom));
+        editor.style.setProperty('--clearance',Math.max(0,lowerEdge-fieldTop)+'px');
+      }
       phone.style.transform='translate(-50%,-50%) translate3d('+dx+'px,'+dy+'px,0) rotate('+tilt+'deg) scale('+scale+')';
     }
     lastProgress=p;
     const ready=p>=(mobile ? .27 : .29);
+    stage.classList.toggle('question',p>=(mobile ? .17 : .19));
     stage.classList.toggle('managing',ready);
     if(!ready && activePulse) finishPulse();
     if(phone.inert===ready) {
@@ -454,7 +466,7 @@ editor.querySelector('form').addEventListener('submit',event=>{
     if(active) {
       measure();
     } else {
-      stage.classList.remove('managing');
+      stage.classList.remove('managing','question');
       phone.dispatchEvent(new Event('dismissmenu'));
       phone.inert=true;
 
