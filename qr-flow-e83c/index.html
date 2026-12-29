@@ -19,23 +19,19 @@
 <link rel="stylesheet" href="/static/qr-menu/menu.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/print.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/construction.css?v=1">
-<link rel="stylesheet" href="/static/qr-flow-e83c/flow.css?v=2">
+<link rel="stylesheet" href="/static/qr-flow-e83c/flow.css?v=3">
 <noscript><style>.intro :is(strong,p,.action,small) {animation:none!important}</style></noscript>
 <script>
-  // Set the starting poses before a direct #setup visit can paint the finished artwork.
-  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    document.documentElement.classList.add('print-motion');
-    addEventListener('load', () => {
-      if (!document.documentElement.classList.contains('print-ready')) document.documentElement.classList.remove('print-motion');
-    }, {once:true});
-  }
+  // Choose the Windows handoff before the first layout.
+  if (!/Win/.test(navigator.userAgentData?.platform || navigator.platform) ||
+      /Android|iPhone|iPad/.test(navigator.userAgent)) document.documentElement.classList.add('handoff');
 </script>
 <script defer src="/static/qr-menu/menu.js"></script>
 <script defer src="/static/qr-menu/identities.js"></script>
 <script defer src="/static/qr-menu/print.js?v=20261227-2"></script>
-<script defer src="/static/qr-flow-e83c/page.js?v=2"></script>
+<script defer src="/static/qr-flow-e83c/page.js?v=3"></script>
 <script defer src="/static/qr-menu/logo.js"></script>
-<script defer src="/static/qr-flow-e83c/flow.js?v=2"></script>
+<script defer src="/static/qr-flow-e83c/flow.js?v=3"></script>
 <script defer src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
 </head>
 <body>
@@ -69,6 +65,7 @@
     </div>
     <div class="scene">
       <h2 class="sr-only">Προεπισκόπηση μενού</h2>
+      <div class="table-art">
       <svg class="table" viewBox="-66 -66 132 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <g id="studio-stone" stroke="none">
       <path fill="#19392c" d="M-7 -66C-39.6 -63 -66.3 -35 -66.2 -.7C-66.5 36.3 -36.1 66.5 .1 66.1C38 66.1 66 35 66.2 .8C66.7 -38.2 33.1 -70 -7 -66Z"></path>
@@ -137,6 +134,7 @@
         <img src="/static/qr-menu-live-code.png" width="576" height="576" alt="Άνοιξε το δείγμα μενού σε νέα καρτέλα">
         <span class="open-menu" aria-hidden="true"><i></i><i></i><i></i></span>
       </a>
+      </div>
       <div class="phone" data-menu></div>
     </div>
   </section>

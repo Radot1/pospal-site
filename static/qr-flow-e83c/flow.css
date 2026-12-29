@@ -46,10 +46,10 @@
 .tracking .editor {
   position:absolute;z-index:4;top:50%;left:max(5vw,calc(50% - 542px));margin:0;
   transform:translateY(-50%);width:min(37vw,460px);color:#11261a;--green:#106334;
-  opacity:0;visibility:hidden;translate:0 12px
+  opacity:0;visibility:hidden
 }
-.tracking .managing .editor {opacity:1;visibility:visible;translate:0 0}
-.tracking .managing .settings {opacity:0!important;visibility:hidden;translate:0 -12px}
+.tracking .managing .editor {opacity:1;visibility:visible}
+.tracking .managing .settings {opacity:0!important;visibility:hidden}
 .tracking .managing .tools,.tracking .managing .venue::after {opacity:0!important;visibility:hidden}
 .tracking .managing .menu {--menu-controls:0!important}
 .managing .scene .menu>:not(.mast,.focus-menu),.managing .scene .mast>:not(.venue) {display:none}
@@ -67,7 +67,7 @@
 .static-price {align-items:center;justify-content:space-between;gap:20px;margin:12px auto;width:100%;background:var(--menu-bg);color:var(--menu-ink);padding:14px 16px;font:700 20px Alegreya,Georgia,serif}
 .journey:not(.tracking) .static-price {display:flex}
 [data-price] {position:relative;transform-origin:center}
-.signal-dot {width:6px;aspect-ratio:1;position:absolute;left:45%;top:40%;background:var(--accent);pointer-events:none}
+
 .signal-dot:nth-child(even) {background:#35ad79}
 .editor.published h2 {color:var(--green)}
 .editor :is(h2,p) {display:grid;align-items:center}
@@ -99,12 +99,10 @@
   .tracking .managing .scene .focus-menu>div:first-of-type {padding-block:10cqw}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .tracking .editor,.tracking .settings,.tracking .tools {transition:opacity .2s ease,translate .24s ease,visibility .2s}
-  .tracking .managing .editor {transition-delay:.12s}
-  .tracking .stage.jumping :is(.editor,.settings) {transition-property:opacity,translate;transition-delay:0s}
-  .managing .focus-menu,.published h2 {animation:arrive .24s ease-out}
-  .managing .tables {animation:arrive .28s .24s backwards ease-out}
-  @keyframes arrive {from {opacity:0;transform:translateY(7px)}}
+  .tracking .editor,.tracking .settings {transition:opacity .14s ease,visibility .14s}
+  .tracking .stage.jumping :is(.editor,.settings) {transition:none}
+  .scene .code.ready img {animation:qr-reveal .32s ease-out}
+  @keyframes qr-reveal {from {opacity:0;transform:scale(.9)}}
 }
 @media(max-width:1050px) {
   .editor .action {font-size:15px;padding:14px 10px}
@@ -169,4 +167,22 @@
   .tracking .scene .focus-menu>div {font-size:12px}
   .tracking .scene .focus-menu>div:first-of-type {font-size:15px}
   .tracking .scene .tools {inset-inline:3cqw;font-size:12px}
+}
+
+/* One fixed-size table and one independent handset. */
+.table-art {position:relative;container-type:inline-size}
+.table-art .code {left:31.818%;top:36.364%;width:22.727%;transform:translate(-50%,-50%) rotate(-5deg)}
+.scene .phone {left:67.424%;top:53.788%;width:20%}
+.tracking .scene::before {content:none}
+.tracking .table-art {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.tracking .scene .phone {left:50%;top:50%}
+.tracking .scene:not(.editing) :is(.tools,.venue) {--tools:0}
+.tracking .editing .venue {--mast:1}
+.tracking .editing .menu {--menu-controls:1}
+.tracking .settings.offstage {opacity:0}
+.tracking .scene.editing .venue:has(#venue)::after {animation:none}
+@media (max-width:760px),(pointer:coarse) {
+  .tracking .swatches button {transition:none}
+  .tracking .editor,.tracking .settings {transition:none}
+  .scene .code.ready img {animation-duration:.16s}
 }

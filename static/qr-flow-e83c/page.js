@@ -1,119 +1,5 @@
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const openingStage = document.querySelector('.stage');
-let openingProgress=0;
-const originalPalette = ['#106334', '#35ed78', '#e6ab37', '#3e64bf'];
-let palette = originalPalette;
-const cellSize = 14;
-
-// Sample the final type in place so the last squares meet the printed glyphs.
-function assembleLetters(word,parent,animation,inks,headline=false) {
-  const {delay,duration}=animation.effect.getTiming();
-  const style = getComputedStyle(word);
-  const ink = style.color;
-  const size = parseFloat(style.fontSize);
-  const step = Math.max(3,Math.round(size / 11));
-  const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) {if(!headline) animation.cancel(); return;}
-  const pad = step * (headline ? 6 : 8);
-  const box = word.getBoundingClientRect();
-  const origin = parent.getBoundingClientRect();
-  const w = canvas.width = Math.ceil(box.width) + 2*pad;
-  const h = canvas.height = Math.ceil(box.height) + 2*pad;
-  ctx.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
-  ctx.letterSpacing = style.letterSpacing;
-  const metrics = ctx.measureText(word.textContent);
-  const baseline = (h + metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent)/2;
-  ctx.fillText(word.textContent,pad,baseline);
-  const mask = ctx.getImageData(0,0,w,h).data;
-  const tiles = [];
-  for (let y=pad; y<h-pad; y+=step) {
-    for (let x=pad; x<w-pad; x+=step) {
-      if (mask[(y*w+x)*4+3]<100) continue;
-      const i = tiles.length;
-      tiles.push({x,y,dx:((i*7)%11-5)*step,dy:((i*5)%9-4)*step,
-        lag:.18*x/w+.12*(i%7)/7,color:inks[i%inks.length]});
-    }
-  }
-  if (!tiles.length) {if(!headline) animation.cancel(); return;}
-  ctx.clearRect(0,0,w,h);
-  canvas.setAttribute('aria-hidden','true');
-  canvas.style.inset = (box.top-origin.top-pad)+'px auto auto '+(box.left-origin.left-pad)+'px';
-  parent.append(canvas);
-  if(headline) word.classList.add('assembling');
-  function draw() {
-    const t = (animation.currentTime-delay)/duration;
-    if (!motion.matches || t>=1 || animation.playState==='idle' ||
-        word.offsetWidth!==Math.round(box.width)) {
-      canvas.remove();
-      if(headline) word.classList.remove('assembling');
-      else animation.cancel();
-      return;
-    }
-    if (t>0) {
-      ctx.clearRect(0,0,w,h);
-      for (const tile of tiles) {
-        const progress = Math.min(1,(t-tile.lag)/.47);
-        if (progress<=0) continue;
-        const drift = (1-progress)**3;
-        ctx.globalAlpha = Math.min(1,progress*4,(1-t)*5);
-        ctx.fillStyle = progress<.96 ? tile.color : ink;
-        ctx.fillRect(Math.round(tile.x+tile.dx*drift-step/2),
-          Math.round(tile.y+tile.dy*drift-step/2),step-1,step-1);
-      }
-    }
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-}
-
-
-function pixel(parent, x, y, color) {
-  const tile = document.createElement('i');
-  tile.setAttribute('aria-hidden', 'true');
-  tile.style.left = x * cellSize + 'px';
-  tile.style.top = y * cellSize + 'px';
-  tile.style.background = color;
-  parent.append(tile);
-  return tile;
-}
-
-for (const grid of document.querySelectorAll('.grid')) {
-  let previous, pending, latest;
-  const surface = grid.closest('.stage,.last-word,.guidebook');
-  surface.addEventListener('pointermove', event => {
-    if (!motion.matches || event.pointerType === 'touch') return;
-    latest = event;
-    if (!pending) pending = requestAnimationFrame(paint);
-  });
-  function paint() {
-    pending = 0;
-    const event = latest;
-    if (!grid.offsetWidth || (surface.closest('.tracking') && surface.querySelector('.settings').style.opacity > 0)) return;
-    const bounds = grid.getBoundingClientRect();
-    if (event.clientY < bounds.top || event.clientY > bounds.bottom) return;
-    const x = Math.floor((event.clientX - bounds.left) / cellSize);
-    const y = Math.floor((event.clientY - bounds.top) / cellSize);
-    const dx = x - (previous?.x ?? x);
-    const dy = y - (previous?.y ?? y);
-    const steps = Math.max(Math.abs(dx), Math.abs(dy));
-    if (previous && !steps) return;
-    for (let i = 0; i < Math.min(steps || 1, 16); i++) {
-      const col = x - Math.round(dx * i / (steps || 1));
-      const row = y - Math.round(dy * i / (steps || 1));
-      const tile = pixel(grid, col, row, palette[Math.abs(col + row) % 4]);
-      tile.animate([{opacity:1}, {opacity:0, transform:'scale(.25)'}], 820)
-        .onfinish = () => tile.remove();
-    }
-    previous = {x, y};
-  }
-  surface.addEventListener('pointerleave', () => {
-    cancelAnimationFrame(pending);
-    pending = previous = undefined;
-  });
-}
-
-const opening = document.querySelector('.opening');
 const template = document.querySelector('#menu');
 for (const phone of document.querySelectorAll('[data-menu]')) {
   phone.append(template.content.cloneNode(true));
@@ -129,9 +15,6 @@ previewDialog.onclose=()=>previewDialog.querySelector('.phone').dispatchEvent(ne
 previewDialog.oncancel=event=>{
   if(previewDialog.querySelector('.veil:not([hidden])')) event.preventDefault();
 };
-// Windows tablets can run the installer directly.
-if (!/Win/.test(navigator.userAgentData?.platform || navigator.platform) ||
-    /Android|iPhone|iPad/.test(navigator.userAgent)) document.documentElement.classList.add('handoff');
 document.querySelector(document.documentElement.classList.contains('handoff')
   ? '.site-header a.header-download' : '.header-share').remove();
 for(const button of document.querySelectorAll('.save-link')) {
@@ -188,9 +71,9 @@ function choose(preset) {
   personalize();
 }
 
-function demonstrate(p) {
+function demonstrate(ready) {
   if (manual) return;
-  const next=p<.335 ? null : identities[1];
+  const next=ready ? identities[1] : null;
   if(sampleIdentity!==next) choose(next);
 }
 for (const strip of strips) {
@@ -270,12 +153,6 @@ function personalize() {
   theme.setProperty('--tool-ink',safeInk ? ink : fallback(background));
   theme.setProperty('--canopy-ink', light ? '#101910' : '#fffef7');
   theme.setProperty('--signal', light ? 'color-mix(in srgb,var(--accent) 46%,#101910)' : accent);
-  palette = [...originalPalette];
-  if (colors.every(input => input.value === input.defaultValue)) return;
-  palette[0] = accent;
-  palette[1] = 'color-mix(in srgb,' + accent + ' 60%, white)';
-  palette[2] = ink;
-  palette[3] = 'color-mix(in srgb,' + accent + ' 80%, ' + background + ')';
 }
 fields.forEach(field => field.addEventListener('input', () => {
   takeControl();
@@ -291,140 +168,5 @@ document.querySelector('.reset').addEventListener('click', () => {
 });
 personalize();
 
-// Sampled from the 33 by 33 modules of qr-menu-live-code.png for file:// previews.
-const modules = [
-  '111111100101001110110010101111111',
-  '100000100111111101111110101000001',
-  '101110101010001101110101101011101',
-  '101110101000001101000101101011101',
-  '101110100001011110110111001011101',
-  '100000100010010100000110101000001',
-  '111111101010101010101010101111111',
-  '000000000001010011101011000000000',
-  '000110110101000110100011000001100',
-  '101101001000100000100011010110100',
-  '010000101000010110001101011100111',
-  '001111011100011100010000010110110',
-  '001000111010000001100110111101000',
-  '110001001000101100000111010101010',
-  '001111111011001010111000100111000',
-  '011111011000110001001000110011110',
-  '001011100001101001011001011110010',
-  '011111010011101100011010111111001',
-  '111100101010101101110011011101101',
-  '111100000101111000100011101111111',
-  '010010111100100111100000100001010',
-  '111111011001110110110100100111100',
-  '101100100010100111101011101110111',
-  '101000000011010101000001000100100',
-  '111011111111101000100000111111011',
-  '000000001110101001111110100011010',
-  '111111101101101101110001101010100',
-  '100000100101100110001110100010110',
-  '101110101101111000101111111111010',
-  '101110101111010101101111010101110',
-  '101110100000110010101111100010011',
-  '100000100000100111111111000001111',
-  '111111100000111011011011111011000',
-];
-
-const openingCode = opening.querySelector('.code');
-openingCode.classList.add('show-tap');
-function assembleCode() {
-  if (opening.querySelector(':scope > canvas')) return;
-  if (!motion.matches || opening.closest('.past-table')) {
-    openingCode.classList.add('ready');
-    return;
-  }
-  const image = opening.querySelector('.code img');
-  const canvas = document.createElement('canvas');
-  canvas.setAttribute('aria-hidden', 'true');
-  const context = canvas.getContext('2d');
-  if (!context) return;
-  opening.append(canvas);
-  const bounds = opening.getBoundingClientRect();
-  const target = image.getBoundingClientRect();
-  const scale = Math.min(devicePixelRatio, 2);
-  canvas.width = bounds.width * scale;
-  canvas.height = bounds.height * scale;
-  canvas.style.width = bounds.width + 'px';
-  canvas.style.height = bounds.height + 'px';
-  context.scale(scale, scale);
-  // Assemble on the page grid, then align each module with the tilted print.
-  const rotation = new DOMMatrix(getComputedStyle(image.parentElement).transform);
-  const angle = Math.atan2(rotation.b,rotation.a);
-  // The camera scales the entire table, including the print.
-  const projectedWidth = target.width / (Math.abs(Math.cos(angle)) + Math.abs(Math.sin(angle)));
-  const size = projectedWidth * 512 / 576 / modules.length;
-  const centerModule = (modules.length - 1) / 2;
-  const top = target.top - bounds.top;
-  const intro = opening.querySelector('.intro').getBoundingClientRect();
-  const particles = [];
-  modules.forEach((row, y) => {
-    [...row].forEach((bit, x) => {
-      if (bit === '0') return;
-      const finder = (x < 7 && (y < 7 || y >= 26)) || (x >= 26 && y < 7);
-      const side = Math.random() < .5 ? 1 : -1;
-      const distance = Math.random() * bounds.width * .42;
-      const startX = bounds.width / 2 + side * (bounds.width / 2 - distance);
-      const insideText = startX > intro.left - bounds.left && startX < intro.right - bounds.left;
-      const minY = insideText ? intro.bottom - bounds.top : 0;
-      const startY = minY + Math.random() * (top + 140 - minY);
-      const dx = (x - centerModule) * size;
-      const dy = (y - centerModule) * size;
-      particles.push({
-        x: Math.floor(startX / cellSize) * cellSize,
-        y: Math.floor(startY / cellSize) * cellSize,
-        offsetX: dx*rotation.a + dy*rotation.c - size/2,
-        offsetY: dx*rotation.b + dy*rotation.d - size/2,
-        delay: finder ? Math.random() * 280 : 360 + Math.random() * 1260,
-        color: palette[(x + y) % palette.length]
-      });
-    });
-  });
-  openingCode.classList.remove('ready');
-  image.style.opacity = '0';
-  let start;
-  function draw(now) {
-
-    start ??= now;
-    const elapsed = Math.max((now-start)*2.65,2830*openingProgress);
-    if (elapsed >= 2830 || opening.closest('.past-table') || !motion.matches || opening.clientWidth !== Math.round(bounds.width)) {
-      image.style.opacity = '';
-      canvas.remove();
-      openingCode.classList.add('ready');
-      return;
-    }
-    // The print moves with the table even when scrolling during the assembly.
-    const liveTarget = image.getBoundingClientRect();
-    const viewport = opening.getBoundingClientRect();
-    const cx = liveTarget.left - viewport.left + liveTarget.width / 2;
-    const cy = liveTarget.top - viewport.top + liveTarget.height / 2;
-    const ratio = liveTarget.width / target.width;
-    const heading = opening.querySelector('.intro').getBoundingClientRect();
-    context.clearRect(0, 0, bounds.width, bounds.height);
-    for (const point of particles) {
-      const t = Math.min(1, (elapsed - point.delay) / 1100);
-      if (t <= 0) continue;
-      const progress = t * t * (3 - 2 * t);
-      const x = point.x + (cx + point.offsetX * ratio - point.x) * progress;
-      const y = point.y + (cy + point.offsetY * ratio - point.y) * progress;
-      if (y < heading.bottom - viewport.top && x > heading.left - viewport.left && x < heading.right - viewport.left) continue;
-      const width = 13 + (size * ratio - 13) * progress;
-      context.globalAlpha = Math.min(1, t * 3) * (.22 + .78 * progress);
-      context.fillStyle = progress > .83 ? '#07120b' : point.color;
-      context.save();
-      context.translate(x + width/2,y + width/2);
-      context.rotate(angle * progress);
-      context.fillRect(-width/2-.15,-width/2-.15,width+.3,width+.3);
-      context.restore();
-    }
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-}
-
-const assembly = new IntersectionObserver(([entry]) => {
-  if (entry.intersectionRatio >= .35) assembleCode();
-}, {threshold:.35});
-document.fonts.ready.then(() => assembly.observe(opening.querySelector('.code')));
+// Reveal the real QR once, without repainting a full-screen tile canvas.
+document.querySelector('.scene .code').classList.add('show-tap','ready');
