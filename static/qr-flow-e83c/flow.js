@@ -12,6 +12,7 @@ focusMenu.innerHTML='<h3>Καφέδες</h3>'+products.slice(0,3).map(([,name,ce
   '<div><span>'+name+'</span><b '+(i===0?'data-price':'')+'>'+euros(cents)+'</b></div>'
 ).join('');
 menuPhone.querySelector('.mast').after(focusMenu);
+document.querySelector('.preview .mast').after(focusMenu.cloneNode(true));
 amount.addEventListener('focus',()=>amount.select());
 function clearWave(){
   for(const id of wave) clearTimeout(id);
@@ -68,46 +69,13 @@ editor.querySelector('form').addEventListener('submit',event=>{
   const scene = stage.querySelector('.scene');
   const phone = scene.querySelector('.phone');
   const code = scene.querySelector('.code');
-  const settings = stage.querySelector('.settings');
   const art=scene.querySelector('.table-art');
-  const nextPrice=settings.querySelector('.next-price');
-  const regions=[intro,code,phone,settings,editor];
-  const stop=.84;
-  function syncAccess() {
-    for(const region of regions) {
-      let inactive=region.classList.contains('offstage');
-      if(region===editor) inactive=!managing;
-      if(region===settings && managing) inactive=true;
-      if(region===phone) inactive=!scene.classList.contains('editing');
-      if(region.inert!==inactive) region.inert=inactive;
-    }
-  }
+  const eligible=motion;
+  // Only pin the opening. The price form leaves with the handset, and
+  // the coasters, name and upload controls scroll in normal document order.
+  const stop=.32;
   const phoneHome='translate(-50%,-50%) rotate(12deg)';
   phone.style.transform=phoneHome;
-  let managing=false;
-  function manage(active) {
-    if(active===managing) return;
-    managing=active;
-    stage.classList.toggle('managing',active);
-    if(active) {
-      options.open=false;
-      phone.dispatchEvent(new Event('dismissmenu'));
-    }
-    toolsPanel.inert=nameInput.inert=active;
-    editor.inert=!active;
-    settings.inert=active;
-  }
-  function jump(toPrice,keyboard){
-    if(!dims) return;
-    stage.classList.add('jumping');
-    scrollTo(0,dims.start+dims.travel*(toPrice ? .72 : .46));
-    settle();
-    const destination=toPrice ? (keyboard ? amount : headline) : nextPrice;
-    destination.focus({preventScroll:true});
-    requestAnimationFrame(()=>stage.classList.remove('jumping'));
-  }
-  nextPrice.onclick=event=>jump(true,event.detail===0);
-  const eligible = motion;
   const narrow = matchMedia('(max-width:559px), (max-width:760px) and (min-height:521px)');
   const mix = (a,b,t) => a+(b-a)*t;
   const clamp = t => Math.max(0,Math.min(1,t));
@@ -122,18 +90,12 @@ editor.querySelector('form').addEventListener('submit',event=>{
     const mobile=narrow.matches;
     const diameter=Math.min(w*.90,820,h*.84);
 
-    const viewport=window.visualViewport;
-    const editing=mobile && document.activeElement===nameInput && viewport &&
-      viewport.scale===1 && h-viewport.height>110;
-    // Keep the input and preview together as the software keyboard opens.
-    const offset=editing ? viewport.offsetTop : 0;
-
     const bottom=parseFloat(getComputedStyle(editor).bottom)||0;
-    const fieldTop=mobile ? h-Math.max(settings.offsetHeight+h*.04,editor.offsetHeight+bottom+8) : h;
+    const fieldTop=mobile ? h-(editor.offsetHeight+bottom+8) : h;
     const width=mobile ? Math.min(w*.78,Math.max(80,(fieldTop-24)/2)) : Math.min(359,w*.36,h*.415);
     const introHeight=intro.offsetHeight;
     const travel=Math.round(h*3.65);
-    const next={w,h,mobile,diameter,fieldTop:fieldTop+2*offset,width,introHeight,travel,
+    const next={w,h,mobile,diameter,fieldTop,width,introHeight,travel,
       start:track.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(stage).top)};
     if (dims && Object.keys(next).every(key=>dims[key]===next[key])) return;
     dims=next;
@@ -149,9 +111,7 @@ editor.querySelector('form').addEventListener('submit',event=>{
   }
 
   function settle() {
-    const progress=target();
-    manage(progress>(managing ? .52 : .57));
-    const p=Math.min(.32,progress);
+    const p=target();
     if(p===lastProgress) return;
 
     const {w,h,mobile,diameter,fieldTop,width,introHeight}=dims;
@@ -167,9 +127,9 @@ editor.querySelector('form').addEventListener('submit',event=>{
       scene.style.transform=intro.style.transform='translate3d(0,'+(-rise)+'px,0)';
       intro.style.opacity=1-ease(.025,.105,p);
     }
-    intro.classList.toggle('offstage',p>.055);
+    if(intro.inert !== (p>=.105)) intro.inert=p>=.105;
     art.style.opacity=1-fade;
-    code.classList.toggle('offstage',p>.155);
+    if(code.inert!==(fade===1)) code.inert=fade===1;
     grid.style.opacity=1-.86*fade;
     // Avoid touching the full menu subtree during the initial scroll.
     if(lastProgress===undefined || p>.125 || lastProgress>.125) {
@@ -180,15 +140,9 @@ editor.querySelector('form').addEventListener('submit',event=>{
       phone.style.transform='translate(-50%,-50%) translate3d('+dx+'px,'+dy+'px,0) rotate('+tilt+'deg) scale('+scale+')';
     }
     lastProgress=p;
-    const ready=p>=(mobile ? .278 : .31);
-    if(!ready && scene.classList.contains('editing')) {
-      phone.dispatchEvent(new Event('dismissmenu'));
-      options.open=false;
-    }
-    demonstrate(ready);
-    scene.classList.toggle('editing',ready);
-    settings.classList.toggle('offstage',!ready);
-    syncAccess();
+    const ready=p>=(mobile ? .27 : .29);
+    stage.classList.toggle('managing',ready);
+    if(editor.inert===ready) editor.inert=!ready;
   }
 
   function target() {
@@ -202,64 +156,51 @@ editor.querySelector('form').addEventListener('submit',event=>{
   function configure(){
     const active=eligible.matches;
     track.classList.toggle('tracking',active);
-    mountEditor(active);
+
     document.documentElement.classList.add('interactive');
     if(active) {
       measure();
     } else {
-      manage(false);
+      stage.classList.remove('managing');
 
       dims=null;
-      for(const region of regions) region.inert=false;
-      scene.classList.remove('editing');
-      for (const el of [scene,settings,intro,phone,code]) {
-        el.classList.remove('offstage');
-        el.style.removeProperty('opacity');
-      }
+      intro.inert=code.inert=editor.inert=false;
+      intro.style.opacity='';
       grid.style.opacity=scene.style.transform=intro.style.transform=scene.style.left=scene.style.top='';
       phone.style.transform=phoneHome;
       art.style.opacity=art.style.width='';
-      demonstrate(true);
     }
   }
-  // Expose the next control for native Tab traversal. The focus handler brings
-  // its chapter on screen before the browser paints or scrolls to the control.
+  const settingsFirst=document.querySelector('.swatches button');
+  // A keyboard user can cross the sticky transition without a wheel.
   document.addEventListener('keydown',event=>{
     if(event.key!=='Tab' || !dims || event.defaultPrevented || previewDialog.open) return;
-    if((event.target===nextPrice && !event.shiftKey) || (event.target===amount && event.shiftKey)){
-      event.preventDefault();
-      jump(!event.shiftKey,true);
-      return;
-    }
-    for(const region of regions) region.inert=false;
-    requestAnimationFrame(()=>{if(dims) syncAccess()});
-  });
-  // Keyboard navigation can jump straight to each set of controls.
-  document.addEventListener('focusin',event=>{
-    if(!track.contains(event.target)) return;
-    if (!dims || !event.target.matches(':focus-visible')) return;
-    if(phone.contains(event.target)){
-      if(!scene.classList.contains('editing')) {
-        scrollTo(0,dims.start+dims.travel*.41);
-        settle();
-      }
-      return;
-    }
-    const area=event.target.closest('.settings,.editor,.intro,.code');
-    if(!area || (area===editor && managing) || (area!==editor && !area.classList.contains('offstage') && !(area===settings && managing))) return;
-    const progress=area===editor ? .72 : area===settings ? .43 : area===intro ? 0 : .136;
+    const forward=!event.shiftKey;
+    const from=event.target;
+    let destination, progress;
+    if(forward && from===code) {
+      destination=amount;
+      progress=stop;
+    } else if(!forward && from===amount) {
+      destination=code;
+      progress=.11;
+    } else if(!forward && from===code && intro.inert) {
+      destination=intro.querySelector(document.documentElement.classList.contains('handoff') ? '.save-link' : 'a.action');
+      progress=0;
+    } else if(!forward && from===settingsFirst && editor.inert) {
+      destination=editor.querySelector('button');
+      progress=stop;
+    } else return;
+    event.preventDefault();
     scrollTo(0,dims.start+dims.travel*progress);
     settle();
+    destination.focus({preventScroll:true});
   });
   addEventListener('scroll',queue,{passive:true});
   window.visualViewport?.addEventListener('resize',measure);
-  window.visualViewport?.addEventListener('scroll',()=>{
-    if (document.activeElement===nameInput) measure();
-  });
-  nameInput.addEventListener('blur',measure);
   eligible.addEventListener('change',configure);
   const observer=new ResizeObserver(measure);
-  for (const el of [stage,settings,editor,intro,document.querySelector("#pospal-consent-root")]) observer.observe(el);
+  for (const el of [stage,editor,intro,document.querySelector("#pospal-consent-root")]) observer.observe(el);
   configure();
   document.fonts.ready.then(measure);
 })();

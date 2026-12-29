@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/static/qr-menu/menu.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/print.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/construction.css?v=1">
-<link rel="stylesheet" href="/static/qr-flow-e83c/flow.css?v=3">
+<link rel="stylesheet" href="/static/qr-flow-e83c/flow.css?v=4">
 <noscript><style>.intro :is(strong,p,.action,small) {animation:none!important}</style></noscript>
 <script>
   // Choose the Windows handoff before the first layout.
@@ -29,9 +29,9 @@
 <script defer src="/static/qr-menu/menu.js"></script>
 <script defer src="/static/qr-menu/identities.js"></script>
 <script defer src="/static/qr-menu/print.js?v=20261227-2"></script>
-<script defer src="/static/qr-flow-e83c/page.js?v=3"></script>
+<script defer src="/static/qr-flow-e83c/page.js?v=4"></script>
 <script defer src="/static/qr-menu/logo.js"></script>
-<script defer src="/static/qr-flow-e83c/flow.js?v=3"></script>
+<script defer src="/static/qr-flow-e83c/flow.js?v=4"></script>
 <script defer src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
 </head>
 <body>
@@ -45,7 +45,7 @@
         <a href="/times.html">Τιμές</a>
       </nav>
       <a class="header-download" href="/download/" aria-label="Κατέβασε για Windows">Κατέβασε<span class="order-header-platform"> για Windows</span></a>
-      <button class="header-download save-link header-share" type="button" aria-label="Στείλε τις οδηγίες εγκατάστασης για Windows" aria-live="polite">Για Windows</button>
+      <button class="header-download save-link header-share" type="button" aria-label="Στείλε τις οδηγίες εγκατάστασης για Windows" aria-live="polite">Στείλε οδηγίες</button>
     </div>
   </header>
 </div>
@@ -135,42 +135,9 @@
         <span class="open-menu" aria-hidden="true"><i></i><i></i><i></i></span>
       </a>
       </div>
-      <div class="phone" data-menu></div>
-    </div>
-  </section>
-  <section class="customize">
-    <div class="settings">
-      <h2>Πώς θα έδειχνε στο δικό σου μαγαζί;</h2>
-      <p class="try-name">Διάλεξε σουβέρ ή γράψε το όνομα του μαγαζιού σου. Οι αλλαγές μένουν στην προεπισκόπηση.</p>
-      <div class="swatches" role="group" aria-label="Συνδυασμοί χρωμάτων"></div>
-      <div class="try-actions">
-        <button class="see-menu" type="button" aria-haspopup="dialog" aria-controls="my-menu">Δες το μενού</button>
-        <button type="button" class="next-price">Άλλαξε τιμή <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+      <div class="phone" inert>
+        <div class="menu"><div class="mast"><div class="venue"><strong data-name></strong></div></div></div>
       </div>
-    </div>
-    <div class="tools">
-      <input id="venue" aria-label="Όνομα καταστήματος" type="text" maxlength="42" placeholder="Όνομα καταστήματος" autocomplete="off">
-      <div class="upload">
-        <label for="logo-file">
-          <span>Λογότυπο</span>
-          <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/svg+xml">
-        </label>
-        <button class="remove-logo" type="button" hidden>Αφαίρεση</button>
-      </div>
-      <div class="file-error" role="alert"></div>
-      <details>
-      <summary>Χρώματα</summary>
-      <fieldset aria-label="Χρώματα μενού">
-        <label><input id="background" type="color" value="#fff7ed">Φόντο</label>
-        <label><input id="ink" type="color" value="#111827">Κείμενο</label>
-        <label><input id="accent" type="color" value="#176b4d">Έμφαση</label>
-      </fieldset>
-      <button class="contrast" type="button" hidden>Βελτίωσε την αντίθεση</button>
-      <button class="reset" type="button">Επαναφορά εμφάνισης</button>
-      </details>
-    </div>
-    <div class="preview">
-      <div class="phone" data-menu></div>
     </div>
   </section>
     <section class="editor" aria-labelledby="price-title">
@@ -235,6 +202,40 @@
     </section>
   </div>
   </div>
+  <section class="customize" aria-labelledby="style-title">
+    <div class="settings">
+      <h2 id="style-title">Πώς θα δείχνει το δικό σου μενού;</h2>
+      <p class="try-name">Διάλεξε ένα σουβέρ και δες το μενού στα χρώματά του.</p>
+      <div class="swatches" role="group" aria-label="Συνδυασμοί χρωμάτων"></div>
+      <label class="name-label" for="venue">Όνομα μαγαζιού</label>
+      <input id="venue" type="text" maxlength="42" placeholder="Γράψε το όνομα του μαγαζιού σου" autocomplete="off">
+      <details class="appearance">
+        <summary>Λογότυπο και χρώματα</summary>
+        <div class="upload">
+          <label for="logo-file">
+            <span>Λογότυπο</span>
+            <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/svg+xml">
+          </label>
+          <button class="remove-logo" type="button" hidden>Αφαίρεση</button>
+        </div>
+        <div class="file-error" role="alert"></div>
+        <fieldset aria-label="Χρώματα μενού">
+          <label><input id="background" type="color" value="#fff7ed">Φόντο</label>
+          <label><input id="ink" type="color" value="#111827">Κείμενο</label>
+          <label><input id="accent" type="color" value="#176b4d">Έμφαση</label>
+        </fieldset>
+        <button class="contrast" type="button" hidden>Βελτίωσε την αντίθεση</button>
+        <button class="reset" type="button">Επαναφορά εμφάνισης</button>
+      </details>
+      <div class="try-actions">
+        <button class="see-menu" type="button" aria-haspopup="dialog" aria-controls="my-menu">Δες το μενού</button>
+      </div>
+      <p class="local-note">Οι αλλαγές μένουν μόνο στην προεπισκόπηση.</p>
+    </div>
+    <div class="preview">
+      <div class="phone" data-menu></div>
+    </div>
+  </section>
   <section class="close">
 
     <div class="offer">

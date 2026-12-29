@@ -41,19 +41,13 @@ for(const button of document.querySelectorAll('.save-link')) {
   };
 }
 const nameInput = document.querySelector('#venue');
-const toolsPanel=document.querySelector('.tools');
-const options=toolsPanel.querySelector('details');
-function mountEditor(tracking) {
-  const host=document.querySelector(tracking ? '.scene .phone' : '.preview .phone');
-  host.append(toolsPanel);
-  host.querySelector('.venue').append(nameInput);
-}
+const options=document.querySelector('.appearance');
 nameInput.addEventListener('keydown',event=>{
   if(event.key==='Enter') nameInput.blur();
 });
 nameInput.addEventListener('focus',()=>nameInput.select());
-toolsPanel.addEventListener('keydown',event=>{
-  if (event.key==='Escape') options.open=false;
+options.addEventListener('keydown',event=>{
+  if (event.key==='Escape') {options.open=false;options.querySelector('summary').focus()}
 });
 const colors = ['background','ink','accent'].map(id => document.getElementById(id));
 const fields = [nameInput,...colors];
@@ -71,11 +65,6 @@ function choose(preset) {
   personalize();
 }
 
-function demonstrate(ready) {
-  if (manual) return;
-  const next=ready ? identities[1] : null;
-  if(sampleIdentity!==next) choose(next);
-}
 for (const strip of strips) {
   identities.forEach(preset=>{
     const button=document.createElement('button');
@@ -108,7 +97,7 @@ function readable(bg, fg) {
 function fallback(bg) {
   return luminance(bg) > .179 ? '#000000' : '#ffffff';
 }
-const repair = toolsPanel.querySelector('.contrast');
+const repair = options.querySelector('.contrast');
 function improveContrast() {
   const bg = colors[0].value;
   for (const field of colors.slice(1)) {
@@ -166,7 +155,7 @@ document.querySelector('.reset').addEventListener('click', () => {
   fields.forEach(field => field.value = field.defaultValue);
   personalize();
 });
-personalize();
+choose(identities[1]);
 
 // Reveal the real QR once, without repainting a full-screen tile canvas.
 document.querySelector('.scene .code').classList.add('show-tap','ready');
