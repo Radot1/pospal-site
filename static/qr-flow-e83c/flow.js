@@ -1,9 +1,12 @@
 // Match the 14px grid in page.css. Only pointer movement schedules work.
+const original=['#106334','#35ed78','#e6ab37','#3e64bf'];
+const custom=['var(--accent)','color-mix(in srgb,var(--accent) 60%,white)',
+  'var(--menu-ink)','color-mix(in srgb,var(--accent) 80%,var(--menu-bg))'];
+function trailPalette(){
+  return manual && colors.some(c=>c.value!==c.defaultValue) ? custom : original;
+}
 for (const grid of document.querySelectorAll('.grid')) {
   const surface=grid.closest('.stage,.last-word');
-  const original=['#106334','#35ed78','#e6ab37','#3e64bf'];
-  const custom=['var(--accent)','color-mix(in srgb,var(--accent) 60%,white)',
-    'var(--menu-ink)','color-mix(in srgb,var(--accent) 80%,var(--menu-bg))'];
   let frame=0, previous, latest;
   function reset() {
     cancelAnimationFrame(frame);
@@ -19,7 +22,7 @@ for (const grid of document.querySelectorAll('.grid')) {
     const dx=x-(previous?.x ?? x), dy=y-(previous?.y ?? y);
     const steps=Math.max(Math.abs(dx),Math.abs(dy));
     if(previous && !steps) return;
-    const palette=manual && colors.some(c=>c.value!==c.defaultValue) ? custom : original;
+    const palette=trailPalette();
     // Fill short gaps between mouse samples, bounding work on fast sweeps.
     for(let i=0;i<Math.min(steps || 1,16);i++) {
       const col=x-Math.round(dx*i/(steps || 1));
@@ -54,7 +57,9 @@ const espresso=document.querySelector('.scene .catalog [data-price]');
 const phonePreview=espresso.closest('.phone');
 const priceStage=editor.closest('.stage');
 const submitPrice=editor.querySelector('button');
-let activePulse, highlight, submitted;
+const replay=editor.querySelector('.replay');
+let activePulse, submitted, lastChange;
+
 amount.addEventListener('focus',()=>amount.select());
 
 function showEspresso() {
@@ -71,70 +76,169 @@ function showEspresso() {
   }
 }
 
-function sendPrice(arrive) {
+// Build the routes once per click. Each successive point is a grid neighbour.
+function gridWalk(points){
+  const cells=[points[0]];
+  let [x,y]=cells[0];
+  for(const [toX,toY] of points.slice(1)){
+    while(x!==toX) cells.push([x+=Math.sign(toX-x),y]);
+    while(y!==toY) cells.push([x,y+=Math.sign(toY-y)]);
+  }
+  return cells;
+}
+
+function sendPrice(){
   showEspresso();
   const box=priceStage.getBoundingClientRect();
   const button=submitPrice.getBoundingClientRect();
   const target=espresso.getBoundingClientRect();
   const phone=phonePreview.getBoundingClientRect();
-  const unit=14;
-  const snap=n=>Math.floor(n/unit)*unit;
-  const x=snap(button.right-box.left-7);
-  const y=snap(button.top-box.top+button.height/2);
-  const tx=snap(target.left-box.left+target.width/2);
-  const ty=snap(target.top-box.top+target.height/2);
+  const small=box.width<=760 || matchMedia('(pointer:coarse)').matches;
   const stacked=phone.bottom<=button.top;
-  // Stay outside the instructions on portrait phones. On wide screens
-  // cross the gap between columns and enter above the espresso row.
-  const edge=Math.min(snap(box.width-unit),snap(Math.max(editor.getBoundingClientRect().right-10,phone.right+18)-box.left));
-  const mid=snap((button.right+phone.left)/2-box.left);
-  const path=stacked ? [[x,y],[edge,y],[edge,ty],[tx,ty]]
-    : [[x,y],[mid,y],[mid,ty-unit],[tx,ty-unit],[tx,ty]];
-  let distance=0;
-  const frames=path.map(([left,top],i)=>{
-    if(i) distance+=Math.abs(left-path[i-1][0])+Math.abs(top-path[i-1][1]);
-    return {transform:'translate3d('+left+'px,'+top+'px,0)',offset:distance};
-  });
-  for(const frame of frames) frame.offset/=distance;
-  const pulse=document.createElement('div');
-  pulse.className='price-pulse';
-  pulse.setAttribute('aria-hidden','true');
-  priceStage.append(pulse);
-  // One geometry read pass per submission, no per-frame layout or scroll work.
-  const count=12, duration=490;
-  const interval=Math.min(15,unit*duration/distance);
-  for(let i=0;i<count;i++) {
-    const tile=document.createElement('i');
-    pulse.append(tile);
-    const strength=1-i/count;
-    const inset=Math.round(4*(1-strength));
-    tile.style.margin=inset+'px';
-    tile.style.width=tile.style.height=(12-2*inset)+'px';
-    const delay=i*interval;
-    const move=tile.animate(frames,{duration,delay});
-    tile.animate([{opacity:0},{opacity:strength,offset:.06},
-      {opacity:strength,offset:.94},{opacity:0}],{duration,delay});
-    if(!i) move.onfinish=()=>{if(activePulse===pulse) arrive()};
-    if(i===count-1) move.onfinish=()=>pulse.remove();
+  const rand=(a,b)=>a+Math.random()*(b-a);
+  const cell=n=>Math.floor(n/14);
+  const col=x=>cell(x-box.left), row=y=>cell(y-box.top);
+  const x=col(button.right-7),y=row(button.top+button.height/2);
+  const cx=target.left-box.left+target.width/2,cy=target.top-box.top+target.height/2;
+  const tx=cell(cx),ty=cell(cy);
+  const end=small?2100:2400, reveal=small?1440:1650;
+  const layer=document.createElement('div');
+  layer.className='price-pulse';
+  layer.setAttribute('aria-hidden','true');
+  const palette=trailPalette();
+  const xy=(x,y,k=1)=>'translate3d('+x+'px,'+y+'px,0) scale('+k+')';
+  function tile(index){
+    const t=document.createElement('i');
+    t.style.background=palette[index%4];
+    layer.append(t);
+    return t;
   }
-  activePulse=pulse;
+  const routeCount=small?2:3;
+  const lanes=small?7:8;
+  const topGap=row(espresso.closest('.catalog').getBoundingClientRect().top+6);
+  const lowerGap=row(espresso.closest('.dish').getBoundingClientRect().bottom);
+  const upperFirst=Math.random()<.5;
+  for(let i=0;i<routeCount;i++){
+    const upper=i===0 ? upperFirst : !upperFirst;
+    const level=upper ? topGap : lowerGap;
+    let points;
+    if(stacked){
+      // Branch out from the button and take the two free margins around the copy.
+      const rail=i ? 0 : cell(box.width-14);
+      const bend=row(phone.bottom)-Math.round(rand(1,5));
+      const lane=i ? Math.max(0,col(phone.left)-Math.round(rand(1,3)))
+                   : Math.min(rail,col(phone.right)+Math.round(rand(1,3)));
+      const below=row(button.bottom)+1;
+      points=i ? [[x-Math.round(rand(2,5)),y],[x-3,below],[rail,below]] : [[x,y],[rail,y]];
+      points.push([rail,bend],[lane,bend],[lane,level]);
+    } else {
+      const gap=col(phone.left)-x;
+      const turn=x+Math.max(1,Math.round(gap*rand(.12,.58)));
+      const branch=x+Math.max(2,Math.round(gap*rand(.62,.95)));
+      const bend=y+(upper?-1:1)*Math.round(rand(1,4));
+      points=[[x,y+i-1],[turn,y+i-1],[turn,bend],[branch,bend],[branch,level]];
+    }
+    const gate=tx-Math.round(rand(0,2));
+    if(i===2) {
+      // The late stream branches around the top of the handset.
+      const over=row(phone.top)+Math.round(rand(0,1));
+      points.pop();
+      points.push([points.at(-1)[0],over],[tx+1,over],[tx+1,ty]);
+    } else {
+      points.push([gate,level],[gate,ty+(upper?-1:1)]);
+    }
+    points.push([tx,ty]);
+    const cells=gridWalk(points);
+    const start=70+i*73+rand(0,55);
+    const step=(reveal-430-start-rand(0,100))/cells.length;
+    // Recycle a short tail. Invisible jumps place each fading square at
+    // its next cell without a timer, layout read or DOM insertion per step.
+    for(let j=0;j<lanes;j++){
+      const frames=[];
+      for(let n=j;n<cells.length;n+=lanes){
+        const [gx,gy]=cells[n],time=n*step;
+        const fade=Math.min(lanes*step*.96,480,reveal-time-1);
+        frames.push({offset:time/reveal,transform:xy(gx*14,gy*14),opacity:1},
+          {offset:(time+fade)/reveal,transform:xy(gx*14,gy*14,.25),opacity:0,easing:'steps(1,end)'});
+      }
+      if(frames.length){
+        frames.unshift({...frames[0],offset:0,opacity:0,easing:'steps(1,end)'});
+        frames.push({...frames.at(-1),offset:1});
+        tile(j+i).animate(frames,{duration:reveal,delay:start});
+      }
+    }
+  }
+
+  // The perimeter folds into a solid mosaic. Those same pieces explode
+  // outwards only after the new value is underneath them.
+  const cols=small?8:10, rows=small?4:6;
+  const span=Math.max(target.width+14,small?52:68);
+  const unit=Math.max(span/(cols-1),(target.height+13)/(rows-1));
+  const ring=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    if(!r || !c || r===rows-1 || c===cols-1) ring.push([c-(cols-1)/2,r-(rows-1)/2]);
+  }
+  const phase=Math.floor(rand(0,ring.length));
+  const size=Math.max((target.width+8)/(ring.length/4),(target.height+4)/4);
+  const at=(x,y,s)=>xy(cx+x-6.5,cy+y-6.5,s);
+  ring.forEach(([a,b],i)=>{
+    const angle=Math.atan2(b,a)+rand(-.22,.22);
+    const radius=rand(small?36:55,small?78:106);
+    const dx=Math.cos(angle)*radius,dy=Math.sin(angle)*radius;
+    const pos=(i+phase)%ring.length;
+    const lock=at(a*unit,b*unit,(unit-1)/13);
+    const cover=at((pos% (ring.length/4)-(ring.length/4-1)/2)*size,(Math.floor(pos/(ring.length/4))-1.5)*size,(size+1)/13);
+    const first=reveal-555+rand(0,200);
+    tile(pos).animate([
+      {offset:first/end,transform:at(a*unit*1.35,b*unit*1.35,.15),opacity:0},
+      {offset:(first+110)/end,transform:lock,opacity:1},
+      {offset:(reveal-180)/end,transform:lock,opacity:1,easing:'ease-in'},
+      {offset:(reveal-65)/end,transform:cover,opacity:1},
+      {offset:reveal/end,transform:cover,opacity:1,easing:'cubic-bezier(.15,.7,.25,1)'},
+      {offset:(reveal+215)/end,transform:at(dx*.86,dy*.86,rand(.36,.72)),opacity:.9},
+      {offset:(reveal+rand(370,590))/end,transform:at(dx,dy,.1),opacity:0}
+    ],{duration:end});
+  });
+  const pop=document.createElement('b');
+  pop.className='price-pop';
+  pop.textContent=submitted;
+  pop.style.left=(target.right-box.left+4)+'px';
+  pop.style.top=cy+'px';
+  layer.append(pop);
+  priceStage.append(layer);
+  activePulse=layer;
+  submitPrice.animate([{transform:'scale(1)'},{transform:'scale(.95)'},{transform:'scale(1)'}],210);
+  const swap=pop.animate([{opacity:0},{opacity:0}],reveal-30);
+  const label=pop.animate([.65,1.34,1,1.09,1,1,.97].map((scale,i)=>({
+    transform:'translate(-100%,-50%) scale('+scale+')',opacity:[0,1,1,1,1,1,0][i],
+    offset:[0,.16,.31,.47,.61,.8,1][i]
+  })),{duration:end-reveal,delay:reveal});
+  swap.onfinish=()=>{
+    if(layer!==activePulse) return;
+    applyPrice();
+    espresso.classList.add('received');
+  };
+  label.onfinish=()=>{if(layer===activePulse) finishPulse()};
 }
 
 function applyPrice(){
   if(!submitted) return;
   for(const item of document.querySelectorAll('[data-price], .setup-price')) item.textContent=submitted;
-  editor.classList.add('published');
   pending.textContent='Νέα τιμή εσπρέσο '+submitted;
   submitted=null;
 }
 function finishPulse(){
-  activePulse?.remove();
+  if(!activePulse) return;
+  for(const animation of activePulse.getAnimations({subtree:true})) animation.cancel();
+  activePulse.remove();
   activePulse=null;
   espresso.classList.remove('received');
-  clearTimeout(highlight);
   applyPrice();
+  editor.classList.add('published');
 }
 motion.addEventListener('change',finishPulse);
+phonePreview.addEventListener('pointerdown',finishPulse);
+phonePreview.addEventListener('keydown',finishPulse);
 
 amount.addEventListener('invalid',()=>{
   amount.setCustomValidity('Γράψε μια τιμή όπως 2,50.');
@@ -146,10 +250,19 @@ amount.addEventListener('input',()=>{
   pending.textContent='';
   editor.classList.remove('published');
 });
+function play(value){
+  pending.textContent='';
+  editor.classList.remove('published');
+  submitted=value;
+  if(motion.matches) sendPrice();
+  else {
+    applyPrice();
+    editor.classList.add('published');
+  }
+}
 editor.querySelector('form').addEventListener('submit',event=>{
   event.preventDefault();
-  const cents=Math.round(Number(amount.value.replace(',','.'))*100);
-  const value=euros(cents);
+  const value=euros(Math.round(Number(amount.value.replace(',','.'))*100));
   amount.value=value.slice(0,-2);
   if(document.activeElement===amount) amount.blur();
   finishPulse();
@@ -157,18 +270,22 @@ editor.querySelector('form').addEventListener('submit',event=>{
     pending.textContent='Η τιμή είναι ήδη '+value;
     return;
   }
-  pending.textContent='';
-  editor.classList.remove('published');
-  submitted=value;
-  function arrive(){
-    applyPrice();
-    espresso.classList.add('received');
-    espresso.animate([{transform:'scale(1)'},{transform:'scale(1.13)'},{transform:'scale(1)'}],240);
-    highlight=setTimeout(finishPulse,720);
-  }
-  if(motion.matches) sendPrice(arrive);
-  else applyPrice();
+  lastChange=[espresso.textContent,value];
+  play(value);
 });
+replay.onclick=()=>{
+  finishPulse();
+  if(!lastChange) {
+    editor.querySelector('form').requestSubmit();
+    return;
+  }
+  const [before,after]=lastChange;
+  submitted=before;
+  applyPrice();
+  amount.setCustomValidity('');
+  amount.value=after.slice(0,-2);
+  play(after);
+};
 
 (() => {
   const track = document.querySelector('.journey');

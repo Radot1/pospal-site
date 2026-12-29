@@ -192,20 +192,25 @@
   .settings .try-name {margin-bottom:18px}
 }
 
-/* One pulse travels on the opening's 14px grid, above the phone bezel. */
+/* The review control stays outside the form. */
+.replay {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+  margin-top:5px;padding:0 12px;border:0;background:none;color:var(--green);
+  font:600 14px Commissioner,sans-serif;cursor:pointer
+}
+.replay:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:4px}
+.replay:focus-visible {outline:2px solid currentColor}
+@media(prefers-reduced-motion:reduce) {.replay {display:none}}
 .price-pulse {position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
-.price-pulse i {
-  position:absolute;left:1px;top:1px;width:12px;height:12px;
-  background:#15874a;opacity:0
+.price-pulse i,.price-pop {position:absolute;left:0;top:0;opacity:0}
+.price-pulse i {width:13px;height:13px}
+.price-pop {
+  color:#092c19;background:#82f6aa;padding:4px 8px;white-space:nowrap;
+  border-radius:4px;box-shadow:0 2px 0 #106334;
+  font:800 19px/1.1 Alegreya,Georgia,serif;transform-origin:90% center
 }
-.price-pulse i:first-child {background:#35ed78;outline:1px solid #096737}
-.price-pulse i:nth-child(2n) {background:#24bf63}
-.scene .dish-line [data-price] {isolation:isolate;transform-origin:right center}
-.scene .dish-line [data-price].received {color:#09381c}
-.scene .dish-line [data-price].received::before {
-  content:"";position:absolute;z-index:-1;inset:-3px 0 -3px -4px;
-  background:#75f7a5;border-radius:3px
-}
+.scene .dish-line [data-price].received {background:#82f6aa;color:#092c19;box-shadow:0 0 0 3px #82f6aa}
+@media(max-height:400px) {.replay {min-height:36px;margin:0}}
 @media (max-width:559px),(max-width:760px) and (min-height:521px) {
   .tracking .editor {padding-inline:24px;bottom:max(28px,5svh)}
   .tracking .editor .action {padding-inline:8px}
