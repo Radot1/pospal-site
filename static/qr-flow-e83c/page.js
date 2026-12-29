@@ -1,36 +1,9 @@
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const openingStage = document.querySelector('.stage');
 let openingProgress=0;
-let readingHeadline = motion.matches && !scrollY && !location.hash;
-if (readingHeadline) {
-  openingStage.classList.add('reading');
-  function startScene() {
-    if (!readingHeadline) return;
-    readingHeadline = false;
-    openingStage.classList.add('headline-read');
-    openingStage.classList.replace('reading','revealing');
-    setTimeout(() => openingStage.classList.remove('revealing'), 450);
-    window.removeEventListener('scroll',startScene);
-    openingStage.removeEventListener('focusin',startScene);
-  }
-  window.addEventListener('scroll',startScene,{passive:true});
-  openingStage.addEventListener('focusin',startScene);
-  setTimeout(startScene,2200);
-}
 const originalPalette = ['#106334', '#35ed78', '#e6ab37', '#3e64bf'];
 let palette = originalPalette;
 const cellSize = 14;
-
-// Sample the rendered headline so the squares follow the actual Greek lettering.
-async function assembleHeadline() {
-  const word = openingStage.querySelector('.intro h1 > strong');
-  const animation = word.getAnimations().find(a => a.animationName === 'forever');
-  if (!animation) return;
-  await document.fonts.ready;
-  const {delay} = animation.effect.getTiming();
-  if (!readingHeadline || animation.currentTime > delay) return;
-  assembleLetters(word,word.closest('.intro'),animation,originalPalette,true);
-}
 
 // Sample the final type in place so the last squares meet the printed glyphs.
 function assembleLetters(word,parent,animation,inks,headline=false) {
@@ -70,7 +43,7 @@ function assembleLetters(word,parent,animation,inks,headline=false) {
   if(headline) word.classList.add('assembling');
   function draw() {
     const t = (animation.currentTime-delay)/duration;
-    if ((headline && !readingHeadline) || !motion.matches || t>=1 || animation.playState==='idle' ||
+    if (!motion.matches || t>=1 || animation.playState==='idle' ||
         word.offsetWidth!==Math.round(box.width)) {
       canvas.remove();
       if(headline) word.classList.remove('assembling');
@@ -93,7 +66,7 @@ function assembleLetters(word,parent,animation,inks,headline=false) {
   }
   requestAnimationFrame(draw);
 }
-if (readingHeadline) assembleHeadline();
+
 
 function pixel(parent, x, y, color) {
   const tile = document.createElement('i');
@@ -148,7 +121,9 @@ for (const phone of document.querySelectorAll('[data-menu]')) {
 }
 
 const previewDialog=document.querySelector('#my-menu');
-document.querySelector('.souvenir .code').addEventListener('click',()=>previewDialog.showModal());
+for (const trigger of document.querySelectorAll('.see-menu')) {
+  trigger.addEventListener('click',()=>previewDialog.showModal());
+}
 previewDialog.querySelector('.exit-preview').onclick=()=>previewDialog.close();
 previewDialog.onclose=()=>previewDialog.querySelector('.phone').dispatchEvent(new Event('dismissmenu'));
 previewDialog.oncancel=event=>{
@@ -157,6 +132,8 @@ previewDialog.oncancel=event=>{
 // Windows tablets can run the installer directly.
 if (!/Win/.test(navigator.userAgentData?.platform || navigator.platform) ||
     /Android|iPhone|iPad/.test(navigator.userAgent)) document.documentElement.classList.add('handoff');
+document.querySelector(document.documentElement.classList.contains('handoff')
+  ? '.site-header a.header-download' : '.header-share').remove();
 for(const button of document.querySelectorAll('.save-link')) {
   const title=button.textContent;
   button.onclick=async()=>{
@@ -173,7 +150,7 @@ for(const button of document.querySelectorAll('.save-link')) {
     try {
       await navigator.clipboard.writeText(url);
       button.dispatchEvent(new CustomEvent('qr-handoff',{detail:'copy'}));
-      button.textContent='Ο σύνδεσμος αντιγράφηκε';
+      button.textContent=button.classList.contains('header-share')?'Αντιγράφηκε':'Ο σύνδεσμος αντιγράφηκε';
       setTimeout(()=>button.textContent=title,2600);
     } catch {
       window.prompt('Αντέγραψε τον σύνδεσμο για Windows',url);
@@ -210,20 +187,11 @@ function choose(preset) {
   colors.forEach((field,i)=>field.value=preset ? preset.colors[i] : field.defaultValue);
   personalize();
 }
-let nameShown=false;
+
 function demonstrate(p) {
   if (manual) return;
-  const next=p<.335 ? null : identities[p<.432 ? 0 : 1];
-  if (sampleIdentity===next) return;
-  const showName=!nameShown && motion.matches && sampleIdentity===identities[0] && next===identities[1] && p<.52;
-  choose(next);
-  if(showName) {
-    nameShown=true;
-    document.querySelector('.scene .venue svg')?.animate(
-      [{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],
-      {duration:460,easing:'ease-out'}
-    );
-  }
+  const next=p<.335 ? null : identities[1];
+  if(sampleIdentity!==next) choose(next);
 }
 for (const strip of strips) {
   identities.forEach(preset=>{
@@ -418,9 +386,9 @@ function assembleCode() {
   image.style.opacity = '0';
   let start;
   function draw(now) {
-    if (readingHeadline && motion.matches) return requestAnimationFrame(draw);
+
     start ??= now;
-    const elapsed = Math.max(now-start,2830*openingProgress);
+    const elapsed = Math.max((now-start)*2.65,2830*openingProgress);
     if (elapsed >= 2830 || opening.closest('.past-table') || !motion.matches || opening.clientWidth !== Math.round(bounds.width)) {
       image.style.opacity = '';
       canvas.remove();

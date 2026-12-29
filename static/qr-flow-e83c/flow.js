@@ -3,28 +3,45 @@ const editor=document.querySelector('.editor');
 const pending=document.querySelector('#pending');
 const seats=[...document.querySelectorAll('.seat')];
 let wave=[];
-function showEspresso(phone) {
-  phone.dispatchEvent(new Event('dismissmenu'));
-  const price=phone.querySelector('[data-price]');
-  if(price.closest('[hidden]')) phone.querySelector('.clear-filters').click();
-  phone.querySelector('.categories button').click();
-  return price;
-}
+const headline=editor.querySelector('h2');
+const menuPhone=document.querySelector('.scene .phone');
+const focusMenu=document.createElement('section');
+focusMenu.className='focus-menu';
+focusMenu.setAttribute('aria-label','Τιμές καφέ');
+focusMenu.innerHTML='<h3>Καφέδες</h3>'+products.slice(0,3).map(([,name,cents],i)=>
+  '<div><span>'+name+'</span><b '+(i===0?'data-price':'')+'>'+euros(cents)+'</b></div>'
+).join('');
+menuPhone.querySelector('.mast').after(focusMenu);
 amount.addEventListener('focus',()=>amount.select());
-amount.addEventListener('input',()=>pending.textContent='');
+function clearWave(){
+  for(const id of wave) clearTimeout(id);
+  wave=[];
+  for(const seat of seats) seat.querySelector('b').textContent=focusMenu.querySelector('b').textContent;
+}
+amount.addEventListener('invalid',()=>{
+  amount.setCustomValidity('Γράψε μια τιμή όπως 2,50.');
+  pending.textContent='Γράψε μια τιμή όπως 2,50.';
+});
+amount.addEventListener('input',()=>{
+  clearWave();
+  amount.setCustomValidity('');
+  pending.textContent='';
+  editor.classList.remove('published');
+});
 editor.querySelector('form').addEventListener('submit',event=>{
   event.preventDefault();
   const cents=Math.round(Number(amount.value.replace(',','.'))*100);
   const value=euros(cents);
   amount.value=value.slice(0,-2);
-  editor.querySelector('h2').firstChild.nodeValue='Ο εσπρέσο στα '+value+'.';
   if(document.activeElement===amount) amount.blur();
-  for(const id of wave) clearTimeout(id);
-  wave=[];
-  const phone=document.querySelector('.tracking .scene .phone') || document.querySelector('.preview .phone');
-  const price=showEspresso(phone);
-  for(const item of document.querySelectorAll('.phone [data-price],.setup-price')) item.textContent=value;
+  clearWave();
   const animate=motion.matches;
+  const price=animate ? focusMenu.querySelector('b') : editor.querySelector('[data-price]');
+  if(price.textContent===value){
+    pending.textContent='Η τιμή είναι ήδη '+value;
+    return;
+  }
+  for(const item of document.querySelectorAll('[data-price], .setup-price')) item.textContent=value;
   if(animate) {
     price.animate([{transform:'scale(1)'},{transform:'scale(1.25)',offset:.38},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
     for(let i=0;i<8;i++){
@@ -40,7 +57,10 @@ editor.querySelector('form').addEventListener('submit',event=>{
     const update=()=>{
       seat.querySelector('b').textContent=value;
       if(animate) seat.animate([{transform:'translateY(0)'},{transform:'translateY(-5px)',offset:.38,color:'var(--green)'},{transform:'translateY(0)'}],350);
-      if(i===seats.length-1) pending.textContent='Η τιμή άλλαξε σε όλα τα τραπέζια.';
+      if(i===seats.length-1) {
+        editor.classList.add('published');
+        pending.textContent='Νέα τιμή εσπρέσο '+value;
+      }
     };
     if(animate) wave.push(setTimeout(update,230+i*120));
     else update();
@@ -56,7 +76,7 @@ editor.querySelector('form').addEventListener('submit',event=>{
   const code = scene.querySelector('.code');
   const settings = stage.querySelector('.settings');
   const table=scene.querySelector('.table');
-  const material=gridMaterial(stage,scene,stage,table);
+  const nextPrice=settings.querySelector('.next-price');
   const venue=phone.querySelector('.venue');
   const menu=phone.querySelector('.menu');
   const regions=[intro,code,phone,settings,editor];
@@ -83,20 +103,24 @@ editor.querySelector('form').addEventListener('submit',event=>{
     stage.classList.toggle('managing',active);
     if(active) {
       options.open=false;
-      showEspresso(phone);
+      phone.dispatchEvent(new Event('dismissmenu'));
     }
     toolsPanel.inert=nameInput.inert=active;
     editor.inert=!active;
     settings.inert=active;
   }
-  document.querySelector('.next-price').onclick=()=>{
+  function jump(toPrice,keyboard){
     if(!dims) return;
-    scrollTo(0,dims.start+dims.travel*.72);
+    stage.classList.add('jumping');
+    scrollTo(0,dims.start+dims.travel*(toPrice ? .72 : .46));
     settle();
-    editor.querySelector('h2').focus({preventScroll:true});
-  };
+    const destination=toPrice ? (keyboard ? amount : headline) : nextPrice;
+    destination.focus({preventScroll:true});
+    requestAnimationFrame(()=>stage.classList.remove('jumping'));
+  }
+  nextPrice.onclick=event=>jump(true,event.detail===0);
   const eligible = motion;
-  const narrow = matchMedia('(max-width:760px)');
+  const narrow = matchMedia('(max-width:559px), (max-width:760px) and (min-height:521px)');
   const mix = (a,b,t) => a+(b-a)*t;
   const clamp = t => Math.max(0,Math.min(1,t));
   const ease = (a,b,v) => {
@@ -182,7 +206,6 @@ editor.querySelector('form').addEventListener('submit',event=>{
     if(controls<.5 && options.open) options.open=false;
     settings.style.setProperty('--stack',1-ease(.303,.37,p));
     code.classList.toggle('offstage',zoom>.48);
-    material.update({w,h,x,y,scale:drawingScale,closeScale,p,pull:0,zoom,start:dims.start});
     syncAccess();
   }
   function target() {
@@ -236,7 +259,7 @@ editor.querySelector('form').addEventListener('submit',event=>{
       measure();
     } else {
       manage(false);
-      material.reset();
+
       dims=null;
       cancelAnimationFrame(frame);
       frame=0;
@@ -263,6 +286,11 @@ editor.querySelector('form').addEventListener('submit',event=>{
   // its chapter on screen before the browser paints or scrolls to the control.
   document.addEventListener('keydown',event=>{
     if(event.key!=='Tab' || !dims || event.defaultPrevented || previewDialog.open) return;
+    if((event.target===nextPrice && !event.shiftKey) || (event.target===amount && event.shiftKey)){
+      event.preventDefault();
+      jump(!event.shiftKey,true);
+      return;
+    }
     for(const region of regions) region.inert=false;
     requestAnimationFrame(()=>{if(dims) syncAccess()});
   });
@@ -278,7 +306,7 @@ editor.querySelector('form').addEventListener('submit',event=>{
       return;
     }
     const area=event.target.closest('.settings,.editor,.intro,.code');
-    if(!area || (area!==editor && !area.classList.contains('offstage') && !(area===settings && managing))) return;
+    if(!area || (area===editor && managing) || (area!==editor && !area.classList.contains('offstage') && !(area===settings && managing))) return;
     const progress=area===editor ? .72 : area===settings ? .43 : area===intro ? 0 : .136;
     scrollTo(0,dims.start+dims.travel*progress);
     settle();
@@ -291,7 +319,7 @@ editor.querySelector('form').addEventListener('submit',event=>{
   nameInput.addEventListener('blur',measure);
   eligible.addEventListener('change',configure);
   const observer=new ResizeObserver(measure);
-  for (const el of [stage,settings,editor,intro]) observer.observe(el);
+  for (const el of [stage,settings,editor,intro,document.querySelector("#pospal-consent-root")]) observer.observe(el);
   configure();
   document.fonts.ready.then(measure);
 })();

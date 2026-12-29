@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/static/qr-menu/menu.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/print.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/construction.css?v=1">
-<link rel="stylesheet" href="/static/qr-flow-e83c/flow.css">
+<link rel="stylesheet" href="/static/qr-flow-e83c/flow.css?v=2">
 <noscript><style>.intro :is(strong,p,.action,small) {animation:none!important}</style></noscript>
 <script>
   // Set the starting poses before a direct #setup visit can paint the finished artwork.
@@ -33,10 +33,9 @@
 <script defer src="/static/qr-menu/menu.js"></script>
 <script defer src="/static/qr-menu/identities.js"></script>
 <script defer src="/static/qr-menu/print.js?v=20261227-2"></script>
-<script defer src="/static/qr-flow-e83c/page.js"></script>
+<script defer src="/static/qr-flow-e83c/page.js?v=2"></script>
 <script defer src="/static/qr-menu/logo.js"></script>
-<script defer src="/static/qr-menu/material.js?v=20261227-4"></script>
-<script defer src="/static/qr-flow-e83c/flow.js"></script>
+<script defer src="/static/qr-flow-e83c/flow.js?v=2"></script>
 <script defer src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
 </head>
 <body>
@@ -50,19 +49,21 @@
         <a href="/times.html">Τιμές</a>
       </nav>
       <a class="header-download" href="/download/" aria-label="Κατέβασε για Windows">Κατέβασε<span class="order-header-platform"> για Windows</span></a>
+      <button class="header-download save-link header-share" type="button" aria-label="Στείλε τις οδηγίες εγκατάστασης για Windows" aria-live="polite">Για Windows</button>
     </div>
   </header>
 </div>
+<div id="pospal-consent-root"></div>
 <main data-clarity-mask="true">
   <div class="journey">
-  <div class="stage">
+  <div class="stage headline-read">
   <section class="opening">
     <div class="grid" aria-hidden="true"></div>
     <div class="intro">
       <h1><span><strong>Δωρεάν</strong> QR Menu.</span><br><strong>Για πάντα.</strong></h1>
       <p>Όλος ο κατάλογός σου στο κινητό του πελάτη. <br>Όσα προϊόντα θέλεις. Όσες αλλαγές θέλεις.</p>
       <a class="action" id="qr-download-hero" href="https://github.com/Radot1/pospal-artifacts/releases/latest/download/POSPal-win-Setup.exe">Κατέβασε για Windows</a>
-      <button class="save-link action" id="qr-share-hero" type="button" aria-live="polite">Στείλε τον σύνδεσμο στον υπολογιστή σου</button>
+      <button class="save-link action" id="qr-share-hero" type="button" aria-live="polite">Στείλε τις οδηγίες για Windows</button>
       <small><span class="desktop-note">Χωρίς συνδρομή. Χωρίς κάρτα.</span><span class="windows-note">Το μενού το φτιάχνεις σε υπολογιστή με Windows.</span></small>
       <a class="static-sample" href="https://menu.pospal.gr/s/pospal">Δες το δείγμα μενού</a>
     </div>
@@ -142,9 +143,12 @@
   <section class="customize">
     <div class="settings">
       <h2>Πώς θα έδειχνε στο δικό σου μαγαζί;</h2>
-      <p class="try-name">Διάλεξε ένα σουβέρ ή γράψε το όνομα του μαγαζιού σου στο κινητό.</p>
+      <p class="try-name">Διάλεξε σουβέρ ή γράψε το όνομα του μαγαζιού σου. Οι αλλαγές μένουν στην προεπισκόπηση.</p>
       <div class="swatches" role="group" aria-label="Συνδυασμοί χρωμάτων"></div>
-      <button type="button" class="next-price">Δοκίμασε να αλλάξεις τιμή <span aria-hidden="true">↓</span></button>
+      <div class="try-actions">
+        <button class="see-menu" type="button" aria-haspopup="dialog" aria-controls="my-menu">Δες το μενού</button>
+        <button type="button" class="next-price">Άλλαξε τιμή <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+      </div>
     </div>
     <div class="tools">
       <input id="venue" aria-label="Όνομα καταστήματος" type="text" maxlength="42" placeholder="Όνομα καταστήματος" autocomplete="off">
@@ -172,13 +176,14 @@
     </div>
   </section>
     <section class="editor" aria-labelledby="price-title">
-      <h2 id="price-title" tabindex="-1">Ο εσπρέσο πήγε 2 ευρώ.<br>Θα ξανατυπώσεις 40 καταλόγους;</h2>
-      <p>Άλλαξε την τιμή μία φορά. Τα QR μένουν στα τραπέζια.</p>
+      <h2 id="price-title" tabindex="-1"><span>Ο εσπρέσο πήγε 2 ευρώ.<br>Θα ξανατυπώσεις 40&nbsp;καταλόγους;</span><span>Μία αλλαγή.<br>Σε όλα τα τραπέζια.</span></h2>
+      <p><span>Άλλαξε την τιμή μία φορά. Τα QR μένουν στα τραπέζια.</span><span>Τα QR μένουν εκεί που είναι.</span></p>
+      <div class="static-price"><span>Εσπρέσο</span><b data-price>1,80 €</b></div>
       <form>
         <label for="amount">Νέα τιμή εσπρέσο (€)</label>
         <span id="pending" role="status"></span>
         <div class="controls">
-          <input id="amount" inputmode="decimal" value="2,00" required maxlength="6" pattern="[0-9]{1,3}([.,][0-9]{1,2})?" title="Γράψε μια τιμή όπως 2,50">
+          <input id="amount" aria-describedby="pending" autocomplete="off" inputmode="decimal" value="2,00" required maxlength="6" pattern="[0-9]{1,3}([.,][0-9]{1,2})?" title="Γράψε μια τιμή όπως 2,50">
           <button class="action">Άλλαξε την τιμή</button>
         </div>
       </form>
@@ -195,7 +200,7 @@
       <div class="seat"><svg viewBox="-98 -85 196 170" aria-hidden="true">
         <g transform="rotate(12)" stroke="#19392c" stroke-width="3">
           <use href="#chair-left" transform="translate(-69 0) rotate(90) scale(1.05)"/>
-          <use href="#chair-right" transform="translate(69 0) rotate(-90) scale(1.05)"/>
+          <use href="#chair-right" transform="translate(0 63) rotate(0) scale(1.05)"/>
           <rect x="-49" y="-49" width="98" height="98" rx="8" fill="#fcfaf2"/>
           <use href="#freddo" transform="translate(-14 13) scale(1.65)"/>
           <use href="#water-glass" transform="translate(22 -16) scale(1.5)"/>
@@ -207,16 +212,16 @@
           <use href="#chair-right" transform="translate(69 0) rotate(-90) scale(1.05)"/>
           <circle r="53" fill="#fcfaf2"/>
           <use href="#espresso" transform="translate(-14 13) scale(1.65)"/>
-          <use href="#water-glass" transform="translate(22 -16) scale(1.5)"/>
+          <use href="#freddo" transform="translate(22 -16) scale(1.5)"/>
           <path fill="var(--accent)" stroke="none" d="M-30 -30h19v19h-19z"/>
         </g></svg><b>1,80 €</b></div>
       <div class="seat"><svg viewBox="-98 -85 196 170" aria-hidden="true">
         <g transform="rotate(18)" stroke="#19392c" stroke-width="3">
-          <use href="#chair-left" transform="translate(-69 0) rotate(90) scale(1.05)"/>
+          <use href="#chair-left" transform="translate(0 -63) rotate(180) scale(1.05)"/>
           <use href="#chair-right" transform="translate(69 0) rotate(-90) scale(1.05)"/>
           <rect x="-49" y="-49" width="98" height="98" rx="8" fill="#fcfaf2"/>
           <use href="#freddo" transform="translate(-14 13) scale(1.65)"/>
-          <use href="#water-glass" transform="translate(22 -16) scale(1.5)"/>
+          <use href="#espresso" transform="translate(22 -16) scale(1.5)"/>
           <path fill="var(--accent)" stroke="none" d="M-30 -30h19v19h-19z"/>
         </g></svg><b>1,80 €</b></div>
       <div class="seat"><svg viewBox="-98 -85 196 170" aria-hidden="true">
@@ -224,7 +229,7 @@
           <use href="#chair-left" transform="translate(-69 0) rotate(90) scale(1.05)"/>
           <use href="#chair-right" transform="translate(69 0) rotate(-90) scale(1.05)"/>
           <circle r="53" fill="#fcfaf2"/>
-          <use href="#espresso" transform="translate(-14 13) scale(1.65)"/>
+          <use href="#freddo" transform="translate(-14 13) scale(1.65)"/>
           <use href="#water-glass" transform="translate(22 -16) scale(1.5)"/>
           <path fill="var(--accent)" stroke="none" d="M-30 -30h19v19h-19z"/>
         </g></svg><b>1,80 €</b></div>
@@ -238,7 +243,8 @@
     <h2>Και την 31η μέρα;<br><strong>Δωρεάν.</strong></h2>
     <p>Η δοκιμή της παραγγελιοληψίας τελειώνει. Το QR μενού σου μένει ενεργό.</p>
     <a class="action" id="qr-download-day31" href="https://github.com/Radot1/pospal-artifacts/releases/latest/download/POSPal-win-Setup.exe">Κατέβασε για Windows</a>
-    <button class="save-link action" id="qr-share-day31" type="button" aria-live="polite">Στείλε τον σύνδεσμο στον υπολογιστή σου</button>
+    <p class="handoff-note">Στον υπολογιστή θα ανοίξεις τις οδηγίες εγκατάστασης. Εκεί θα φτιάξεις το δικό σου μενού από την αρχή.</p>
+    <button class="save-link action" id="qr-share-day31" type="button" aria-live="polite">Στείλε τις οδηγίες για Windows</button>
 
     </div>
 
@@ -262,11 +268,13 @@
         <div class="perforation" aria-hidden="true"></div>
         <div class="receipt-stub">
           <span class="receipt-name" dir="auto"></span>
-          <div class="receipt-code souvenir"><button class="code show-tap ready" aria-describedby="receipt-hint" type="button" aria-haspopup="dialog" aria-controls="my-menu">
-        <img src="/static/qr-menu-live-code.png" width="576" height="576" alt="Άνοιξε την προεπισκόπηση του μενού σου">
-        <span class="open-menu" aria-hidden="true"><i></i><i></i><i></i></span>
-      </button></div>
-          <span id="receipt-hint">Πάτησε για το μενού σου.<br>Σκάναρε για το δείγμα του POSPal.</span>
+          <button class="see-menu" type="button" aria-haspopup="dialog" aria-controls="my-menu">Δες το μενού σου</button>
+          <div class="receipt-code souvenir">
+            <a class="code" href="https://menu.pospal.gr/s/pospal" target="_blank" rel="noopener" aria-describedby="receipt-hint">
+              <img src="/static/qr-menu-live-code.png" width="576" height="576" alt="Δείγμα μενού του POSPal">
+            </a>
+          </div>
+          <span id="receipt-hint">Σκάναρε ή πάτησε το QR για το δείγμα του POSPal.</span>
         </div>
         <p class="bill">Για πάντα. <strong id="total">0,00 €</strong></p>
       </div>
@@ -333,7 +341,7 @@
       </ol>
       <div class="setup-actions">
         <a class="action" id="qr-download-setup" href="https://github.com/Radot1/pospal-artifacts/releases/latest/download/POSPal-win-Setup.exe">Κατέβασε για Windows</a>
-        <button class="save-link action" id="qr-share-setup" type="button" aria-live="polite">Στείλε τον σύνδεσμο στον υπολογιστή σου</button>
+        <button class="save-link action" id="qr-share-setup" type="button" aria-live="polite">Στείλε τις οδηγίες για Windows</button>
         <a id="qr-guide" href="/guides/qr-menu/">Δες τον οδηγό με βίντεο</a>
       </div>
     </section>
@@ -361,7 +369,7 @@
       <div class="grid" aria-hidden="true"></div>
       <h2>Θέλεις μόνο το QR μενού;<strong><span>Δωρεάν. Για πάντα.</span></strong></h2>
       <a class="action" id="qr-download-final" href="https://github.com/Radot1/pospal-artifacts/releases/latest/download/POSPal-win-Setup.exe">Κατέβασε για Windows</a>
-      <button class="save-link action" id="qr-share-final" type="button" aria-live="polite">Στείλε τον σύνδεσμο στον υπολογιστή σου</button>
+      <button class="save-link action" id="qr-share-final" type="button" aria-live="polite">Στείλε τις οδηγίες για Windows</button>
       <small>Χωρίς συνδρομή. Χωρίς κάρτα.</small>
       <small class="windows-note">Το μενού το φτιάχνεις σε υπολογιστή με Windows.</small>
     </section>
