@@ -37,10 +37,6 @@
 .editor label {font-size:15px}
 .editor input {width:6.25em;text-align:center;padding:13px 10px;font-size:16px}
 .editor .action {padding:15px 19px}
-.tables {display:flex;justify-content:center;max-width:414px;margin:24px auto 0}
-.seat {position:relative;width:20%;display:grid;justify-items:center;gap:4px}
-.seat svg {width:82%;display:block}
-.seat b {white-space:nowrap;font-size:clamp(12px,1.1vw,16px);font-variant-numeric:tabular-nums}
 .tracking .editor {
   position:absolute;z-index:4;top:50%;left:max(5vw,calc(50% - 542px));margin:0;
   transform:translateY(-50%);width:min(37vw,460px);color:#11261a;--green:#106334;
@@ -63,7 +59,6 @@
 .tracking .scene .menu-bar button,.tracking .scene .categories button {font-size:max(11px,3.42cqw)}
 .scene .categories {mask-image:linear-gradient(to right,#000 90%,transparent)}
 .preview .catalog {font-size:max(13px,4.45cqw)}
-.seat b {line-height:1.35}
 @container (max-width:245px) {
   .scene .catalog {font-size:5.2cqw}
   .scene .menu-bar {margin-bottom:0}
@@ -81,7 +76,6 @@
   .editor .action {font-size:15px;padding:14px 10px}
   .try-actions {gap:14px}
   .try-actions button {font-size:14px}
-  .seat b {font-size:12px}
 }
 @media(max-width:760px) {
   .tracking .editor {top:auto;bottom:max(56px,calc(52px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%);width:min(100%,440px)}
@@ -90,37 +84,27 @@
   .editor label,#pending {font-size:13px}
   .editor .controls {margin-top:5px}
   .editor .action,.editor input {padding:11px 10px;min-height:44px}
-  .tables {margin-top:9px;width:100%;max-width:344px}
-  .seat b {font-size:clamp(12px,3.2vw,14px)}
   .try-actions {margin-top:6px;gap:20px}
   .handoff .site-header .header-share {font-size:13px;padding:4px}
 }
 @media(max-height:700px) {
   .editor p {margin-block:7px;font-size:14px}
-  .tables {margin-top:9px}
   .editor h2 {font-size:clamp(18px,4.2svh,27px)}
   .try-actions {margin-top:5px}
 }
 @media(max-height:720px) and (max-width:760px) {
   .tracking .editor {bottom:3svh}
   .tracking .editor p {font-size:13px;line-height:1.35}
-  .tables {width:calc(100% - 48px);margin-right:0}
-  .seat b {font-size:clamp(11px,3vw,13px)}
 }
 @media(max-height:520px) {
   .tracking .editor p {display:none}
   .tracking .editor h2 {margin-bottom:8px}
-}
-@media(max-width:350px) {
-  .seat b {font-size:10px}
 }
 /* The handset and controls share a row on landscape phones. */
 @media(min-width:560px) and (max-width:760px) and (max-height:520px) {
   .tracking .stage .editor {
     left:3%;top:50%;bottom:auto;width:44%;transform:translateY(-50%);padding:0
   }
-  .tracking .stage .tables {width:100%}
-  .tracking .stage .seat b {font-size:10px}
   .tracking .stage .editor .action {padding:10px;font-size:14px}
 }
 /* One fixed-size table and one independent handset. */
@@ -206,4 +190,30 @@
   .customize .preview {width:min(32vw,41svh)}
   .settings .swatches {max-width:290px}
   .settings .try-name {margin-bottom:18px}
+}
+
+/* One pulse travels on the opening's 14px grid, above the phone bezel. */
+.price-pulse {position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.price-pulse i {
+  position:absolute;left:1px;top:1px;width:12px;height:12px;
+  background:#15874a;opacity:0
+}
+.price-pulse i:first-child {background:#35ed78;outline:1px solid #096737}
+.price-pulse i:nth-child(2n) {background:#24bf63}
+.scene .dish-line [data-price] {isolation:isolate;transform-origin:right center}
+.scene .dish-line [data-price].received {color:#09381c}
+.scene .dish-line [data-price].received::before {
+  content:"";position:absolute;z-index:-1;inset:-3px 0 -3px -4px;
+  background:#75f7a5;border-radius:3px
+}
+@media (max-width:559px),(max-width:760px) and (min-height:521px) {
+  .tracking .editor {padding-inline:24px;bottom:max(28px,5svh)}
+  .tracking .editor .action {padding-inline:8px}
+  .tracking .editor .controls {gap:6px}
+  .tracking .editor h2 {max-width:100%}
+}
+
+@media(max-width:360px) {
+  .tracking .editor {bottom:58px}
+  .tracking .editor .action {font-size:14px}
 }
