@@ -135,6 +135,8 @@
   color:var(--ink);background:var(--paper);color-scheme:light
 }
 .customize {max-width:none;display:flex;align-items:center;justify-content:center;gap:clamp(36px,9vw,150px);padding:clamp(36px,6svh,78px) 5vw}
+.customize {position:relative;isolation:isolate;overflow:clip}
+.coaster-wave {position:absolute;inset:0 auto auto 0;z-index:-1;pointer-events:none;image-rendering:pixelated}
 .settings {text-align:center;max-width:425px}
 .settings .try-name {margin-bottom:24px}
 .settings .swatches {max-width:340px;margin-bottom:16px}

@@ -50,6 +50,70 @@ for (const grid of document.querySelectorAll('.grid')) {
   });
 }
 
+// The coasters now live outside the opening scene. Draw the ripple only
+// while it travels, with one half-resolution canvas behind the controls.
+const customizer=document.querySelector('.customize');
+let waveFrame=0;
+const waveLayer=document.createElement('canvas');
+waveLayer.className='coaster-wave';
+waveLayer.setAttribute('aria-hidden','true');
+function stopWave(){
+  cancelAnimationFrame(waveFrame);
+  waveLayer.remove();
+}
+motion.addEventListener('change',stopWave);
+customizer.querySelector('.reset').addEventListener('click',stopWave);
+customizer.querySelector('.swatches').addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button || !motion.matches) return;
+  stopWave();
+  const ctx=waveLayer.getContext('2d');
+  if(!ctx) return;
+  const box=customizer.getBoundingClientRect();
+  const rect=button.getBoundingClientRect();
+  const x=rect.left+rect.width/2-box.left;
+  const y=rect.top+rect.height/2-box.top;
+  const reach=Math.min(900,Math.hypot(Math.max(x,box.width-x),Math.max(y,box.height-y)));
+  const band=Math.min(126,Math.max(68,reach*.15));
+  const left=Math.max(0,Math.floor((x-reach)/14)*14);
+  const top=Math.max(0,Math.floor((y-reach)/14)*14);
+  waveLayer.width=Math.ceil((Math.min(box.width,x+reach)-left)/14)*7;
+  waveLayer.height=Math.ceil((Math.min(box.height,y+reach)-top)/14)*7;
+  Object.assign(waveLayer.style,{left:left+'px',top:top+'px',width:waveLayer.width*2+'px',height:waveLayer.height*2+'px'});
+  const quiet=Array.from(customizer.querySelectorAll('.settings > :not(.swatches),.preview'),el=>el.getBoundingClientRect());
+  const cells=[];
+  for(let j=0;j<waveLayer.height;j+=7) for(let i=0;i<waveLayer.width;i+=7){
+    const n=Math.random();
+    if(n<.29) continue;
+    const dx=left+i*2+7,dy=top+j*2+7;
+    const px=box.left+dx,py=box.top+dy;
+    if(quiet.some(r=>px>r.left-7 && px<r.right+7 && py>r.top-7 && py<r.bottom+7)) continue;
+    const distance=Math.hypot(dx-x,dy-y)+(Math.random()-.5)*band*.54;
+    if(distance<reach) cells.push({i,j,distance,n});
+  }
+  customizer.append(waveLayer);
+  const accent=colors[2].value;
+  const tint='color-mix(in srgb,'+accent+' 60%,white)';
+  const start=performance.now();
+  const smooth=t=>t*t*(3-2*t);
+  function draw(now){
+    const t=Math.max(0,(now-start)/1120);
+    if(t>=1) return stopWave();
+    const radius=reach-(reach-rect.width/2)*(1-t)**1.37;
+    const power=.84*(1-smooth(Math.max(0,(t-.66)/.34)));
+    ctx.clearRect(0,0,waveLayer.width,waveLayer.height);
+    for(const {i,j,distance,n} of cells){
+      const age=(radius-distance)/band;
+      if(age<=-.42 || age>=1) continue;
+      ctx.globalAlpha=power*(.26+.65*n)*(age<0?smooth(1+age/.42):1-smooth(age));
+      ctx.fillStyle=n>.5?accent:tint;
+      ctx.fillRect(i,j,6,6);
+    }
+    waveFrame=requestAnimationFrame(draw);
+  }
+  waveFrame=requestAnimationFrame(draw);
+});
+
 const amount=document.querySelector('#amount');
 const editor=document.querySelector('.editor');
 const pending=document.querySelector('#pending');
