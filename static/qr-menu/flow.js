@@ -1,22 +1,63 @@
+// Match the 14px grid in page.css. Only pointer movement schedules work.
+for (const grid of document.querySelectorAll('.grid')) {
+  const surface=grid.closest('.stage,.last-word');
+  const original=['#106334','#35ed78','#e6ab37','#3e64bf'];
+  const custom=['var(--accent)','color-mix(in srgb,var(--accent) 60%,white)',
+    'var(--menu-ink)','color-mix(in srgb,var(--accent) 80%,var(--menu-bg))'];
+  let frame=0, previous, latest;
+  function reset() {
+    cancelAnimationFrame(frame);
+    frame=0;
+    previous=latest=undefined;
+  }
+  function paint() {
+    frame=0;
+    const rect=grid.getBoundingClientRect();
+    const x=Math.floor((latest.clientX-rect.left)/14);
+    const y=Math.floor((latest.clientY-rect.top)/14);
+    if(x<0 || y<0 || x*14>=rect.width || y*14>=rect.height) return reset();
+    const dx=x-(previous?.x ?? x), dy=y-(previous?.y ?? y);
+    const steps=Math.max(Math.abs(dx),Math.abs(dy));
+    if(previous && !steps) return;
+    const palette=manual && colors.some(c=>c.value!==c.defaultValue) ? custom : original;
+    // Fill short gaps between mouse samples, bounding work on fast sweeps.
+    for(let i=0;i<Math.min(steps || 1,16);i++) {
+      const col=x-Math.round(dx*i/(steps || 1));
+      const row=y-Math.round(dy*i/(steps || 1));
+      if(grid.childElementCount>=96) grid.firstElementChild.remove();
+      const tile=document.createElement('i');
+      tile.style.left=col*14+'px';
+      tile.style.top=row*14+'px';
+      tile.style.background=palette[(col+row)%4];
+      grid.append(tile);
+      tile.animate([{opacity:1},{opacity:0,transform:'scale(.25)'}],820)
+        .onfinish=()=>tile.remove();
+    }
+    previous={x,y};
+  }
+  surface.addEventListener('pointermove',event=>{
+    if(event.pointerType!=='mouse' || !motion.matches) return;
+    latest=event;
+    if(!frame) frame=requestAnimationFrame(paint);
+  },{passive:true});
+  surface.addEventListener('pointerleave',reset);
+  motion.addEventListener('change',()=>{
+    reset();
+    grid.replaceChildren();
+  });
+}
+
 const amount=document.querySelector('#amount');
 const editor=document.querySelector('.editor');
 const pending=document.querySelector('#pending');
 const seats=[...document.querySelectorAll('.seat')];
 let wave=[];
-const headline=editor.querySelector('h2');
-const menuPhone=document.querySelector('.scene .phone');
-const focusMenu=document.createElement('section');
-focusMenu.className='focus-menu';
-focusMenu.setAttribute('aria-label','Τιμές καφέ');
-focusMenu.innerHTML='<h3>Καφέδες</h3>'+products.slice(0,3).map(([,name,cents],i)=>
-  '<div><span>'+name+'</span><b '+(i===0?'data-price':'')+'>'+euros(cents)+'</b></div>'
-).join('');
-menuPhone.querySelector('.mast').after(focusMenu);
+const espresso=document.querySelector('.scene .catalog [data-price]');
 amount.addEventListener('focus',()=>amount.select());
 function clearWave(){
   for(const id of wave) clearTimeout(id);
   wave=[];
-  for(const seat of seats) seat.querySelector('b').textContent=focusMenu.querySelector('b').textContent;
+  for(const seat of seats) seat.querySelector('b').textContent=espresso.textContent;
 }
 amount.addEventListener('invalid',()=>{
   amount.setCustomValidity('Γράψε μια τιμή όπως 2,50.');
@@ -36,7 +77,7 @@ editor.querySelector('form').addEventListener('submit',event=>{
   if(document.activeElement===amount) amount.blur();
   clearWave();
   const animate=motion.matches;
-  const price=animate ? focusMenu.querySelector('b') : editor.querySelector('[data-price]');
+  const price=animate ? espresso : editor.querySelector('[data-price]');
   if(price.textContent===value){
     pending.textContent='Η τιμή είναι ήδη '+value;
     return;
@@ -102,9 +143,11 @@ editor.querySelector('form').addEventListener('submit',event=>{
     lastProgress=undefined;
     // Lay out the handset at reading size once. The illustration stays at
     // opening size throughout, including when returning from the editor.
-    scene.style.setProperty('--diameter',width*5+'px');
-    scene.style.left=(w/2-width*2.5)+'px';
-    scene.style.top=(introHeight+24+diameter/2-width*2.5)+'px';
+    // Keep the full catalogue laid out even when the handset is tiny.
+    const layoutWidth=Math.max(width,220);
+    scene.style.setProperty('--diameter',layoutWidth*5+'px');
+    scene.style.left=(w/2-layoutWidth*2.5)+'px';
+    scene.style.top=(introHeight+24+diameter/2-layoutWidth*2.5)+'px';
     art.style.width=diameter+'px';
     settle();
   }
@@ -134,13 +177,17 @@ editor.querySelector('form').addEventListener('submit',event=>{
     if(lastProgress===undefined || p>.125 || lastProgress>.125) {
       const dx=mix(diameter*23/132,mobile ? 0 : Math.min(w*.156,235),zoom);
       const dy=mix(diameter*5/132,(mobile ? fieldTop : h)/2-center+lift,zoom);
-      const scale=mix(diameter/(5*width),1,zoom);
+      const scale=mix(diameter/5,width,zoom)/Math.max(width,220);
       const tilt=12*(1-zoom);
       phone.style.transform='translate(-50%,-50%) translate3d('+dx+'px,'+dy+'px,0) rotate('+tilt+'deg) scale('+scale+')';
     }
     lastProgress=p;
     const ready=p>=(mobile ? .27 : .29);
     stage.classList.toggle('managing',ready);
+    if(phone.inert===ready) {
+      if(!ready) phone.dispatchEvent(new Event('dismissmenu'));
+      phone.inert=!ready;
+    }
     if(editor.inert===ready) editor.inert=!ready;
   }
 
@@ -161,6 +208,8 @@ editor.querySelector('form').addEventListener('submit',event=>{
       measure();
     } else {
       stage.classList.remove('managing');
+      phone.dispatchEvent(new Event('dismissmenu'));
+      phone.inert=true;
 
       dims=null;
       intro.inert=code.inert=editor.inert=false;
@@ -178,9 +227,9 @@ editor.querySelector('form').addEventListener('submit',event=>{
     const from=event.target;
     let destination, progress;
     if(forward && from===code) {
-      destination=amount;
+      destination=phone.querySelector('.filters');
       progress=stop;
-    } else if(!forward && from===amount) {
+    } else if(!forward && from===phone.querySelector('.filters')) {
       destination=code;
       progress=.11;
     } else if(!forward && from===code && intro.inert) {
