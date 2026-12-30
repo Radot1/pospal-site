@@ -46,9 +46,7 @@ nameInput.addEventListener('keydown',event=>{
   if(event.key==='Enter') nameInput.blur();
 });
 nameInput.addEventListener('focus',()=>nameInput.select());
-options.addEventListener('keydown',event=>{
-  if (event.key==='Escape') {options.open=false;options.querySelector('summary').focus()}
-});
+
 const colors = ['background','ink','accent'].map(id => document.getElementById(id));
 const fields = [nameInput,...colors];
 let sampleIdentity=null;
@@ -60,6 +58,8 @@ function takeControl() {
   openingStage.classList.add('personalising');
 }
 function choose(preset) {
+  selectedPreset=preset;
+  undo.hidden=true;
   sampleIdentity=nameInput.value.trim() || uploaded ? null : preset;
   colors.forEach((field,i)=>field.value=preset ? preset.colors[i] : field.defaultValue);
   personalize();
@@ -98,16 +98,74 @@ function fallback(bg) {
   return luminance(bg) > .179 ? '#000000' : '#ffffff';
 }
 const repair = options.querySelector('.contrast');
-function improveContrast() {
-  const bg = colors[0].value;
-  for (const field of colors.slice(1)) {
-    if (!readable(bg,field.value)) field.value = fallback(bg);
-  }
+const hexInputs=Array.from(options.querySelectorAll('.hex'));
+const warning=options.querySelector('.contrast-note');
+const undo=options.querySelector('.undo');
+const statusLine=options.querySelector('.brand-status');
+const hexError=options.querySelector('#hex-error');
+let previousPalette;
+let selectedPreset=identities[1];
+
+function editPalette(values, message) {
+  previousPalette=colors.map(field=>field.value);
+  undo.hidden=false;
+  colors.forEach((field,i)=>field.value=values[i]);
+  takeControl();
+  personalize();
+  statusLine.textContent=message;
 }
 repair.addEventListener('click',()=>{
-  improveContrast();
+  const bg=colors[0].value;
+  editPalette(colors.map((field,i)=>i && !readable(bg,field.value) ? fallback(bg) : field.value),'Η αντίθεση βελτιώθηκε.');
+  undo.focus();
+});
+undo.addEventListener('click',()=>{
+  colors.forEach((field,i)=>field.value=previousPalette[i]);
+  undo.hidden=true;
   personalize();
-  options.querySelector('summary').focus();
+  statusLine.textContent='Η αλλαγή αναιρέθηκε.';
+  options.querySelector('.reset').focus();
+});
+options.querySelector('.reset').addEventListener('click',()=>{
+  editPalette(selectedPreset.colors,'Επανήλθαν τα χρώματα του σουβέρ.');
+});
+const editBrand=document.querySelector('.edit-brand');
+editBrand.addEventListener('click',()=>{
+  if(matchMedia('(min-width:761px)').matches) {
+    document.querySelector('.customize').scrollIntoView({block:'center',behavior:'instant'});
+  }
+  hexError.textContent='';
+  options.showModal();
+  options.scrollTop=0;
+  options.querySelector('.brand-scroll').scrollTop=0;
+});
+options.querySelector('.brand-close').onclick=()=>options.close();
+options.querySelector('.brand-done').onclick=()=>options.close();
+options.onclose=()=>editBrand.focus({preventScroll:true});
+
+function syncFields() {
+  hexInputs.forEach((input,i)=>{
+    if(document.activeElement!==input) input.value=colors[i].value.toUpperCase();
+  });
+}
+hexInputs.forEach((input,i)=>{
+  input.addEventListener('input',()=>{
+    hexError.textContent='';
+    const raw=input.value.trim().replace(/^#/,'');
+    if(/^[a-f0-9]{6}$/i.test(raw)) {
+      colors[i].value='#'+raw;
+      colors[i].dispatchEvent(new Event('input'));
+    }
+  });
+  input.addEventListener('blur',()=>{
+    if(!/^#?[a-f0-9]{6}$/i.test(input.value.trim())) {
+      hexError.textContent='Γράψε 6 ψηφία HEX, π.χ. #176B4D. Κρατήσαμε το προηγούμενο χρώμα.';
+    }
+    input.value=colors[i].value.toUpperCase();
+  });
+  input.addEventListener('keydown',event=>{
+    if(event.key==='Enter') input.blur();
+  });
 });
 
 function personalize() {
@@ -138,24 +196,27 @@ function personalize() {
   theme.setProperty('--accent', accent);
   const light = luminance(accent) > .179;
   const safeInk = readable(background,ink);
-  repair.hidden = safeInk && readable(background,accent);
+  syncFields();
+  const weak=[];
+  if(!safeInk) weak.push('κείμενο');
+  if(!readable(background,accent)) weak.push('έμφαση');
+  repair.hidden=!weak.length;
+  warning.textContent=weak.length ? 'Χαμηλή αντίθεση στο φόντο ('+weak.join(' και ')+').' : '';
   theme.setProperty('--tool-ink',safeInk ? ink : fallback(background));
   theme.setProperty('--canopy-ink', light ? '#101910' : '#fffef7');
   theme.setProperty('--signal', light ? 'color-mix(in srgb,var(--accent) 46%,#101910)' : accent);
 }
 fields.forEach(field => field.addEventListener('input', () => {
   takeControl();
-  if (field===colors[0]) improveContrast();
-  if (field===nameInput) sampleIdentity=null;
+  if(field===nameInput) sampleIdentity=nameInput.value.trim() || uploaded ? null : selectedPreset;
+  else {
+    undo.hidden=true;
+    hexError.textContent='';
+    statusLine.textContent='';
+  }
   personalize();
 }));
-document.querySelector('.reset').addEventListener('click', () => {
-  takeControl();
-  sampleIdentity=null;
-  fields.forEach(field => field.value = field.defaultValue);
-  personalize();
-});
-choose(identities[1]);
+choose(selectedPreset);
 
 // Reveal the real QR once, without repainting a full-screen tile canvas.
 document.querySelector('.scene .code').classList.add('show-tap','ready');
