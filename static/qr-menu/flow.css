@@ -157,7 +157,6 @@
   /* Leave room for the floating cookie settings at the viewport edge. */
   .settings .swatches {order:-2;margin:0 auto 20px;width:min(340px,100% - 48px);left:min(24px, max(0px, 232px - 50vw))}
   .settings #venue {font-size:16px;width:min(100%,340px)}
-  .appearance {width:min(100%,340px)}
   .settings .local-note {max-width:29ch}
   .settings .swatches {height:min(20vw,74px)}
   .settings .swatches button {max-width:74px}
@@ -233,25 +232,39 @@
   .tracking .question:not(.managing) .editor h2 {translate:0 var(--clearance,0px)}
 }
 
-/* Brand editor. The header sample stays in view while controls scroll. */
-.settings .try-actions {margin:18px auto 0;align-items:center;gap:18px;flex-wrap:wrap}
-.edit-brand {padding:12px 16px;border:1px solid var(--green);border-radius:8px;color:var(--green);background:var(--paper);font:inherit;font-weight:600;min-height:46px}
+/* Customisation shares one control set between the inline layout and sheet. */
+.settings .try-actions {margin:18px auto 0;align-items:center;gap:4px;flex-direction:column}
+.edit-brand {padding:12px 16px;border:1px solid var(--green);border-radius:8px;color:var(--green);background:var(--paper);font:inherit;font-weight:600;min-height:46px;cursor:pointer}
 .edit-brand:hover {background:var(--ground)}
-.edit-brand span {margin-left:5px}
+.settings.editing-brand > :is(.swatches,.try-actions,.local-note) {display:none}
+.settings.editing-brand h2 {margin-bottom:20px}
+.settings.editing-brand .upload:not(:has(.thumb:not([hidden]))) {justify-content:center}
+.settings.editing-brand #logo-help {text-align:center}
+@media(min-width:761px) {
+  .customize:has(.editing-brand) .preview {position:sticky;top:76px}
+}
+.settings.editing-brand .appearance {margin:8px auto 0;max-width:380px;text-align:left}
+.settings.editing-brand .brand-scroll {overflow:visible}
+.settings.editing-brand .back-coasters {display:block;margin:4px auto;font-size:16px}
+@media(prefers-reduced-motion:no-preference) {
+  .editing-brand .appearance {animation:price-message .18s ease-out}
+}
 html:has(#brand-editor[open]) {overflow:hidden}
 #brand-editor {
-  position:fixed;inset:0 auto 0 max(12px,calc(50vw - 460px));margin:auto 0;
-  width:min(420px,47vw);max-width:100%;max-height:94dvh;padding:0 22px 18px;
-  color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:18px;
+  position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:100%;
+  max-height:94dvh;padding:0 16px max(14px,env(safe-area-inset-bottom));
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:18px 18px 0 0;
   box-shadow:0 18px 56px #11261a29;font-size:16px;text-align:left;overflow:hidden;
 }
 #brand-editor[open] {display:flex;flex-direction:column}
-#brand-editor::backdrop {background:#0b241725}
-.brand-top,.proof-line,.colour-actions,.colour-row,.colour-row label {display:flex;align-items:center;justify-content:space-between}
+#brand-editor .appearance {display:contents}
+#brand-editor .back-coasters {display:none}
+#brand-editor::backdrop {background:#0b241773}
+.brand-top,.proof-line,.colour-actions {display:flex;align-items:center;justify-content:space-between}
 .brand-top {min-height:56px;flex:none}
-.brand-top h3 {margin:0;font:inherit;font-size:21px;font-weight:700}
+.brand-top h3 {margin:0;font:inherit;font-size:19px;font-weight:700}
 .appearance button,.appearance input,.edit-brand {touch-action:manipulation}
-.appearance button:not(.action) {background:none;border:none;color:var(--green);padding:0;cursor:pointer;font:inherit;font-size:14px;font-weight:600;min-height:44px;text-decoration:none}
+.appearance button:not(.action),#brand-editor .brand-close {background:none;border:none;color:var(--green);padding:0;cursor:pointer;font:inherit;font-size:14px;font-weight:600;min-height:44px;text-decoration:none}
 .appearance button:not(.action):hover {text-decoration:underline;text-underline-offset:4px}
 #brand-editor .brand-close {width:44px;font-size:28px;font-weight:400;margin-right:-10px;color:var(--ink)}
 .appearance :focus-visible,.edit-brand:focus-visible {outline:3px solid var(--green);outline-offset:2px}
@@ -268,23 +281,28 @@ html:has(#brand-editor[open]) {overflow:hidden}
 .appearance .upload label {font-size:15px;text-underline-offset:3px}
 .appearance .remove-logo {margin-left:auto}
 .appearance .use-palette {text-align:left;line-height:1.35}
-#brand-editor .upload:has(.thumb:not([hidden])) + small {display:none}
-#logo-help {display:block;color:#405748;font-size:13px;margin-top:-3px}
-.appearance fieldset {margin:12px 0 0;display:block;min-inline-size:0;padding:0}
-.colour-row {border-top:1px solid var(--rule);min-height:56px;gap:6px}
-.colour-row label {font-size:15px;gap:10px}
-.appearance input[type=color] {appearance:none;width:38px;height:38px;border-radius:50%;border:1px solid #14241a45;overflow:hidden;padding:0}
+.appearance .upload:has(.thumb:not([hidden])) + #logo-help {display:none}
+#logo-help {display:block;color:#405748;font-size:13px;margin-top:2px}
+.appearance fieldset {margin:12px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-inline-size:0;gap:5px;padding:12px 0;border-top:1px solid var(--rule)}
+.colour-row {min-width:0;text-align:center}
+.colour-row label {display:grid;justify-items:center;font-size:15px;gap:5px}
+.appearance input[type=color] {appearance:none;width:44px;height:44px;border-radius:50%;border:1px solid #14241a45;overflow:hidden;padding:0}
 .appearance input[type=color]::-webkit-color-swatch {border:none;border-radius:50%}
 .appearance input[type=color]::-moz-color-swatch {border:none;border-radius:50%}
-.colour-row .hex {width:103px;min-height:40px;font:16px/1.2 monospace;color:var(--ink);background:white;border:1px solid #a4b4ac;border-radius:6px;text-align:center;padding:4px;text-transform:uppercase}
+.colour-row .hex {width:100%;max-width:110px;min-width:0;margin-top:8px;min-height:40px;font:16px/1.2 monospace;color:var(--ink);background:white;border:1px solid #a4b4ac;border-radius:6px;text-align:center;padding:4px;text-transform:uppercase}
 .colour-actions {border-top:1px solid var(--rule);flex-wrap:wrap;gap:0 8px}
+.appearance button.show-hex {display:flex;align-items:center;gap:7px;min-width:54px}
+.show-hex::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.show-hex[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+.appearance button.undo {text-decoration:underline}
+@media(max-width:350px) {
+  .appearance .colour-actions button {font-size:13px}
+  .colour-row .hex {letter-spacing:-.04em;padding:2px}
+}
 .appearance :is(.file-error,#hex-error):not(:empty) {font-size:14px;color:#90320b;margin:8px 0 0}
 .brand-status {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #brand-editor .brand-done {width:100%;min-height:46px;margin:6px 0 0;flex:none;justify-content:center;cursor:pointer}
 @media(max-width:760px) {
-  #brand-editor {inset:auto 0 0;margin:0 auto;max-height:94dvh;width:min(100%,520px);border-radius:18px 18px 0 0;padding:0 16px max(14px,env(safe-area-inset-bottom))}
-  #brand-editor::backdrop {background:#0b241773}
-  .settings .try-actions {gap:12px}
   .edit-brand {padding-inline:10px;font-size:15px}
   .settings .see-menu {font-size:15px}
 }
@@ -299,9 +317,7 @@ html:has(#brand-editor[open]) {overflow:hidden}
 .readability {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#90320b}
 .readability:has(.contrast[hidden]) {display:none}
 .readability .contrast {max-width:45%;line-height:1.2}
-@media(min-width:761px) {
-  .settings:has(#brand-editor[open]) > :not(dialog) {visibility:hidden}
-}
+
 @media(max-height:500px) {
   #brand-editor .readability {flex:none}
   #brand-editor .proof .venue {max-height:42px;overflow:auto}

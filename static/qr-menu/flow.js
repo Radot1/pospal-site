@@ -63,6 +63,7 @@ function stopWave(){
 }
 motion.addEventListener('change',stopWave);
 customizer.querySelector('.reset').addEventListener('click',stopWave);
+customizer.querySelector('.edit-brand').addEventListener('click',stopWave);
 customizer.querySelector('.swatches').addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(!button || !motion.matches) return;

@@ -130,18 +130,65 @@ options.querySelector('.reset').addEventListener('click',()=>{
   editPalette(selectedPreset.colors,'Επανήλθαν τα χρώματα του σουβέρ.');
 });
 const editBrand=document.querySelector('.edit-brand');
-editBrand.addEventListener('click',()=>{
-  if(matchMedia('(min-width:761px)').matches) {
-    document.querySelector('.customize').scrollIntoView({block:'center',behavior:'instant'});
-  }
+const settings=editBrand.closest('.settings');
+const sheet=document.querySelector('#brand-editor');
+const done=sheet.querySelector('.brand-done');
+const back=options.querySelector('.back-coasters');
+const desktopEditor=matchMedia('(min-width:761px)');
+const hexToggle=options.querySelector('.show-hex');
+function toggleCodes(show) {
+  hexToggle.setAttribute('aria-expanded',String(show));
+  hexInputs.forEach(input=>input.hidden=!show);
   hexError.textContent='';
-  options.showModal();
-  options.scrollTop=0;
-  options.querySelector('.brand-scroll').scrollTop=0;
+}
+hexToggle.onclick=()=>toggleCodes(hexInputs[0].hidden);
+colors.forEach(field=>field.addEventListener('change',()=>toggleCodes(true)));
+
+function showEditor() {
+  if(desktopEditor.matches) {
+    options.hidden=false;
+    settings.classList.add('editing-brand');
+    settings.scrollIntoView({block:'center',behavior:'instant'});
+    settings.querySelector('h2').focus({preventScroll:true});
+  } else {
+    sheet.showModal();
+    sheet.scrollTop=0;
+    options.querySelector('.brand-scroll').scrollTop=0;
+  }
+}
+function returnToCoasters() {
+  settings.classList.remove('editing-brand');
+  options.hidden=true;
+  editBrand.focus({preventScroll:true});
+}
+function placeEditor() {
+  // Keep the same inputs, uploaded logo and undo history across rotations.
+  const editing=sheet.open || settings.classList.contains('editing-brand');
+  if(sheet.open) sheet.close();
+  settings.classList.remove('editing-brand');
+  options.hidden=desktopEditor.matches;
+  if(desktopEditor.matches) {
+    nameInput.after(options);
+    editBrand.removeAttribute('aria-haspopup');
+    editBrand.setAttribute('aria-controls',options.id);
+  } else {
+    done.before(options);
+    editBrand.setAttribute('aria-haspopup','dialog');
+    editBrand.setAttribute('aria-controls',sheet.id);
+  }
+  if(editing) showEditor();
+}
+placeEditor();
+desktopEditor.addEventListener('change',placeEditor);
+editBrand.onclick=()=>{
+  toggleCodes(false);
+  showEditor();
+};
+back.onclick=returnToCoasters;
+settings.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && settings.classList.contains('editing-brand')) returnToCoasters();
 });
-options.querySelector('.brand-close').onclick=()=>options.close();
-options.querySelector('.brand-done').onclick=()=>options.close();
-options.onclose=()=>editBrand.focus({preventScroll:true});
+sheet.querySelector('.brand-close').onclick=done.onclick=()=>sheet.close();
 
 function syncFields() {
   hexInputs.forEach((input,i)=>{
