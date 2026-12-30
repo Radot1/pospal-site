@@ -126,3 +126,5 @@ html.cc-handoff :is(#classic-head,#classic-foot) .cc-share{display:inline-flex}
 
 #classic-foot .cc-about p{text-wrap:balance}
 #classic-head summary span{font:inherit;line-height:1.35;transition:none}
+/* Keep the expanded menu above the first-visit cookie banner. */
+#classic-head:has(.cc-menu[open]){z-index:2147483002}
