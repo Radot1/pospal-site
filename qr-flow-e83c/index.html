@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/static/qr-menu/menu.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/print.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/construction.css?v=1">
-<link rel="stylesheet" href="/static/qr-flow-e83c/flow.css?v=12">
+<link rel="stylesheet" href="/static/qr-flow-e83c/flow.css?v=13">
 <noscript><style>.intro :is(strong,p,.action,small) {animation:none!important}</style></noscript>
 <script>
   // Choose the Windows handoff before the first layout.
@@ -29,10 +29,12 @@
 <script defer src="/static/qr-menu/menu.js"></script>
 <script defer src="/static/qr-menu/identities.js"></script>
 <script defer src="/static/qr-menu/print.js?v=20261227-2"></script>
-<script defer src="/static/qr-flow-e83c/page.js?v=12"></script>
-<script defer src="/static/qr-flow-e83c/logo.js?v=12"></script>
-<script defer src="/static/qr-flow-e83c/flow.js?v=12"></script>
+<script defer src="/static/qr-flow-e83c/page.js?v=13"></script>
+<script defer src="/static/qr-flow-e83c/logo.js?v=13"></script>
+<script defer src="/static/qr-flow-e83c/flow.js?v=13"></script>
 <script defer src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
+<link rel="stylesheet" href="/static/qr-flow-e83c/setup.css?v=13">
+<script defer src="/static/qr-flow-e83c/setup.js?v=13"></script>
 </head>
 <body>
 <div class="first-order-page site-frame">
@@ -156,8 +158,6 @@
     <div class="settings">
       <h2 id="style-title" tabindex="-1">Κάν’ το δικό σου.</h2>
       <div class="swatches" role="group" aria-label="Συνδυασμοί χρωμάτων"></div>
-      <label class="name-label" for="venue">Όνομα μαγαζιού</label>
-      <input id="venue" name="venue" type="text" maxlength="42" placeholder="π.χ. Καφενείο Αυλή" autocomplete="off">
       <div class="try-actions">
         <button class="edit-brand" type="button" aria-haspopup="dialog" aria-controls="brand-editor">Δικά σου χρώματα και λογότυπο</button>
         <button class="see-menu" type="button" aria-haspopup="dialog" aria-controls="my-menu">Δες το μενού</button>
@@ -286,32 +286,35 @@
           <svg viewBox="0 0 120 96" aria-hidden="true">
             <path fill="#fbfaf4" stroke="#19392c" d="M5 8Q55 6 114 9L115 89Q66 87 4 90Z"/>
             <g stroke="none" fill="#11261a" font-family="Commissioner,sans-serif" font-size="10.6" font-weight="600">
-              <g class="order-row"><text x="10" y="33">Εσπρέσο</text><text x="110" y="33" text-anchor="end" class="setup-price">1,80 €</text></g>
+              <g class="order-row"><rect class="price-flash" x="69" y="20" width="44" height="18" rx="2" fill="#94f7b6"/><text x="10" y="33">Εσπρέσο</text><text x="110" y="33" text-anchor="end" class="setup-price">1,80 €</text></g>
               <path d="M11 45H109" stroke="#adbbaf" stroke-width="1"/>
               <g class="order-row"><text x="10" y="65">Καπουτσίνο</text><text x="110" y="65" text-anchor="end">3,20 €</text></g>
             </g>
           </svg>
           <h3>Βάλε τα προϊόντα σου.</h3>
-          <p>Κατέβασε το POSPal σε υπολογιστή με Windows. Βάλε προϊόντα, τιμές και φωτογραφίες.</p>
+          <p>Προϊόντα, τιμές και φωτογραφίες.</p>
         </li>
         <li>
           <svg viewBox="0 0 120 96" aria-hidden="true">
             <g transform="rotate(5 60 48)">
-              <rect x="30" y="4" width="60" height="88" rx="8" fill="var(--ink)"/>
-              <rect x="33" y="7" width="54" height="82" rx="6" fill="var(--sheet)" stroke="none"/>
-              <path d="M55 11H65M54 85H66"/>
-              <g class="handset-mark" stroke="none" fill="var(--print)" color="var(--print)"></g>
-              <g fill="var(--print)" stroke="none" font-family="Alegreya,Georgia,serif" font-size="4.3" font-weight="700">
-                <text x="60" y="40" text-anchor="middle" letter-spacing=".55">ΜΕΝΟΥ</text>
-                <path stroke="var(--print)" stroke-width=".45" d="M37 43H83M37 55H83M37 66H83"/>
-                <text x="37" y="51">Εσπρέσο</text><text x="83" y="51" text-anchor="end" class="setup-price">1,80 €</text>
-                <text x="37" y="62">Καπουτσίνο</text><text x="83" y="62" text-anchor="end">3,20 €</text>
-                <text x="37" y="73">Κρύος λάτε</text><text x="83" y="73" text-anchor="end">3,80 €</text>
+              <rect x="38" y="4" width="44" height="88" rx="6.16" fill="#19201c" stroke="none"/>
+              <rect class="screen" x="39.1" y="5.1" width="41.8" height="85.8" rx="5.06" fill="var(--sheet)" stroke="none"/>
+              <rect x="54.775" y="6.52" width="10.45" height="1.67" rx=".84" fill="#19201c" stroke="none"/>
+              <rect x="53.31" y="88.81" width="13.38" height=".67" rx=".34" fill="var(--type)" stroke="none"/>
+              <g transform="translate(60 48) scale(.8) translate(-60 -48)">
+                <g class="handset-mark" stroke="none" fill="var(--print)" color="var(--print)"></g>
+                <g class="items" fill="var(--type)" stroke="none" font-family="Alegreya,Georgia,serif" font-size="4.3" font-weight="700">
+                  <text x="60" y="40" text-anchor="middle" letter-spacing=".55">ΜΕΝΟΥ</text>
+                  <path stroke="var(--print)" stroke-width=".45" d="M37 43H83M37 55H83M37 66H83"/>
+                  <rect class="price-flash" x="62" y="44" width="23" height="10" rx="1" fill="var(--print)"/><text x="37" y="51">Εσπρέσο</text><text x="83" y="51" text-anchor="end" class="setup-price">1,80 €</text>
+                  <text x="37" y="62">Καπουτσίνο</text><text x="83" y="62" text-anchor="end">3,20 €</text>
+                  <text x="37" y="73">Κρύος λάτε</text><text x="83" y="73" text-anchor="end">3,80 €</text>
+                </g>
               </g>
             </g>
           </svg>
           <h3>Κάν’ το δικό σου.</h3>
-          <p>Διάλεξε λογότυπο και χρώματα. Πρόσθεσε αλλεργιογόνα και κρύψε ό,τι τελείωσε.</p>
+          <p>Το λογότυπο και τα χρώματά σου.</p>
         </li>
         <li>
           <svg viewBox="0 0 120 96" aria-hidden="true">
@@ -319,15 +322,27 @@
             <path d="M15 34L104 33M30 23L89 22" stroke="var(--sheet)"/>
             <path d="M32 23Q34 3 58 4Q81 3 87 22Z" fill="var(--paper)"/>
             <path stroke="var(--sheet)" d="M25 47L95 46M88 61H94"/>
-            <g class="slip">
-              <path fill="var(--paper)" d="M34 47L85 46Q85 76 93 88L84 86L79 90L72 87L65 91L57 88L49 91L42 88L34 91L25 88Q34 70 34 47Z"/>
-              <image href="/static/qr-menu-live-code.png" x="42" y="49" width="36" height="36"/>
+            <rect class="light" x="87" y="58" width="8" height="6" rx="1" stroke="none" fill="#35ed78"/>
+            <defs><clipPath id="feed-slot"><rect x="20" y="47" width="80" height="49"/></clipPath></defs>
+            <g class="receipt-sparks" fill="var(--stamp)" stroke="none">
+              <path d="M15 73h5v5h-5zM21 81h4v4h-4zM13 86h3v3h-3z"/>
+              <path d="M99 73h5v5h-5zM94 81h4v4h-4zM103 86h3v3h-3z"/>
+            </g>
+            <g clip-path="url(#feed-slot)">
+              <g class="slip">
+                <path fill="#fff" d="M34 47L85 46Q85 76 93 88L84 86L79 90L72 87L65 91L57 88L49 91L42 88L34 91L25 88Q34 70 34 47Z"/>
+                <image href="/static/qr-menu-live-code.png" x="42" y="49" width="36" height="36"/>
+              </g>
             </g>
           </svg>
           <h3>Τύπωσε το&nbsp;QR.</h3>
-          <p>Πάτησε «Δημοσίευση μενού» και τύπωσε το QR μία φορά. Άλλαξες τιμές; Δημοσίευσε ξανά. Το QR μένει ίδιο.</p>
+          <p>Μία φορά.</p>
         </li>
       </ol>
+      <div class="update-result">
+        <span class="change" aria-hidden="true"><s>1,80 €</s><span>→</span><b>2,00 €</b></span>
+        <p>Άλλαξες τιμή; <strong>Το QR μένει το ίδιο.</strong></p>
+      </div>
       <div class="setup-actions">
         <a class="action" id="qr-download-setup" href="https://github.com/Radot1/pospal-artifacts/releases/latest/download/POSPal-win-Setup.exe">Κατέβασε για Windows</a>
         <button class="save-link action" id="qr-share-setup" type="button" aria-live="polite">Στείλε τις οδηγίες για Windows</button>

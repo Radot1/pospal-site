@@ -40,16 +40,8 @@ for(const button of document.querySelectorAll('.save-link')) {
     }
   };
 }
-const nameInput = document.querySelector('#venue');
 const options=document.querySelector('.appearance');
-nameInput.addEventListener('keydown',event=>{
-  if(event.key==='Enter') nameInput.blur();
-});
-nameInput.addEventListener('focus',()=>nameInput.select());
-
 const colors = ['background','ink','accent'].map(id => document.getElementById(id));
-const fields = [nameInput,...colors];
-let sampleIdentity=null;
 let manual=false;
 let uploaded=false;
 const strips=document.querySelectorAll('.swatches');
@@ -60,7 +52,6 @@ function takeControl() {
 function choose(preset) {
   selectedPreset=preset;
   undo.hidden=true;
-  sampleIdentity=nameInput.value.trim() || uploaded ? null : preset;
   colors.forEach((field,i)=>field.value=preset ? preset.colors[i] : field.defaultValue);
   personalize();
 }
@@ -168,7 +159,7 @@ function placeEditor() {
   settings.classList.remove('editing-brand');
   options.hidden=desktopEditor.matches;
   if(desktopEditor.matches) {
-    nameInput.after(options);
+    settings.querySelector('.try-actions').before(options);
     editBrand.removeAttribute('aria-haspopup');
     editBrand.setAttribute('aria-controls',options.id);
   } else {
@@ -216,7 +207,8 @@ hexInputs.forEach((input,i)=>{
 });
 
 function personalize() {
-  const name=nameInput.value.trim() || sampleIdentity?.name || '';
+  const sampleIdentity=uploaded ? null : selectedPreset;
+  const name=sampleIdentity?.name || '';
   document.querySelector('.scene').classList.toggle('has-print',Boolean(name || uploaded || manual && colors.some(c=>c.value!==c.defaultValue)));
   for (const strip of strips) {
     Array.from(strip.children).forEach((button,i)=>{
@@ -253,14 +245,11 @@ function personalize() {
   theme.setProperty('--canopy-ink', light ? '#101910' : '#fffef7');
   theme.setProperty('--signal', light ? 'color-mix(in srgb,var(--accent) 46%,#101910)' : accent);
 }
-fields.forEach(field => field.addEventListener('input', () => {
+colors.forEach(field => field.addEventListener('input', () => {
   takeControl();
-  if(field===nameInput) sampleIdentity=nameInput.value.trim() || uploaded ? null : selectedPreset;
-  else {
-    undo.hidden=true;
-    hexError.textContent='';
-    statusLine.textContent='';
-  }
+  undo.hidden=true;
+  hexError.textContent='';
+  statusLine.textContent='';
   personalize();
 }));
 choose(selectedPreset);

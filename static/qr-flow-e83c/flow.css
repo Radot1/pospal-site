@@ -77,7 +77,7 @@
   .scene .dish {padding-block:1.2cqw}
 }
 .journey:not(.tracking) .scene .phone {
-  width:80%;scale:.25;transform-origin:0 0;border-width:2.68cqw;border-radius:12cqw;
+  --phone-width:80cqw;scale:.25;transform-origin:0 0;
 }
 @media(prefers-reduced-motion:no-preference) {
   .scene .code.ready img {animation:qr-reveal .32s ease-out}
@@ -117,10 +117,35 @@
 /* One fixed-size table and one independent handset. */
 .table-art {position:relative;container-type:inline-size}
 .table-art .code {left:31.818%;top:36.364%;width:22.727%;transform:translate(-50%,-50%) rotate(-5deg)}
-.scene .phone {left:67.424%;top:53.788%;width:20%}
+.scene .phone {left:67.424%;top:53.788%;--phone-width:20cqw}
 .tracking .scene::before {content:none}
 .tracking .table-art {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .tracking .scene .phone {left:50%;top:50%}
+/* Size all hardware from the handset width, independent of the scene scale. */
+#my-menu {
+  container-type:inline-size;width:min(94vw,max(260px,46dvh),395px);
+  max-width:94vw;height:auto;aspect-ratio:1/2;max-height:92dvh;
+  background:transparent;border-radius:0;box-shadow:none;
+}
+:is(.scene,.preview,#my-menu) .phone {
+  width:var(--phone-width,100cqw);
+  border:calc(var(--phone-width,100cqw) * .025) solid #19201c;
+  border-radius:calc(var(--phone-width,100cqw) * .14);
+  box-shadow:none;
+}
+:is(.scene,.preview,#my-menu) .phone::before,
+:is(.scene,.preview,#my-menu) .phone::after {
+  content:"";position:absolute;left:50%;transform:translateX(-50%);
+  border-radius:10cqw;pointer-events:none;
+}
+:is(.scene,.preview,#my-menu) .phone::before {
+  top:3.4cqw;width:25%;height:4cqw;background:#19201c;
+}
+:is(.scene,.preview,#my-menu) .phone::after {
+  top:auto;bottom:3.4cqw;width:32%;height:1.6cqw;background:var(--menu-ink);
+}
+#my-menu .menu {inset:44px 5% 8cqw}
+#my-menu .exit-preview {right:5%;top:4cqw;border-radius:50%}
 @media (max-width:760px),(pointer:coarse) {
   .tracking .swatches button {transition:none}
   .tracking .editor {transition:none}
@@ -137,9 +162,7 @@
 .coaster-wave {position:absolute;inset:0 auto auto 0;z-index:-1;pointer-events:none;image-rendering:pixelated}
 .settings {text-align:center;max-width:425px}
 .settings .swatches {max-width:340px;margin-bottom:16px}
-.settings .name-label {display:block;font-weight:600;font-size:15px}
-.settings #venue {font-size:17px;text-align:center;min-height:44px}
-.settings :is(#venue,summary,.see-menu,.reset,.contrast):focus-visible {outline:3px solid var(--green);outline-offset:3px}
+.settings :is(.see-menu,.reset,.contrast):focus-visible {outline:3px solid var(--green);outline-offset:3px}
 .appearance .upload {margin:0}
 .settings .see-menu {font-size:17px}
 .settings .local-note {margin:4px auto;font-size:14px;line-height:1.35;text-wrap:balance}
@@ -156,7 +179,6 @@
   .preview .larger .catalog {font-size:max(15px,5.25cqw)}
   /* Leave room for the floating cookie settings at the viewport edge. */
   .settings .swatches {order:-2;margin:0 auto 20px;width:min(340px,100% - 48px);left:min(24px, max(0px, 232px - 50vw))}
-  .settings #venue {font-size:16px;width:min(100%,340px)}
   .settings .local-note {max-width:29ch}
   .settings .swatches {height:min(20vw,74px)}
   .settings .swatches button {max-width:74px}
