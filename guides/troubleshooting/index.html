@@ -52,20 +52,40 @@
 }
   </script>
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
+  <link rel="stylesheet" href="/static/css/classic-navigation.css?v=1">
+  <script defer src="/static/js/classic-navigation.js?v=1"></script>
 </head>
 <body class="academy-page guide-article-page">
   <a class="skip-link" href="#guide-title">Μετάβαση στον οδηγό</a>
 
-  <header class="academy-topbar">
-    <a class="academy-brand" href="/" aria-label="POSPal αρχική">
-      <img src="/app_icon.ico" width="36" height="36" alt="">
-      <span translate="no">POS<b>Pal</b></span>
-    </a>
-    <nav aria-label="Κύρια πλοήγηση οδηγού">
-      <a href="/guides/">Όλοι οι οδηγοί</a>
-      <a class="academy-topbar-primary" href="/download/">Κατέβασε για Windows</a>
+  <classic-header id="classic-head" role="banner">
+  <div class="cc-inner cc-bar">
+    <a class="cc-logo" aria-label="POSPal, αρχική" href="/"><img src="/static/img/pospal-icon-96.png" width="32" height="32" alt=""><span translate="no">POS<b>Pal</b></span></a>
+    <nav class="cc-wide" aria-label="Κύρια πλοήγηση">
+      <a href="/systima-paraggeliolipsias.html">Παραγγελιοληψία</a>
+      <a href="/qr-menu/">QR Μενού</a>
+      <a href="/times.html">Τιμές</a>
+      <a href="/guides/" aria-current="location">Οδηγοί</a>
+      <a href="/arthra/">Άρθρα</a>
+      <a href="#classic-support">Υποστήριξη</a>
     </nav>
-  </header>
+    <a id="classic-header-download" class="cc-cta cc-btn-primary" href="/download/">Κατέβασε για Windows</a>
+    <button type="button" class="cc-cta cc-share" id="classic-share-header" aria-live="polite">Στείλε οδηγίες</button>
+    <details class="cc-menu"><summary><span>Μενού</span><span>Κλείσιμο</span></summary>
+      <nav aria-label="Πλοήγηση κινητού">
+        <a href="/">Αρχική</a>
+        <a href="/systima-paraggeliolipsias.html">Παραγγελιοληψία</a>
+        <a href="/qr-menu/">QR Μενού</a>
+        <a href="/times.html">Τιμές</a>
+        <a href="/guides/" aria-current="location">Οδηγοί</a>
+        <a href="/arthra/">Άρθρα</a>
+        <a href="/sxetika-me-to-pospal/">Σχετικά με το POSPal</a>
+        <a href="#classic-support">Υποστήριξη</a>
+        <a href="/guides/troubleshooting/" aria-current="page">Αντιμετώπιση προβλημάτων</a>
+      </nav>
+    </details>
+  </div>
+</classic-header>
 
   <main id="main-content">
     <div class="academy-shell">
@@ -157,33 +177,78 @@
     </div>
   </main>
 
-  <footer class="academy-footer">
-    <div class="academy-footer-inner">
-      <div>
-        <strong translate="no">POSPal</strong>
-        <span>Οδηγοί εγκατάστασης και πρώτης χρήσης.</span>
+  <classic-footer>
+  <footer id="classic-foot">
+    <div class="cc-inner">
+      <section id="classic-support" tabindex="-1" aria-labelledby="cc-help-title">
+        <div>
+          <h2 id="cc-help-title">Χρειάζεσαι βοήθεια;</h2>
+          <div class="cc-address">
+            <a href="mailto:support@pospal.gr">support@pospal.gr</a>
+            <button type="button" hidden aria-label="Αντιγραφή email" title="Αντιγραφή email"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4Q15 3 14 3H5Q3 3 3 5V14Q3 16 6 16"/></svg></button><span role="status"></span>
+          </div>
+        </div>
+        <nav aria-label="Βοήθεια">
+          <a href="/guides/troubleshooting/" aria-current="page">Αντιμετώπιση προβλημάτων</a>
+          <a href="/guides/" aria-current="location">Όλοι οι οδηγοί</a>
+        </nav>
+      </section>
+      <div class="cc-columns">
+        <div class="cc-about">
+          <a class="cc-logo" aria-label="POSPal, αρχική" href="/"><img src="/static/img/pospal-icon-96.png" width="32" height="32" alt=""><span translate="no">POS<b>Pal</b></span></a>
+          <p>Παραγγελιοληψία και ροή κουζίνας για Windows. Δεν είναι φορολογικό POS ή ταμειακή.</p>
+          <a id="classic-footer-download" class="cc-cta cc-btn-primary" href="/download/">Κατέβασε για Windows</a>
+          <button type="button" class="cc-cta cc-share" id="classic-share-footer" aria-live="polite">Στείλε οδηγίες</button>
+        </div>
+        <div class="cc-group">
+          <h3>Προϊόν</h3>
+          <nav aria-label="Προϊόν">
+            <a href="/systima-paraggeliolipsias.html">Παραγγελιοληψία</a>
+            <a href="/qr-menu/">QR Μενού</a>
+            <a href="/times.html">Τιμές</a>
+          </nav>
+        </div>
+        <div class="cc-group">
+          <h3>Ξεκίνα εδώ</h3>
+          <nav aria-label="Ξεκίνα εδώ">
+            <a href="/guides/windows-installation/">Εγκατάσταση Windows</a>
+            <a href="/guides/printer-setup/">Ρύθμιση εκτυπωτή</a>
+            <a href="/guides/qr-menu/">Ρύθμιση QR μενού</a>
+            <a href="/guides/settings/">Ρυθμίσεις</a>
+          </nav>
+        </div>
+        <div class="cc-group">
+          <h3>Το POSPal</h3>
+          <nav aria-label="Το POSPal">
+            <a href="/sxetika-me-to-pospal/">Σχετικά με το POSPal</a>
+            <a href="/arthra/">Άρθρα</a>
+          </nav>
+        </div>
       </div>
-      <nav aria-label="Σύνδεσμοι οδηγού">
-        <a href="/guides/">Όλοι οι οδηγοί</a>
-        <a href="/download/">Κατέβασε για Windows</a>
-        <a href="#guide-title">Πίσω στην αρχή</a>
+      <nav class="cc-legal" aria-label="Νομικά κείμενα">
+        <a href="/legal/">Νομικά</a>
+        <a href="/privacy/">Απόρρητο</a>
+        <a href="/cookies/">Cookies</a>
+        <a href="/cookies/#cookie-settings" data-pospal-cookie-settings="true">Ρυθμίσεις cookies</a>
+        <a href="/terms/">Όροι</a>
+        <a href="/eula/">EULA</a>
+        <a href="/dpa/">DPA</a>
+        <a href="/subprocessors/">Πάροχοι</a>
+        <a href="#classic-head">Πάνω ↑</a>
       </nav>
+      <p class="cc-info">POSPal · ΖΟΥΜΠΟΥΛΗΣ ΕΡΗ ΡΟΜΠΕΡΤΟΣ · ΓΕΜΗ 195335742000</p>
+      <section class="directory-badges directory-badges--sitewide" aria-labelledby="footer-directory-title">
+        <h2 id="footer-directory-title">Βρείτε μας επίσης στο</h2>
+        <div class="directory-badges-list">
+          <a href="https://fazier.com/launches/pospal.gr" target="_blank" rel="noopener noreferrer"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&amp;theme=light" width="182" height="43" alt="Launched on Fazier" loading="lazy"></a>
+          <a href="https://twelve.tools" target="_blank" rel="noopener noreferrer"><img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" width="148" height="40" loading="lazy"></a>
+          <a href="https://launchbuck.com/p/pospal" target="_blank" rel="noopener noreferrer"><img src="https://launchbuck.com/badges/pill-neutral.png" alt="POSPal — Featured on LaunchBuck" width="168" height="49" loading="lazy"></a>
+          <a href="https://sourceforge.net/software/product/POSPal/" target="_blank" rel="noopener noreferrer"><img src="https://b.sf-syn.com/badge_img/4170665/light-default?variant_id=sf" width="125" height="143" alt="Το POSPal στο SourceForge" loading="lazy" referrerpolicy="no-referrer"></a>
+          <a class="preferred-source-link" referrerpolicy="no-referrer" href="https://www.google.com/preferences/source?q=pospal.gr&amp;hl=el" aria-label="Προσθήκη στις Προτιμώμενες πηγές στο Google"><img src="/static/img/google-preferred-sources-logo.svg" width="22" height="22" alt="" loading="lazy"><span>Προσθήκη στις Προτιμώμενες πηγές</span></a>
+        </div>
+      </section>
     </div>
-
-    <!-- POSPAL-LEGAL-LINKS:START -->
-    <p class="pospal-legal-links pospal-legal-links--sitewide">POSPal · ΖΟΥΜΠΟΥΛΗΣ ΕΡΗ ΡΟΜΠΕΡΤΟΣ · ΓΕΜΗ 195335742000</p>
-    <section class="directory-badges directory-badges--sitewide" aria-labelledby="footer-directory-title">
-      <h2 id="footer-directory-title">Βρείτε μας επίσης στο</h2>
-      <div class="directory-badges-list">
-        <a href="https://fazier.com/launches/pospal.gr" target="_blank" rel="noopener noreferrer"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&amp;theme=light" width="182" height="43" alt="Launched on Fazier" loading="lazy"></a>
-        <a href="https://twelve.tools" target="_blank" rel="noopener noreferrer"><img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" width="148" height="40" loading="lazy"></a>
-        <a href="https://launchbuck.com/p/pospal" target="_blank" rel="noopener noreferrer"><img src="https://launchbuck.com/badges/pill-neutral.png" alt="POSPal — Featured on LaunchBuck" width="168" height="49" loading="lazy"></a>
-        <a href="https://sourceforge.net/software/product/POSPal/" target="_blank" rel="noopener noreferrer"><img src="https://b.sf-syn.com/badge_img/4170665/light-default?variant_id=sf" width="125" height="143" alt="Το POSPal στο SourceForge" loading="lazy" referrerpolicy="no-referrer"></a>
-        <a class="preferred-source-link" referrerpolicy="no-referrer" href="https://www.google.com/preferences/source?q=pospal.gr&amp;hl=el" aria-label="Προσθήκη στις Προτιμώμενες πηγές στο Google"><img src="/static/img/google-preferred-sources-logo.svg" width="22" height="22" alt="" loading="lazy"><span>Προσθήκη στις Προτιμώμενες πηγές</span></a>
-      </div>
-    </section>
-    <nav class="pospal-legal-links pospal-legal-links--sitewide" aria-label="Νομικά κείμενα"><a href="/legal/">Νομικά</a><a href="/privacy/">Απόρρητο</a><a href="/cookies/">Cookies</a><a href="/terms/">Όροι</a><a href="/eula/">EULA</a><a href="/dpa/">DPA</a><a href="/subprocessors/">Πάροχοι</a></nav>
-    <!-- POSPAL-LEGAL-LINKS:END -->
-</footer>
+  </footer>
+</classic-footer>
 </body>
 </html>

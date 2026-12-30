@@ -15,8 +15,6 @@ previewDialog.onclose=()=>previewDialog.querySelector('.phone').dispatchEvent(ne
 previewDialog.oncancel=event=>{
   if(previewDialog.querySelector('.veil:not([hidden])')) event.preventDefault();
 };
-document.querySelector(document.documentElement.classList.contains('handoff')
-  ? '.site-header a.header-download' : '.header-share').remove();
 for(const button of document.querySelectorAll('.save-link')) {
   const title=button.textContent;
   button.onclick=async()=>{
