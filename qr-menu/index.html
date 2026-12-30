@@ -85,12 +85,12 @@
 <script defer src="/static/qr-menu/print.js?v=20261227-2"></script>
 <script defer src="/static/qr-menu/personalisation.js?v=20261229-13"></script>
 <script defer src="/static/qr-menu/brand-logo.js?v=20261229-13"></script>
-<script defer src="/static/qr-menu/flow.js?v=20261229-15"></script>
+<script defer src="/static/qr-menu/flow.js?v=20261229-16"></script>
 <script defer src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
 <script defer src="/static/js/ga-events.js"></script>
 <script defer src="/static/qr-menu/events.js"></script>
-<link rel="stylesheet" href="/static/qr-menu/setup.css?v=1">
-<script defer src="/static/qr-menu/setup.js?v=1"></script>
+<link rel="stylesheet" href="/static/qr-menu/setup.css?v=3">
+<script defer src="/static/qr-menu/setup.js?v=2"></script>
 </head>
 <body>
 <div class="first-order-page site-frame">
@@ -337,14 +337,18 @@
 
     <section id="setup" aria-labelledby="setup-title">
       <h2 id="setup-title">Πώς φτιάχνω το QR μενού;</h2>
+      <div class="setup-track">
+        <div class="grid" aria-hidden="true"></div>
       <ol>
         <li>
           <svg viewBox="0 0 120 96" aria-hidden="true">
-            <path fill="#fbfaf4" stroke="#19392c" d="M5 8Q55 6 114 9L115 89Q66 87 4 90Z"/>
-            <g stroke="none" fill="#11261a" font-family="Commissioner,sans-serif" font-size="10.6" font-weight="600">
-              <g class="order-row"><rect class="price-flash" x="69" y="20" width="44" height="18" rx="2" fill="#94f7b6"/><text x="10" y="33">Εσπρέσο</text><text x="110" y="33" text-anchor="end" class="setup-price">1,80 €</text></g>
-              <path d="M11 45H109" stroke="#adbbaf" stroke-width="1"/>
-              <g class="order-row"><text x="10" y="65">Καπουτσίνο</text><text x="110" y="65" text-anchor="end">3,20 €</text></g>
+            <g transform="rotate(-2 60 48)" stroke-width="1.45">
+              <path fill="#faf8ef" d="M5 15Q57 13 115 16L114 81Q62 79 6 81Z"/>
+              <path stroke-width=".8" d="M13 47Q57 46 107 47"/>
+              <g stroke="none" fill="#19392c" font-family="Commissioner,sans-serif" font-size="9.6" font-weight="600">
+                <g class="order-row"><rect class="price-flash" x="69" y="23" width="41" height="17" rx="2" fill="#94f7b6"/><text x="13" y="35">Εσπρέσο</text><text x="107" y="35" text-anchor="end" class="setup-price">1,80 €</text></g>
+                <g class="order-row"><text x="13" y="61">Καπουτσίνο</text><text x="107" y="61" text-anchor="end">3,20 €</text></g>
+              </g>
             </g>
           </svg>
           <h3>Βάλε τα προϊόντα σου.</h3>
@@ -358,7 +362,7 @@
               <rect x="54.775" y="6.52" width="10.45" height="1.67" rx=".84" fill="#19201c" stroke="none"/>
               <rect x="53.31" y="88.81" width="13.38" height=".67" rx=".34" fill="var(--type)" stroke="none"/>
               <g transform="translate(60 48) scale(.8) translate(-60 -48)">
-                <g class="handset-mark" stroke="none" fill="var(--print)" color="var(--print)"></g>
+                <g class="handset-mark" transform="translate(60 25) scale(1.09) translate(-60 -25)" stroke="none" fill="var(--print)" color="var(--print)"></g>
                 <g class="items" fill="var(--type)" stroke="none" font-family="Alegreya,Georgia,serif" font-size="4.3" font-weight="700">
                   <text x="60" y="40" text-anchor="middle" letter-spacing=".55">ΜΕΝΟΥ</text>
                   <path stroke="var(--print)" stroke-width=".45" d="M37 43H83M37 55H83M37 66H83"/>
@@ -374,20 +378,16 @@
         </li>
         <li>
           <svg viewBox="0 0 120 96" aria-hidden="true">
-            <path fill="var(--print)" d="M14 34L26 12Q28 9 34 9L90 10L104 32L105 71Q104 76 98 76L18 75Q13 75 14 67Z"/>
-            <path d="M15 34L104 33M30 23L89 22" stroke="var(--sheet)"/>
-            <path d="M32 23Q34 3 58 4Q81 3 87 22Z" fill="var(--paper)"/>
-            <path stroke="var(--sheet)" d="M25 47L95 46M88 61H94"/>
-            <rect class="light" x="87" y="58" width="8" height="6" rx="1" stroke="none" fill="#35ed78"/>
-            <defs><clipPath id="feed-slot"><rect x="20" y="47" width="80" height="49"/></clipPath></defs>
-            <g class="receipt-sparks" fill="var(--stamp)" stroke="none">
-              <path d="M15 73h5v5h-5zM21 81h4v4h-4zM13 86h3v3h-3z"/>
-              <path d="M99 73h5v5h-5zM94 81h4v4h-4zM103 86h3v3h-3z"/>
+            <g stroke="#19392c" stroke-width="1.5">
+              <path fill="#faf8ef" d="M19 18Q19 13 24 13Q62 11 96 13Q101 13 101 18L102 49Q102 54 97 54Q61 56 23 54Q18 54 18 49Z"/>
+              <path fill="#60ab77" d="M19 23L19 18Q19 13 24 13Q62 11 96 13Q101 13 101 18V23Q62 21 19 23Z"/>
+              <path stroke-width="3" d="M27 36Q60 35 93 36"/>
             </g>
+            <defs><clipPath id="feed-slot"><rect x="20" y="36" width="80" height="60"/></clipPath></defs>
             <g clip-path="url(#feed-slot)">
               <g class="slip">
-                <path fill="#fff" d="M34 47L85 46Q85 76 93 88L84 86L79 90L72 87L65 91L57 88L49 91L42 88L34 91L25 88Q34 70 34 47Z"/>
-                <image href="/static/qr-menu-live-code.png" x="42" y="49" width="36" height="36"/>
+                <path fill="#fff" stroke="#19392c" stroke-width="1.3" d="M31 34L89 34Q88 62 90 89L82 87L75 90L68 88L60 90L52 88L45 90L38 87L30 89Q32 61 31 34Z"/>
+                <image href="/static/qr-menu-live-code.png" x="38" y="40" width="44" height="44"/>
               </g>
             </g>
           </svg>
@@ -395,6 +395,7 @@
           <p>Μία φορά.</p>
         </li>
       </ol>
+      </div>
       <div class="update-result">
         <span class="change" aria-hidden="true"><s>1,80 €</s><span>→</span><b>2,00 €</b></span>
         <p>Άλλαξες τιμή; <strong>Το QR μένει το ίδιο.</strong></p>

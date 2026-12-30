@@ -1,4 +1,4 @@
-// Match the 14px grid in page.css. Only pointer movement schedules work.
+// Only pointer movement schedules work.
 const original=['#106334','#35ed78','#e6ab37','#3e64bf'];
 const custom=['var(--accent)','color-mix(in srgb,var(--accent) 60%,white)',
   'var(--menu-ink)','color-mix(in srgb,var(--accent) 80%,var(--menu-bg))'];
@@ -6,7 +6,8 @@ function trailPalette(){
   return manual && colors.some(c=>c.value!==c.defaultValue) ? custom : original;
 }
 for (const grid of document.querySelectorAll('.grid')) {
-  const surface=grid.closest('.stage,.last-word');
+  const surface=grid.closest('.stage,.last-word,.setup-track');
+  const responsive=surface.matches('.setup-track');
   let frame=0, previous, latest;
   function reset() {
     cancelAnimationFrame(frame);
@@ -16,9 +17,10 @@ for (const grid of document.querySelectorAll('.grid')) {
   function paint() {
     frame=0;
     const rect=grid.getBoundingClientRect();
-    const x=Math.floor((latest.clientX-rect.left)/14);
-    const y=Math.floor((latest.clientY-rect.top)/14);
-    if(x<0 || y<0 || x*14>=rect.width || y*14>=rect.height) return reset();
+    const pitch=responsive ? parseFloat(getComputedStyle(grid).getPropertyValue('--pitch')) || 14 : 14;
+    const x=Math.floor((latest.clientX-rect.left)/pitch);
+    const y=Math.floor((latest.clientY-rect.top)/pitch);
+    if(x<0 || y<0 || latest.clientX>=rect.right || latest.clientY>=rect.bottom) return reset();
     const dx=x-(previous?.x ?? x), dy=y-(previous?.y ?? y);
     const steps=Math.max(Math.abs(dx),Math.abs(dy));
     if(previous && !steps) return;
@@ -29,8 +31,8 @@ for (const grid of document.querySelectorAll('.grid')) {
       const row=y-Math.round(dy*i/(steps || 1));
       if(grid.childElementCount>=96) grid.firstElementChild.remove();
       const tile=document.createElement('i');
-      tile.style.left=col*14+'px';
-      tile.style.top=row*14+'px';
+      tile.style.left=col*pitch+'px';
+      tile.style.top=row*pitch+'px';
       tile.style.background=palette[(col+row)%4];
       grid.append(tile);
       tile.animate([{opacity:1},{opacity:0,transform:'scale(.25)'}],820)

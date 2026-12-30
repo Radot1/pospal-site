@@ -35,8 +35,7 @@
     a.onfinish=()=>running.delete(a);
   }
   function rise(el,delay=0){
-    if(el instanceof SVGElement) return animate(el,[{opacity:0},{opacity:1}],280,delay);
-    animate(el,[{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],280,delay);
+    animate(el,[{opacity:0},{opacity:1}],280,delay);
   }
   function highlight(el){
     const fill=el.closest('svg').querySelector('.price-flash');
@@ -101,9 +100,7 @@
       send(source,phone);
       after(narrow.matches?550:720,()=>{
         steps[1].classList.remove('pending');
-        animate(phone.querySelector('.screen'),[{opacity:.18},{opacity:1}],300);
-        rise(phone.querySelector('.handset-mark'));
-        rise(phone.querySelector('.items'),130);
+        rise(phone.querySelector('.items'));
         phase=2;
         after(540,advance);
       });
@@ -111,14 +108,10 @@
       send(phone,printer);
       after(narrow.matches?550:720,()=>{
         steps[2].classList.remove('pending');
-        animate(printer.querySelector('.light'),[{opacity:1},{opacity:1},{opacity:.15}],620);
         animate(printer.querySelector('.slip'),[
           {transform:'translateY(-46px)'},{transform:'translateY(-20px)',offset:.52},
           {transform:'translateY(-20px)',offset:.59},{transform:'translateY(0)'}
         ],570,90,'ease-in-out');
-        animate(printer.querySelector('.receipt-sparks'),[
-          {opacity:0},{opacity:1,offset:.45},{opacity:0}
-        ],340,560);
         phase=3;
         after(920,update);
       });
@@ -134,8 +127,7 @@
       highlight(phonePrice);
       after(280,()=>{
         section.classList.remove('waiting');
-        rise(result.querySelector('.change'));
-        rise(result.querySelector('p'),140);
+        animate(newPrice,[{transform:'rotate(0)'},{transform:'rotate(-3deg)'}],240);
         phase=4;
       });
     });
