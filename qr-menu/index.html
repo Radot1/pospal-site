@@ -73,7 +73,7 @@
 <link rel="stylesheet" href="/static/qr-menu/menu.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/print.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/construction.css?v=1">
-<link rel="stylesheet" href="/static/qr-menu/flow.css?v=20261229-12">
+<link rel="stylesheet" href="/static/qr-menu/flow.css?v=20261229-14">
 <noscript><style>.intro :is(strong,p,.action,small) {animation:none!important}</style></noscript>
 <script>
   // Choose the Windows handoff before the first layout.
@@ -83,8 +83,8 @@
 <script defer src="/static/qr-menu/menu.js"></script>
 <script defer src="/static/qr-menu/identities.js"></script>
 <script defer src="/static/qr-menu/print.js?v=20261227-2"></script>
-<script defer src="/static/qr-menu/personalisation.js?v=20261229-12"></script>
-<script defer src="/static/qr-menu/brand-logo.js?v=20261229-11"></script>
+<script defer src="/static/qr-menu/personalisation.js?v=20261229-13"></script>
+<script defer src="/static/qr-menu/brand-logo.js?v=20261229-13"></script>
 <script defer src="/static/qr-menu/flow.js?v=20261229-12"></script>
 <script defer src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
 <script defer src="/static/js/ga-events.js"></script>
@@ -212,8 +212,6 @@
     <div class="settings">
       <h2 id="style-title" tabindex="-1">Κάν’ το δικό σου.</h2>
       <div class="swatches" role="group" aria-label="Συνδυασμοί χρωμάτων"></div>
-      <label class="name-label" for="venue">Όνομα μαγαζιού</label>
-      <input id="venue" name="venue" type="text" maxlength="42" placeholder="π.χ. Καφενείο Αυλή" autocomplete="off">
       <div class="try-actions">
         <button class="edit-brand" type="button" aria-haspopup="dialog" aria-controls="brand-editor">Δικά σου χρώματα και λογότυπο</button>
         <button class="see-menu" type="button" aria-haspopup="dialog" aria-controls="my-menu">Δες το μενού</button>
@@ -353,16 +351,19 @@
         <li>
           <svg viewBox="0 0 120 96" aria-hidden="true">
             <g transform="rotate(5 60 48)">
-              <rect x="30" y="4" width="60" height="88" rx="8" fill="var(--ink)"/>
-              <rect x="33" y="7" width="54" height="82" rx="6" fill="var(--sheet)" stroke="none"/>
-              <path d="M55 11H65M54 85H66"/>
-              <g class="handset-mark" stroke="none" fill="var(--print)" color="var(--print)"></g>
-              <g fill="var(--print)" stroke="none" font-family="Alegreya,Georgia,serif" font-size="4.3" font-weight="700">
-                <text x="60" y="40" text-anchor="middle" letter-spacing=".55">ΜΕΝΟΥ</text>
-                <path stroke="var(--print)" stroke-width=".45" d="M37 43H83M37 55H83M37 66H83"/>
-                <text x="37" y="51">Εσπρέσο</text><text x="83" y="51" text-anchor="end" class="setup-price">1,80 €</text>
-                <text x="37" y="62">Καπουτσίνο</text><text x="83" y="62" text-anchor="end">3,20 €</text>
-                <text x="37" y="73">Κρύος λάτε</text><text x="83" y="73" text-anchor="end">3,80 €</text>
+              <rect x="38" y="4" width="44" height="88" rx="6.16" fill="#19201c" stroke="none"/>
+              <rect x="39.1" y="5.1" width="41.8" height="85.8" rx="5.06" fill="var(--sheet)" stroke="none"/>
+              <rect x="54.775" y="6.52" width="10.45" height="1.67" rx=".84" fill="#19201c" stroke="none"/>
+              <rect x="53.31" y="88.81" width="13.38" height=".67" rx=".34" fill="var(--type)" stroke="none"/>
+              <g transform="translate(60 48) scale(.8) translate(-60 -48)">
+                <g class="handset-mark" stroke="none" fill="var(--print)" color="var(--print)"></g>
+                <g fill="var(--print)" stroke="none" font-family="Alegreya,Georgia,serif" font-size="4.3" font-weight="700">
+                  <text x="60" y="40" text-anchor="middle" letter-spacing=".55">ΜΕΝΟΥ</text>
+                  <path stroke="var(--print)" stroke-width=".45" d="M37 43H83M37 55H83M37 66H83"/>
+                  <text x="37" y="51">Εσπρέσο</text><text x="83" y="51" text-anchor="end" class="setup-price">1,80 €</text>
+                  <text x="37" y="62">Καπουτσίνο</text><text x="83" y="62" text-anchor="end">3,20 €</text>
+                  <text x="37" y="73">Κρύος λάτε</text><text x="83" y="73" text-anchor="end">3,80 €</text>
+                </g>
               </g>
             </g>
           </svg>

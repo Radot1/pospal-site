@@ -58,7 +58,6 @@
 
   function showLogo(url) {
     uploaded=Boolean(url);
-    sampleIdentity=uploaded || nameInput.value.trim() ? null : selectedPreset;
     thumb.hidden=usePalette.hidden=!url;
     if(url) thumb.src=url;
     else thumb.removeAttribute('src');
