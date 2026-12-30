@@ -1,6 +1,15 @@
 // A single pass through the setup illustrations. No scroll or frame loop.
 (() => {
   const section=document.querySelector('#setup');
+  // Shared setup links skip the inline consent banner at the top of the page.
+  // Keep the same controls in normal flow just above the fragment destination.
+  if(location.hash==='#setup'){
+    const consent=document.getElementById('pospal-consent-root');
+    section.before(consent);
+    const align=()=>section.style.scrollMarginTop=consent.offsetHeight+'px';
+    align();
+    new ResizeObserver(align).observe(consent);
+  }
   const list=section.querySelector('ol');
   const steps=Array.from(list.children);
   const pictures=steps.map(step=>step.querySelector('svg'));

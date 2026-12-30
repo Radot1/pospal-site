@@ -1,3 +1,11 @@
+/* Keep the inline banner and its settings independent of guide typography. */
+.guidebook #pospal-consent-root {display:flow-root}
+.guidebook #pospal-consent-root .pospal-consent-text {margin:0;max-width:none}
+.guidebook #pospal-consent-root .pospal-consent-title {line-height:normal;letter-spacing:normal}
+.guidebook #pospal-consent-root .pospal-consent-panel {padding:16px}
+.guidebook #pospal-consent-root .pospal-consent-panel .pospal-consent-title {font-size:1rem;margin-bottom:8px}
+.guidebook #pospal-consent-root .pospal-consent-panel .pospal-consent-text {font-size:.92rem;line-height:1.4}
+
 /* The grid ends at the illustrations. The copy and actions stay in normal flow. */
 #setup {position:relative;--step-size:clamp(144px,15vw,198px);--pitch:14px;--dot:9px}
 #setup .setup-track {position:relative;isolation:isolate;margin:34px 0 28px}
