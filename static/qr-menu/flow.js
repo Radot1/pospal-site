@@ -289,6 +289,7 @@ function sendPrice(){
 function applyPrice(){
   if(!submitted) return;
   for(const item of document.querySelectorAll('[data-price], .setup-price')) item.textContent=submitted;
+  document.querySelector('#setup').dispatchEvent(new Event('pricechanged'));
   submitted=null;
 }
 // Stop drawing as soon as the changed price scrolls out of sight.
