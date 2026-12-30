@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/static/qr-menu/menu.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/print.css?v=20261227-2">
 <link rel="stylesheet" href="/static/qr-menu/construction.css?v=1">
-<link rel="stylesheet" href="/static/qr-flow-e83c/flow.css?v=11">
+<link rel="stylesheet" href="/static/qr-flow-e83c/flow.css?v=12">
 <noscript><style>.intro :is(strong,p,.action,small) {animation:none!important}</style></noscript>
 <script>
   // Choose the Windows handoff before the first layout.
@@ -29,9 +29,9 @@
 <script defer src="/static/qr-menu/menu.js"></script>
 <script defer src="/static/qr-menu/identities.js"></script>
 <script defer src="/static/qr-menu/print.js?v=20261227-2"></script>
-<script defer src="/static/qr-flow-e83c/page.js?v=11"></script>
-<script defer src="/static/qr-flow-e83c/logo.js?v=11"></script>
-<script defer src="/static/qr-flow-e83c/flow.js?v=11"></script>
+<script defer src="/static/qr-flow-e83c/page.js?v=12"></script>
+<script defer src="/static/qr-flow-e83c/logo.js?v=12"></script>
+<script defer src="/static/qr-flow-e83c/flow.js?v=12"></script>
 <script defer src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
 </head>
 <body>
@@ -154,60 +154,64 @@
   </div>
   <section class="customize" aria-labelledby="style-title">
     <div class="settings">
-      <h2 id="style-title">Κάν’ το δικό σου.</h2>
+      <h2 id="style-title" tabindex="-1">Κάν’ το δικό σου.</h2>
       <div class="swatches" role="group" aria-label="Συνδυασμοί χρωμάτων"></div>
       <label class="name-label" for="venue">Όνομα μαγαζιού</label>
       <input id="venue" name="venue" type="text" maxlength="42" placeholder="π.χ. Καφενείο Αυλή" autocomplete="off">
       <div class="try-actions">
-        <button class="edit-brand" type="button" aria-haspopup="dialog" aria-controls="brand-editor">Προσαρμογή <span aria-hidden="true">↗</span></button>
+        <button class="edit-brand" type="button" aria-haspopup="dialog" aria-controls="brand-editor">Δικά σου χρώματα και λογότυπο</button>
         <button class="see-menu" type="button" aria-haspopup="dialog" aria-controls="my-menu">Δες το μενού</button>
       </div>
       <p class="local-note">Μόνο για προεπισκόπηση.</p>
-      <dialog class="appearance" id="brand-editor" aria-labelledby="brand-title" lang="el">
+      <dialog id="brand-editor" aria-labelledby="brand-title" lang="el">
         <div class="brand-top">
-          <h3 id="brand-title">Προσαρμογή</h3>
+          <h3 id="brand-title">Χρώματα και λογότυπο</h3>
           <button type="button" class="brand-close" aria-label="Κλείσιμο" autofocus>×</button>
         </div>
         <div class="proof" aria-label="Προεπισκόπηση μενού" role="group">
           <div class="venue"><strong data-name></strong></div>
           <div class="proof-line">Εσπρέσο <b data-price>1,80 €</b></div>
         </div>
-        <div class="readability">
-          <div class="contrast-note" role="status"></div>
-          <button class="contrast" type="button" hidden>Βελτίωσε την αντίθεση</button>
-        </div>
-        <div class="brand-scroll">
-          <div class="upload">
-            <img class="thumb" alt="" width="44" height="44" hidden>
-            <label for="logo-file">
-              <span>Πρόσθεσε λογότυπο</span>
-              <input id="logo-file" name="logo" type="file" aria-describedby="logo-help logo-error" accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/svg+xml">
-            </label>
-            <button type="button" class="remove-logo" hidden>Αφαίρεση</button>
+        <div class="appearance" id="brand-fields">
+          <div class="readability">
+            <div class="contrast-note" role="status"></div>
+            <button class="contrast" type="button" hidden>Βελτίωσε την αντίθεση</button>
           </div>
-          <small id="logo-help">Εικόνα έως 12 MB</small>
-          <div class="file-error" id="logo-error" role="alert"></div>
-          <button type="button" class="use-palette" hidden>Χρησιμοποίησε τα χρώματα του λογότυπου</button>
-          <fieldset aria-label="Χρώματα μενού">
-            <div class="colour-row">
-              <label><input id="background" name="background" type="color" value="#fff7ed">Φόντο</label>
-              <input class="hex" name="background-hex" aria-label="Φόντο HEX" aria-describedby="hex-error" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#123456">
+          <div class="brand-scroll">
+            <div class="upload">
+              <img class="thumb" alt="" width="44" height="44" hidden>
+              <label for="logo-file">
+                <span>Πρόσθεσε λογότυπο</span>
+                <input id="logo-file" name="logo" type="file" aria-describedby="logo-help logo-error" accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/svg+xml">
+              </label>
+              <button type="button" class="remove-logo" hidden>Αφαίρεση</button>
             </div>
-            <div class="colour-row">
-              <label><input id="ink" name="ink" type="color" value="#111827">Κείμενο</label>
-              <input class="hex" name="ink-hex" aria-label="Κείμενο HEX" aria-describedby="hex-error" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#123456">
+            <small id="logo-help">Εικόνα έως 12 MB</small>
+            <div class="file-error" id="logo-error" role="alert"></div>
+            <button type="button" class="use-palette" hidden>Χρώματα από το λογότυπο</button>
+            <fieldset id="brand-colours" aria-label="Χρώματα μενού">
+              <div class="colour-row">
+                <label><input id="background" name="background" type="color" value="#fff7ed">Φόντο</label>
+                <input hidden class="hex" name="background-hex" aria-label="Φόντο HEX" aria-describedby="hex-error" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#123456">
+              </div>
+              <div class="colour-row">
+                <label><input id="ink" name="ink" type="color" value="#111827">Κείμενο</label>
+                <input hidden class="hex" name="ink-hex" aria-label="Κείμενο HEX" aria-describedby="hex-error" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#123456">
+              </div>
+              <div class="colour-row">
+                <label><input id="accent" name="accent" type="color" value="#176b4d">Έμφαση</label>
+                <input hidden class="hex" name="accent-hex" aria-label="Έμφαση HEX" aria-describedby="hex-error" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#123456">
+              </div>
+            </fieldset>
+            <div id="hex-error" role="alert"></div>
+            <div class="colour-actions">
+              <button type="button" class="show-hex" aria-expanded="false" aria-controls="brand-colours">HEX</button>
+              <button class="reset" type="button">Επαναφορά χρωμάτων</button>
+              <button class="undo" type="button" hidden>Αναίρεση</button>
             </div>
-            <div class="colour-row">
-              <label><input id="accent" name="accent" type="color" value="#176b4d">Έμφαση</label>
-              <input class="hex" name="accent-hex" aria-label="Έμφαση HEX" aria-describedby="hex-error" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#123456">
-            </div>
-          </fieldset>
-          <div id="hex-error" role="alert"></div>
-          <div class="colour-actions">
-            <button class="reset" type="button">Επαναφορά χρωμάτων</button>
-            <button class="undo" type="button" hidden>Αναίρεση</button>
+            <div class="brand-status" role="status"></div>
           </div>
-          <div class="brand-status" role="status"></div>
+          <button type="button" class="back-coasters">← Πίσω στα σουβέρ</button>
         </div>
         <button class="brand-done action" type="button">Έτοιμο</button>
       </dialog>
