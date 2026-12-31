@@ -15,74 +15,33 @@
   <meta property="og:description" content="Κατέβασε το POSPal για Windows και στήσε παραγγελιοληψία, ροή κουζίνας και QR μενού με οδηγούς.">
   <meta property="og:url" content="https://pospal.gr/">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="/app_icon.ico">
-  <link media="(width > 720px)" rel="stylesheet" href="/prototype/homepage-v3/styles.css">
-  <script src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
+  <link rel="icon" type="image/png" href="/static/img/pospal-mark-64.png">
+  <link rel="preload" as="image" media="(max-width:720px)" href="/static/img/ordering-showcase-desktop-960.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/static/qr-menu/fonts/commissioner-greek-wght-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin media="(width > 720px)" href="/static/qr-menu/fonts/commissioner-latin-wght-normal.woff2">
+  <link id="desktop-layout" media="(width > 720px)" rel="stylesheet" href="/prototype/homepage-v3/styles.css" disabled>
+  <link id="desktop-art" media="(width > 720px)" rel="stylesheet" href="/static/css/homepage-desktop-art.css" disabled>
+  <link id="desktop-legal" media="(width > 720px)" rel="stylesheet" href="/static/css/legal-links.css" disabled>
+  <script>
+    const desktopLayout = document.getElementById('desktop-layout');
+    const desktopViewport = matchMedia(desktopLayout.media);
+    function loadDesktopStyles() {
+      desktopLayout.disabled = false;
+      document.getElementById('desktop-art').disabled = false;
+      document.getElementById('desktop-legal').disabled = false;
+    }
+    if (desktopViewport.matches) loadDesktopStyles();
+    else desktopViewport.addEventListener('change', loadDesktopStyles, {once:true});
+  </script>
+  <noscript>
+    <link media="(width > 720px)" rel="stylesheet" href="/prototype/homepage-v3/styles.css">
+    <link media="(width > 720px)" rel="stylesheet" href="/static/css/homepage-desktop-art.css">
+    <link media="(width > 720px)" rel="stylesheet" href="/static/css/legal-links.css">
+  </noscript>
+  <script defer src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
   <script defer src="/static/js/ga-events.js"></script>
   <script>document.documentElement.classList.remove('no-js');</script>
-  <link media="(width > 720px)" rel="stylesheet" href="/static/css/legal-links.css">
-<style media="(width > 720px)">
 
-.hero-grid{isolation:isolate}
-.taste-art{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;overflow-anchor:none}
-.taste-stream{position:absolute;left:0;top:46%;width:100%;height:300px;overflow:visible;color:#738d79}
-.taste-stream text{font-family:inherit;font-size:18px;fill:currentColor;letter-spacing:.01em}
-.taste-printer{position:absolute;right:15px;top:49%;width:186px;transform:rotate(3deg)}
-.taste-slot{height:42px;background:#102117;border:1px solid #294134;border-radius:8px 8px 3px 3px;position:relative;z-index:2;text-align:center;color:#d3e1d7;font-size:12px;font-weight:700;padding-top:7px;box-shadow:0 4px 8px #10211712}
-.taste-slot b{color:#35ed78}
-.taste-slot:after{content:'';position:absolute;bottom:5px;left:12px;right:12px;height:3px;background:#020805;border-radius:4px}
-.taste-paper-window{height:300px;overflow:hidden;margin:-7px 9px 0;padding:0 0 10px;filter:drop-shadow(0 6px 5px #10211712)}
-.taste-paper{background:#fffefa;padding:20px 13px 22px;color:#304238;font-size:11px;line-height:1.5;clip-path:none}
-.taste-paper strong{display:block;font-size:14px;margin:2px 0 9px;padding-bottom:9px;border-bottom:1px dashed #bec9bf}
-.taste-paper small{font-size:8px;letter-spacing:.09em;color:#6d7c70}
-.taste-item{display:flex;gap:9px;margin:8px 0}.taste-item b{color:#0f7a38}.taste-item em{display:block;font-style:normal;font-size:9px;color:#7a847b}
-.taste-replay{position:absolute;right:20px;bottom:18px;z-index:8;background:transparent;border:0;color:#56625a;font:inherit;font-size:11px;min-height:44px;padding:8px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-@media(min-width:1450px){.hero-grid{width:calc(100% - 4rem);max-width:1680px}.taste-printer{right:35px;top:44%;width:205px}.taste-stream{top:38%;height:350px}}
-@media(max-width:1100px){.hero-copy{order:1}.offer-panel{order:2}.taste-art{order:3}.taste-art{position:relative;inset:auto;grid-column:1/-1;width:100%;height:310px;z-index:0;margin-top:-12px}.taste-stream{top:-26px;left:0;height:260px;width:calc(100% - 110px)}.taste-printer{top:2px;right:15px;width:170px;transform:rotate(2deg)}.taste-paper{padding-top:15px;padding-bottom:18px}.taste-replay{bottom:5px;right:auto;left:16px}.offer-panel{margin-top:0}.hero-grid{gap:18px}}
-@media(prefers-reduced-motion:reduce){.taste-replay{display:none}}
-
-.taste-printer{transform:rotate(1deg)}
-.taste-slot{height:36px;border-radius:6px 6px 2px 2px;box-shadow:0 3px 7px #10211712;font-size:11px}
-.taste-slot:after{left:10px;right:10px;bottom:4px;height:2px}
-.taste-paper-window{margin-top:-3px;filter:drop-shadow(0 5px 5px #10211710)}
-.taste-paper{clip-path:none;background:#fffefa;padding:17px 14px 18px;border-radius:0 0 1px 1px;transform-origin:top center;line-height:1.55}
-.taste-paper strong{font-size:15px;letter-spacing:-.015em;margin-bottom:11px;padding-bottom:10px}
-.taste-item{margin:10px 0;gap:10px}.taste-item b{font-variant-numeric:tabular-nums;min-width:9px}
-.taste-item em{margin-top:2px;font-size:10px;color:#56625a}
-.taste-paper small{font-size:8px;letter-spacing:.045em;color:#56625a}
-.taste-stream{mask-image:linear-gradient(to right,#000 0%,#000 26%,transparent 38%,transparent 65%,#000 82%)}
-.taste-replay{border-radius:5px;text-decoration:none;color:#526459;transition:background-color .2s,color .2s}
-.taste-replay:hover{background:#dfe7df;color:#102117}
-@media(max-width:1100px){.taste-stream{mask-image:none;width:100%;height:260px;top:0}.taste-stream text{font-size:13px}.taste-printer{transform:none}.taste-paper-window{height:290px}}
-
-.taste-paper{will-change:transform,opacity;backface-visibility:hidden}
-@media(max-width:1100px){.taste-art,.taste-replay{display:none}.hero-grid{gap:1.5rem}.offer-panel{margin:.75rem auto 0}}
-
-/* One-time approved homepage navigation/banner refinement. */
-.offer-panel .offer-details{display:flex;align-items:center;gap:.4rem;min-height:44px;margin-top:.35rem;color:#fff;font-size:.82rem;text-decoration:underline;text-underline-offset:4px}
-.offer-panel .offer-details span{display:inline;color:inherit;font-size:inherit}
-.offer-panel .offer-details:hover{color:var(--green)}
-.hero-lead-mobile{display:none}
-/* Approved mobile hero refinement; desktop composition is preserved. */
-@media(max-width:720px){
-  .hero-grid{padding-top:1.75rem;gap:0;text-align:left}
-  .hero-copy{display:flex;flex-direction:column;align-items:stretch;text-align:left}
-  .hero-copy .signal-label{margin-bottom:1rem}
-  .hero h1{font-size:clamp(2rem,8.7vw,2.75rem);line-height:1.08;margin-bottom:1rem;text-wrap:balance}
-  .hero-lead-desktop{display:none}
-  .hero-lead-mobile{display:block;font-size:1rem;line-height:1.5;margin:0 0 1.25rem}
-  .hero-copy .offer-panel{order:initial;width:100%;margin:0 0 .75rem;padding:0;background:transparent;border:0;color:var(--ink);text-align:left;display:flex;flex-direction:column}
-  .hero-copy .offer-panel>strong{order:-1;color:var(--ink);font-size:2rem;line-height:1.15;margin:0 0 .4rem}
-  .hero-copy .offer-panel small{color:var(--ink);font-size:.9rem;margin-left:.2rem}
-  .hero-copy .offer-panel>span{color:var(--ink);font-size:.8rem;font-weight:600}
-  .hero-copy .offer-panel p{max-width:none;font-size:.8rem;line-height:1.45;color:var(--muted);margin-top:.25rem}
-  .hero-copy .offer-panel .offer-details{color:var(--ink);margin-top:0}
-  .hero-copy .trial-line{margin:0 0 1rem;font-size:.85rem;line-height:1.5;max-width:34ch}
-  .hero-copy .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:none;margin:0;gap:.25rem;justify-items:stretch}
-  .hero-copy .hero-actions .button-primary{width:100%;max-width:none;justify-self:stretch}
-  .hero-copy .hero-actions .button-secondary{min-height:44px;border:0;background:transparent;padding:.65rem;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:.9rem;font-weight:400}
-}
-</style>
   <!-- Desktop: restored design (03446b9). Mobile: V5 with the dedicated mobile layout. -->
   <link rel="stylesheet" href="/static/css/homepage-mobile-v5.css" media="(max-width:720px)">
   <link rel="stylesheet" href="/static/css/homepage-mobile-layout.css?v=20261208" media="(max-width:720px)">
@@ -90,10 +49,41 @@
   <style>
     .homepage-desktop{display:contents}.homepage-mobile{display:none}
     @media(max-width:720px){.homepage-desktop{display:none}.homepage-mobile{display:contents}}
+    .proof-band .workflow-link,.workflow .workflow-link {
+      display:block;width:fit-content;max-width:100%;padding:.7rem 0;
+      margin:.5rem auto 0;min-height:44px;font-size:1rem;line-height:1.45;font-weight:600;
+      text-align:center;text-wrap:balance;text-decoration:underline;text-underline-offset:.2em;
+      color:var(--forest);
+    }
+    .proof-band .workflow-link {color:var(--hp-on-dark);margin:0 auto;padding:1rem}
+    .workflow-link span {white-space:nowrap}
+    .workflow-link svg {display:inline;vertical-align:-.2em;margin-left:.4rem}
+    .workflow-link:hover {text-decoration-thickness:2px}
+    .workflow-link:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+    @media(max-width:720px){
+      .homepage-mobile .hero-proof {background-image:none}
+      .homepage-mobile .hero-proof .image-link img {aspect-ratio:8 / 5}
+      .homepage-mobile .hero-proof figcaption {text-wrap:balance}
+      .homepage-mobile .qr-image {width:100%;aspect-ratio:430 / 932;content-visibility:auto}
+      body .pospal-consent-text {font-size:.875rem;line-height:1.45}
+      body .pospal-consent-btn {font-size:.875rem;min-height:44px}
+      body .pospal-consent-banner {max-height:calc(100dvh - 16px);overflow:auto}
+    }
   </style>
   <link rel="stylesheet" href="/static/css/homepage-hallmark-polish.css?v=20261115">
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
   <link rel="stylesheet" href="/static/css/classic-navigation.css?v=2">
+  <style media="(max-width:720px)">
+    @font-face {
+      font-family:HomeLatin; font-weight:400;
+      src:local("Arial"),local("Roboto"); unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2191,U+2192,U+2260,U+2713;
+    }
+    @font-face {
+      font-family:HomeLatin; font-weight:600 900;
+      src:local("Arial Bold"),local("Roboto Bold"); unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2191,U+2192,U+2260,U+2713;
+    }
+    body, #classic-head, #classic-foot {font-family:HomeLatin,Classic,Arial,sans-serif}
+  </style>
   <script defer src="/static/js/classic-navigation.js?v=1"></script>
   <link rel="stylesheet" href="/static/setup/modal.css">
   <script defer src="/static/setup/modal.js"></script>
@@ -142,9 +132,8 @@
 <text opacity=".32"><textPath href="#taste-path" startOffset="51%">δύο πατάτες</textPath></text>
 </svg><div class="taste-printer" aria-hidden="true"><div class="taste-slot">POS<b>Pal</b></div><div class="taste-paper-window"><div class="taste-paper"><small>ΔΕΛΤΙΟ ΚΟΥΖΙΝΑΣ</small><strong>Τραπέζι 6</strong><div class="taste-item"><b>1</b><span>Χωριάτικη<em>Χωρίς κρεμμύδι</em></span></div><div class="taste-item"><b>2</b><span>Πατάτες</span></div><small>ΕΝΔΕΙΚΤΙΚΗ ΠΑΡΑΓΓΕΛΙΑ</small></div></div></div></div><button class="taste-replay" type="button">Παύση κίνησης</button>
         <div class="hero-copy">
-          <p class="signal-label">Παραγγελιοληψία για εστίαση · Εγκατάσταση σε Windows</p>
           <h1 id="hero-title">Από το τραπέζι μέχρι την κουζίνα. <span>Και εκτός Wi-Fi.</span></h1>
-          <p class="hero-lead hero-lead-desktop">Το POSPal κρατά την παραγγελία ζωντανή: τραπέζια, απλή λειτουργία, ροή κουζίνας και QR μενού σε ένα πρόγραμμα που κατεβάζεις και στήνεις με οδηγούς.</p>
+          <p class="hero-lead hero-lead-desktop">Το POSPal είναι πρόγραμμα παραγγελιοληψίας για εστίαση με τραπέζια, απλή λειτουργία, ροή κουζίνας και QR μενού. Το εγκαθιστάς σε Windows με τη βοήθεια των οδηγών.</p>
           <p class="hero-lead hero-lead-mobile">Παραγγελιοληψία, τραπέζια, ροή κουζίνας και QR μενού. Στον υπολογιστή Windows του καταστήματος.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="/download/">Κατέβασε για Windows</a>
@@ -206,7 +195,7 @@
                 </svg>
               </div>
               <div class="phone-frame">
-                <img src="/docs/redesign/captures/app-route-mobile-order.png" width="430" height="900" alt="Πραγματική οθόνη POSPal σε κινητό με την παραγγελία 1 στο τραπέζι 1">
+                <img loading="lazy" src="/docs/redesign/captures/app-route-mobile-order.png" width="430" height="900" alt="Πραγματική οθόνη POSPal σε κινητό με την παραγγελία 1 στο τραπέζι 1">
                 <div class="device-toast" aria-hidden="true"><span>✓</span> Αποθηκεύτηκε στη συσκευή</div>
               </div>
             </figure>
@@ -215,7 +204,7 @@
               <figcaption><strong>POSPal σε Windows</strong></figcaption>
               <div class="laptop-frame">
                 <div class="laptop-screen">
-                  <img src="/docs/redesign/captures/app-route-desktop-order.png" width="1280" height="900" alt="Πραγματική οθόνη POSPal σε Windows με την παραγγελία 1 στο τραπέζι 1">
+                  <img loading="lazy" src="/docs/redesign/captures/app-route-desktop-order.png" width="1280" height="900" alt="Πραγματική οθόνη POSPal σε Windows με την παραγγελία 1 στο τραπέζι 1">
                 </div>
                 <div class="laptop-base"></div>
               </div>
@@ -245,6 +234,8 @@
         <p><span>Windows</span><strong>Έλεγχος στον υπολογιστή</strong><small>Η κύρια εφαρμογή τρέχει στο κατάστημα.</small></p>
         <p><span>Έξοδος</span><strong>Κουζίνα και QR μαζί</strong><small>Ένας κατάλογος για την ομάδα και τους πελάτες.</small></p>
       </div>
+      <a class="workflow-link" href="/systima-paraggeliolipsias.html">Δες πώς λειτουργεί το σύστημα <span>παραγγελιοληψίας<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></span>
+      </a>
     </section>
 
     <section class="fit-section" aria-labelledby="fit-title">
@@ -290,7 +281,7 @@
     <section class="qr-section" aria-labelledby="qr-title">
       <div class="shell qr-grid">
         <figure class="qr-proof">
-          <a class="qr-scan-card" href="https://menu.pospal.gr/s/pospal" aria-label="Άνοιξε το δημοσιευμένο δείγμα QR μενού">
+          <a class="qr-scan-card" href="https://menu.pospal.gr/s/pospal">
             <img src="/static/qr-menu-live-code.png" width="576" height="576" loading="lazy" decoding="async" alt="">
             <span><strong>Σκάναρέ το</strong><small>Ανοίγει το ίδιο δείγμα.</small></span>
           </a>
@@ -568,7 +559,7 @@ setOrder(0);render();sync();
       </div>
       <figure class="hero-proof">
         <a class="image-link" href="/static/img/ordering-showcase-desktop.webp?v=paired-notifications" data-enlarge="POSPal σε Windows" aria-label="Μεγέθυνση οθόνης POSPal σε Windows">
-          <img src="/static/img/ordering-showcase-desktop.webp?v=paired-notifications" width="1920" height="1200" fetchpriority="high" alt="POSPal σε Windows με την παραγγελία του τραπεζιού 5 ανοιχτή δίπλα στον κατάλογο">
+          <img src="/static/img/ordering-showcase-desktop-960.webp" width="1920" height="1200" fetchpriority="high" alt="POSPal σε Windows με την παραγγελία του τραπεζιού 5 ανοιχτή δίπλα στον κατάλογο">
         </a>
         <figcaption class="shell"><span translate="no">POSPal</span> για Windows · Πάτησε την εικόνα για μεγέθυνση.</figcaption>
       </figure>
@@ -584,10 +575,12 @@ setOrder(0);render();sync();
       <p class="network-note">Στο ίδιο τοπικό δίκτυο του καταστήματος.</p>
       <figure class="workflow-proof">
         <a class="image-link" href="/static/img/ordering-showcase-phone.webp?v=paired-notifications" data-enlarge="Παραγγελία στο κινητό" aria-label="Μεγέθυνση οθόνης παραγγελιοληψίας στο κινητό">
-          <img src="/static/img/ordering-showcase-phone.webp?v=paired-notifications" width="816" height="1460" loading="lazy" alt="Η ίδια παραγγελία του τραπεζιού 5 στην οθόνη του κινητού">
+          <img src="/static/img/ordering-showcase-phone-480.webp" width="816" height="1460" loading="lazy" alt="Η ίδια παραγγελία του τραπεζιού 5 στην οθόνη του κινητού">
         </a>
         <figcaption>Η ίδια παραγγελία στο κινητό της ομάδας.</figcaption>
       </figure>
+      <a class="workflow-link" href="/systima-paraggeliolipsias.html">Δες πώς λειτουργεί το σύστημα <span>παραγγελιοληψίας<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></span>
+      </a>
     </section>
 
     <section class="equipment section" id="requirements" aria-labelledby="mobile-equipment-title">
@@ -623,7 +616,7 @@ setOrder(0);render();sync();
       <p class="price-fact">Χωρίς χρέωση ανά PDA, εγκατάσταση ή συντήρηση.</p>
       <div class="qr-included">
         <div><h3>Δωρεάν QR μενού.</h3><p>Φιλοξενούμε τον κατάλογό σου δωρεάν και μετά τις 30 ημέρες.</p><a href="https://menu.pospal.gr/s/pospal" target="_blank" rel="noopener">Δες το δείγμα μενού<span class="sr-only"> (νέα καρτέλα)</span></a></div>
-        <a class="qr-image" href="https://menu.pospal.gr/s/pospal" target="_blank" rel="noopener" aria-label="Δείγμα QR μενού, νέα καρτέλα"><img src="/static/qr-menu-live-preview.png" width="430" height="932" loading="lazy" alt="QR μενού POSPal με κατηγορίες και προϊόντα"></a>
+        <a class="qr-image" href="https://menu.pospal.gr/s/pospal" target="_blank" rel="noopener" aria-label="Δείγμα QR μενού, νέα καρτέλα"><img src="/static/img/qr-menu-live-preview.webp" width="430" height="932" loading="lazy" alt="QR μενού POSPal με κατηγορίες και προϊόντα"></a>
       </div>
       <details class="disclosure cancellation">
         <summary>Ακύρωση όποτε θέλεις</summary>
@@ -661,7 +654,7 @@ setOrder(0);render();sync();
 
   <dialog class="image-dialog" aria-labelledby="image-title">
     <div class="dialog-head"><h2 id="image-title">Οθόνη POSPal</h2><div class="viewer-actions"><button class="zoom-button" type="button" aria-pressed="false">Μεγέθυνση</button><button class="close-button" type="button">Κλείσιμο</button></div></div>
-    <div class="image-viewport" tabindex="0" role="region" aria-label="Οθόνη POSPal, κύλιση με τα βέλη μετά τη μεγέθυνση"><img class="dialog-image" src="/static/img/ordering-showcase-desktop.webp?v=paired-notifications" width="1920" height="1200" loading="lazy" alt=""></div>
+    <div class="image-viewport" tabindex="0" role="region" aria-label="Οθόνη POSPal, κύλιση με τα βέλη μετά τη μεγέθυνση"><img class="dialog-image" width="1920" height="1200" loading="lazy" alt=""></div>
   </dialog>
 </div>
 <classic-footer>
