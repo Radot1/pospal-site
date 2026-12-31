@@ -313,7 +313,6 @@ body.first-order-page {
 .first-order-page .order-hero-trial .system-download:hover {
   background: var(--order-primary-hover);
 }
-.order-download-later { display: none; }
 .order-opening [hidden] { display: none !important; }
 
 .order-visually-hidden {
@@ -877,20 +876,6 @@ body.first-order-page {
   outline-offset: -5px;
 }
 
-.order-copy-link {
-  min-height: 44px;
-  border: 1px solid var(--order-action);
-  border-radius: 6px;
-  padding: .5rem .875rem;
-  background: transparent;
-  color: var(--order-action);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.order-copy-link:active { transform: translateY(1px); }
-
 .order-opening button:focus-visible {
   outline: 3px solid var(--order-action);
   outline-offset: 3px;
@@ -911,29 +896,6 @@ body.first-order-page {
   }
 
   .order-hero-trial .order-offer-line { margin-top: .5rem; }
-
-  .order-download-later {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .25rem .75rem;
-  }
-
-  .order-download-later :is(button, a) {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--order-link);
-    font-size: 0.875rem;
-  }
-
-  .order-download-later button {
-    border: 0;
-    padding: .25rem 0;
-    text-align: center;
-    text-decoration: underline;
-    text-underline-offset: .19em;
-  }
 }
 
 .order-page-template {
@@ -2442,5 +2404,4 @@ body.first-order-page {
 
 @media (prefers-reduced-motion: reduce) {
   .first-order-page .system-download:active,
-  .order-copy-link:active { transform: none; }
 }

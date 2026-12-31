@@ -728,24 +728,4 @@
     modeIllustration.dataset.modeMotion = "ready";
     modeObserver.observe(modeIllustration);
   }
-
-  const copy = document.querySelector("[data-copy-download]");
-  const download = document.querySelector("[data-download-url]");
-  const copyStatus = document.querySelector("[data-copy-status]");
-  if (!navigator.clipboard?.writeText) return;
-
-  copy.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(download.href);
-      copy.textContent = "Ο σύνδεσμος αντιγράφηκε";
-      copyStatus.textContent = "Ο σύνδεσμος λήψης αντιγράφηκε.";
-    } catch {
-      download.hidden = false;
-      download.focus();
-      copyStatus.textContent = "Η αντιγραφή δεν έγινε. Ο σύνδεσμος λήψης είναι διαθέσιμος.";
-    }
-  });
-
-  download.hidden = true;
-  copy.hidden = false;
 })();
