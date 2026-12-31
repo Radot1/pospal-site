@@ -217,7 +217,7 @@
       if (!panel) player.scrollIntoView({ block: "center" });
     };
     const written = $("#written");
-    const guidePath = "/guides/" + guides[step] + "/";
+    const guidePath = "/guides/" + guides[step] + "/" + (qrInstall ? "?mode=qr" : "");
     $("#read").onclick = async () => {
       written.hidden = !written.hidden;
       $("#read").textContent = written.hidden

@@ -16,20 +16,22 @@
   <meta property="og:url" content="https://pospal.gr/guides/">
   <meta name="twitter:card" content="summary">
 
-  <link rel="icon" href="/app_icon.ico">
-  <link rel="apple-touch-icon" href="/app_icon.ico">
-  <link rel="stylesheet" href="/static/css/site-redesign.css">
+  <link rel="icon" href="/static/img/pospal-icon-96.png">
+  <link rel="apple-touch-icon" href="/static/img/pospal-icon-96.png">
+
   <link rel="stylesheet" href="/static/css/academy.css">
-  <link rel="stylesheet" href="/static/css/guides-hub.css">
-  <script src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
-  <script defer src="/static/js/ga-events.js"></script>
-  <script defer src="/static/js/academy.js"></script>
+  <link rel="stylesheet" href="/static/css/guides-hub.css?v=3">
   <link rel="stylesheet" href="/static/css/legal-links.css">
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
   <link rel="stylesheet" href="/static/css/classic-navigation.css?v=2">
-  <script defer src="/static/js/classic-navigation.js?v=1"></script>
   <link rel="stylesheet" href="/static/setup/modal.css">
+  <link rel="stylesheet" href="/static/css/guide-flow.css">
+  <script defer fetchpriority="high" src="/static/js/ga-consent.js?v=guides3"></script>
+  <script defer src="/static/js/ga-events.js"></script>
+  <script defer src="/static/js/academy.js?v=3"></script>
+  <script defer src="/static/js/classic-navigation.js?v=1"></script>
   <script defer src="/static/setup/modal.js"></script>
+  <script defer src="/static/js/guide-flow.js"></script>
 </head>
 <body class="academy-page guides-hub-page">
   <div id="academy-app">
@@ -66,70 +68,57 @@
 
     <main id="main-content">
       <div class="guides-page-width">
-        <header class="guides-intro">
-          <h1 id="guides-title">Οδηγοί POSPal</h1>
-          <p>Ξεκίνα από την εγκατάσταση ή άνοιξε κατευθείαν τον οδηγό που χρειάζεσαι.</p>
-        </header>
 
-        <div class="course-layout">
-          <section class="course-summary" aria-labelledby="course-title">
-            <div class="course-cover" aria-hidden="true">
-              <img src="/app_icon.ico" width="84" height="84" alt="">
-            </div>
-            <div class="course-summary-body">
-              <h2 id="course-title">Ξεκίνα με το POSPal</h2>
-              <p>Επτά πρακτικοί οδηγοί για την εγκατάσταση, τις βασικές ρυθμίσεις και την υποστήριξη.</p>
-              <dl>
-                <div><dt>Οδηγοί</dt><dd>7</dd></div>
-                <div><dt>Μορφή</dt><dd>Βίντεο + γραπτά βήματα</dd></div>
-              </dl>
-              <p class="course-download">Δεν έχεις ακόμη το POSPal; <a href="/download/">Κατέβασε για Windows</a>.</p>
-            </div>
-          </section>
+        <h1 id="guides-title" tabindex="-1">Οδηγοί POSPal</h1>
+        <nav class="routes" aria-label="Από πού να ξεκινήσεις">
+          <a class="go" href="/guides/printer-setup/">
+            <span>Παραγγελιοληψία<small>Ξεκίνα με τον εκτυπωτή</small></span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="go" href="/guides/windows-installation/?mode=qr">
+            <span>Δωρεάν QR μενού<small>Ξεκίνα με την εγκατάσταση</small></span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </nav>
 
-          <section class="syllabus" aria-labelledby="syllabus-title">
-            <header>
-              <h2 id="syllabus-title">Περιεχόμενα</h2>
-              <span>7 οδηγοί</span>
-            </header>
-
-            <a href="/guides/printer-setup/">
-              <span class="lesson-icon" aria-hidden="true">▶</span>
-              <span class="lesson-copy"><strong>Σύνδεση θερμικού εκτυπωτή</strong><small>Εκτυπωτής · 2:52 · Προαιρετικό</small></span>
-              <span class="lesson-open" aria-hidden="true">Άνοιγμα</span>
-            </a>
-            <a href="/guides/windows-installation/">
-              <span class="lesson-icon" aria-hidden="true">▶</span>
-              <span class="lesson-copy"><strong>Εγκατάσταση POSPal σε Windows</strong><small>Εγκατάσταση · 9:38</small></span>
-              <span class="lesson-open" aria-hidden="true">Άνοιγμα</span>
-            </a>
-            <a href="/guides/app-tour/">
-              <span class="lesson-icon" aria-hidden="true">▶</span>
-              <span class="lesson-copy"><strong>Πρώτη χρήση του POSPal</strong><small>Μενού, παραγγελίες και πληρωμές · 8:36</small></span>
-              <span class="lesson-open" aria-hidden="true">Άνοιγμα</span>
-            </a>
-            <a href="/guides/settings/">
-              <span class="lesson-icon" aria-hidden="true">▶</span>
-              <span class="lesson-copy"><strong>Ρυθμίσεις POSPal</strong><small>Εκτυπωτές, τραπέζια και συσκευές · 14:40</small></span>
-              <span class="lesson-open" aria-hidden="true">Άνοιγμα</span>
-            </a>
-            <a href="/guides/qr-menu/">
-              <span class="lesson-icon" aria-hidden="true">▶</span>
-              <span class="lesson-copy"><strong>QR menu POSPal</strong><small>Δημιουργία και δημοσίευση · 13:37</small></span>
-              <span class="lesson-open" aria-hidden="true">Άνοιγμα</span>
-            </a>
-            <a href="/guides/account/">
-              <span class="lesson-icon" aria-hidden="true">▶</span>
-              <span class="lesson-copy"><strong>Διαχείριση λογαριασμού</strong><small>Συνδρομή, άδεια και πληρωμές · 6:18</small></span>
-              <span class="lesson-open" aria-hidden="true">Άνοιγμα</span>
-            </a>
-            <a href="/guides/troubleshooting/">
-              <span class="lesson-icon" aria-hidden="true">▶</span>
-              <span class="lesson-copy"><strong>Αντιμετώπιση προβλημάτων</strong><small>Αναφορά και σύνδεση κινητού · 5:08</small></span>
-              <span class="lesson-open" aria-hidden="true">Άνοιγμα</span>
-            </a>
-          </section>
-        </div>
+        <section class="syllabus" aria-labelledby="syllabus-title">
+          <h2 id="syllabus-title">Όλοι οι οδηγοί</h2>
+          <a href="/guides/printer-setup/">
+            <span class="lesson-icon" aria-hidden="true">▶</span>
+            <span>Σύνδεση θερμικού εκτυπωτή</span>
+            <small>2:52</small>
+          </a>
+          <a href="/guides/windows-installation/">
+            <span class="lesson-icon" aria-hidden="true">▶</span>
+            <span>Εγκατάσταση στα Windows</span>
+            <small>9:47</small>
+          </a>
+          <a href="/guides/app-tour/">
+            <span class="lesson-icon" aria-hidden="true">▶</span>
+            <span>Πρώτη παραγγελία</span>
+            <small>8:39</small>
+          </a>
+          <a href="/guides/settings/">
+            <span class="lesson-icon" aria-hidden="true">▶</span>
+            <span>Ρυθμίσεις POSPal</span>
+            <small>14:42</small>
+          </a>
+          <a href="/guides/qr-menu/">
+            <span class="lesson-icon" aria-hidden="true">▶</span>
+            <span>Δημοσίευση QR μενού</span>
+            <small>13:40</small>
+          </a>
+          <a href="/guides/account/">
+            <span class="lesson-icon" aria-hidden="true">▶</span>
+            <span>Λογαριασμός και συνδρομή</span>
+            <small>6:20</small>
+          </a>
+          <a href="/guides/troubleshooting/">
+            <span class="lesson-icon" aria-hidden="true">▶</span>
+            <span>Αντιμετώπιση προβλημάτων</span>
+            <small>5:11</small>
+          </a>
+        </section>
       </div>
     </main>
 

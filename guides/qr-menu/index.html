@@ -16,14 +16,19 @@
   <meta property="og:url" content="https://pospal.gr/guides/qr-menu/">
   <meta name="twitter:card" content="summary">
 
-  <link rel="icon" href="/app_icon.ico">
-  <link rel="apple-touch-icon" href="/app_icon.ico">
-  <link rel="stylesheet" href="/static/css/site-redesign.css">
+  <link rel="icon" href="/static/img/pospal-icon-96.png">
+  <link rel="apple-touch-icon" href="/static/img/pospal-icon-96.png">
+
   <link rel="stylesheet" href="/static/css/academy.css?v=20260901-2">
   <link rel="stylesheet" href="/static/css/guide-article.css?v=20261115">
-  <script src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
-  <script defer src="/static/js/ga-events.js"></script>
   <link rel="stylesheet" href="/static/css/legal-links.css">
+  <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
+  <link rel="stylesheet" href="/static/css/classic-navigation.css?v=2">
+  <link rel="stylesheet" href="/static/setup/modal.css">
+  <link rel="stylesheet" href="/static/css/guide-flow.css">
+  <script defer fetchpriority="high" src="/static/js/ga-consent.js?v=guides3"></script>
+  <script defer src="/static/js/ga-events.js"></script>
+
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,11 +56,10 @@
   }
 }
   </script>
-  <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
-  <link rel="stylesheet" href="/static/css/classic-navigation.css?v=2">
+
   <script defer src="/static/js/classic-navigation.js?v=1"></script>
-  <link rel="stylesheet" href="/static/setup/modal.css">
   <script defer src="/static/setup/modal.js"></script>
+  <script defer src="/static/js/guide-flow.js"></script>
 </head>
 <body class="academy-page guide-article-page">
   <a class="skip-link" href="#guide-title">Μετάβαση στον οδηγό</a>
@@ -94,8 +98,12 @@
       <article class="academy-theatre" aria-labelledby="guide-title">
         <div class="academy-title-row">
           <a class="guide-back-link" href="/guides/">← Όλοι οι οδηγοί</a>
-          <p class="academy-kicker">Βίντεο οδηγός · 13:37</p>
-          <h1 id="guide-title">Δημιουργία και δημοσίευση QR menu στο POSPal</h1>
+          <nav class="trail q" aria-label="Βήματα για QR μενού">
+            <a href="/guides/windows-installation/?mode=qr"><b>1</b>Εγκατάσταση</a>
+            <a aria-current="step" href="/guides/qr-menu/"><b>2</b>Δημοσίευση QR</a>
+          </nav>
+          <p class="academy-kicker">Βίντεο οδηγός · 13:40</p>
+          <h1 id="guide-title">Δημοσίευση QR μενού</h1>
           <div class="guide-author">
             <img src="/static/img/robert-airey-founder.jpg" alt="Ο Robert Airey, δημιουργός του POSPal" width="48" height="48" decoding="async">
             <p><a href="/sxetika-me-to-pospal/#robert-airey">Robert Airey</a><span>Δημιουργός του POSPal · <a href="https://www.linkedin.com/in/robert-zairey/" rel="me">LinkedIn</a></span></p>
@@ -103,7 +111,7 @@
         </div>
 
         <div class="academy-video-stage" aria-label="Βίντεο δημιουργίας και δημοσίευσης QR menu στο POSPal">
-          <iframe
+          <iframe srcdoc=""
             src="about:blank"
             data-pospal-youtube-src="https://www.youtube-nocookie.com/embed/AvokJphL4zk"
             title="Δημιουργία και δημοσίευση QR menu στο POSPal"
@@ -111,11 +119,14 @@
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen
           ></iframe>
+          <div class="enable"><p>Για το βίντεο του YouTube, επίτρεψε τα εξωτερικά μέσα.</p><button type="button" data-guide-consent>Ρυθμίσεις απορρήτου</button></div>
         </div>
 
-        <nav class="academy-actions" aria-label="Ενέργειες βίντεο">
-          <a href="https://youtu.be/AvokJphL4zk" target="_blank" rel="noopener">Άνοιγμα στο YouTube</a>
-        </nav>
+        <div class="jump">
+          <div class="tools">
+            <a href="#guide-steps">Γραπτά βήματα ↓</a>
+            <a href="https://youtu.be/AvokJphL4zk" target="_blank" rel="noopener">YouTube ↗</a>
+          </div></div>
 
         <div class="guide-article">
           <section aria-labelledby="guide-outcome">

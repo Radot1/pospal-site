@@ -45,7 +45,7 @@
       x = scrollX;
     const qr =
       /^\/(?:guides\/)?qr-menu\//.test(location.pathname) ||
-      (location.pathname.startsWith("/download/") &&
+      ((location.pathname.startsWith("/download/") || location.pathname === "/guides/windows-installation/") &&
         new URLSearchParams(location.search).get("mode") === "qr");
     const url = new URL("/download/", location.origin);
     url.searchParams.set("panel", "1");

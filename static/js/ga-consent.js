@@ -566,7 +566,7 @@
       : '<a href="/cookies/">Πολιτική Cookies</a> · <a href="/privacy/">Πολιτική Απορρήτου</a>';
     banner.innerHTML =
       '<h2 class="pospal-consent-title">' + (english ? "We use cookies" : "Χρησιμοποιούμε cookies") + '</h2>' +
-      '<p class="pospal-consent-text">' + (english ? "We use optional tools for analytics, marketing, embedded videos and Google’s Preferred Sources button. You can change your choices at any time." : "Χρησιμοποιούμε προαιρετικά μέσα για στατιστικά, marketing, εξωτερικά βίντεο και το κουμπί Προτιμώμενων πηγών της Google. Μπορείς να αλλάξεις επιλογές οποιαδήποτε στιγμή.") + '</p>' +
+      '<p class="pospal-consent-text">' + (english ? "We use optional tools for analytics, marketing, embedded videos and Google’s Preferred Sources button. You can change your choices at any time." : (document.body.classList.contains("academy-page") ? "Προαιρετικά για στατιστικά, διαφήμιση, βίντεο και Προτιμώμενες πηγές Google. Αλλάζεις επιλογή όποτε θέλεις." : "Χρησιμοποιούμε προαιρετικά μέσα για στατιστικά, marketing, εξωτερικά βίντεο και το κουμπί Προτιμώμενων πηγών της Google. Μπορείς να αλλάξεις επιλογές οποιαδήποτε στιγμή.")) + '</p>' +
       '<p class="pospal-consent-text">' + cookiePolicyLinks + '</p>' +
       '<div class="pospal-consent-actions">' +
       '<button type="button" class="pospal-consent-btn" data-pospal-consent-accept>' + (english ? "Accept all" : "Αποδοχή όλων") + '</button>' +

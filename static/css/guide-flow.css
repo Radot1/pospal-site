@@ -1,0 +1,553 @@
+:root {
+  color-scheme: light;
+  --route-forest: #103a29;
+  --route-pale: #e4efe5;
+  --route-action: #45f487;
+  --route-label: #092918;
+  --route-line: #c5d5c9;
+  --route-link: #145335;
+  --green: #35ed78;
+  --green-hover: #65f296;
+  --green-soft: #94eeb1;
+  --green-dark: #0f7a38;
+  --ink: #07120b;
+  --ink-soft: #102117;
+  --paper: #f4f5f2;
+  --white: #ffffff;
+  --line-dark: #35423a;
+  --line-light: #aeb5ae;
+  --muted-dark: #bdcbc1;
+  --muted-light: #56625a;
+  --danger: #9e311d;
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --display: Classic, system-ui, sans-serif;
+  --body: Classic, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-bottom: var(--covered, 0px);
+}
+
+body {
+  margin: 0;
+  color: #f8fff9;
+  background: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.58;
+}
+
+img,
+iframe {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+summary,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #ffb000;
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-shell {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  color: #000;
+  background: #fff;
+  transform: translateY(-180%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.jump,
+.trail,
+.next-choice {
+  display: flex;
+  align-items: center;
+}
+.jump a,
+.next-choice a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.jump a,
+.next-choice a {
+  color: var(--route-link);
+}
+.guide-article h2 {scroll-margin-top:100px}
+/* Lesson progress and next actions */
+.trail {
+  gap: 18px;
+  margin: 12px 0 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.trail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font: 600 0.94rem/1.35 var(--display);
+  color: #44554c;
+}
+.trail b {
+  font-size: .9rem;
+  display: grid;
+  place-items: center;
+  width: 1.75em;
+  height: 1.75em;
+  line-height: 1;
+  flex: none;
+  border-radius: 50%;
+  background: #e3ebe5;
+}
+.trail [aria-current] {
+  color: #07472a;
+  font-weight: 800;
+}
+.trail [aria-current] b {
+  color: white;
+  background: #095431;
+}
+.trail a:hover {
+  text-decoration: underline;
+}
+.trail.o + .trail.q,
+.qr-start .trail.o {
+  display: none;
+}
+.qr-start .trail.o + .trail.q,
+.qr-start .jump .q {
+  display: flex;
+}
+.jump,
+.next-choice {
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.jump {
+  border-bottom: 1px solid var(--route-line);
+  padding: 6px 0 14px;
+}
+@media (max-width: 760px) {
+  .trail {
+    align-items: start;
+    justify-content: space-evenly;
+    gap: 4px;
+    margin: 8px 0 16px;
+  }
+  .trail a {
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.875rem;
+    text-align: center;
+    min-width: min-content;
+  }
+  .jump,
+  .next-choice {
+    gap: 0 12px;
+    font-size: 15px;
+  }
+}
+/* Video permission and QR-only guidance */
+.enable,
+.qr-tip {
+  display: none;
+}
+.qr-start .qr-tip {
+  display: block;
+  font-weight: 700;
+}
+.academy-video-stage iframe[srcdoc] {
+  display: none;
+}
+.academy-video-stage iframe[srcdoc] + .enable {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  background: var(--route-forest);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  color: #fff;
+  overflow: auto;
+}
+.enable p {
+  margin: 0 0 12px;
+  color: inherit;
+  line-height: 1.35;
+  max-width: 38ch;
+  text-wrap: balance;
+}
+.enable button {
+  font: 700 15px/1.2 var(--display);
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+}
+.enable button {
+  background: var(--route-action);
+  color: var(--route-label);
+  cursor: pointer;
+  border: none;
+  padding: 0 16px;
+  border-radius: 7px;
+}
+@media (max-width: 500px) {
+  .enable p {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .academy-video-stage {
+    min-height: 177px;
+  }
+}
+@media (max-width: 365px) {
+  .enable button {
+    font-size: 14px;
+  }
+}
+.academy-page .skip-link {
+  z-index: 2147483002;
+}
+main :is(a, button):focus-visible {
+  outline: 3px solid var(--route-forest);
+  outline-offset: 3px;
+}
+
+main .enable :focus-visible {
+  outline-color: var(--white);
+}
+main .routes a:focus-visible {
+  outline-color: var(--route-forest);
+}
+#guides-title:focus {
+  outline: none;
+}
+main .academy-kicker {
+  display: block;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font: 650 1rem/1.5 var(--body);
+  color: var(--route-link);
+}
+.guide-article-page .academy-title-row h1 {
+  font-size: clamp(1.65rem, 4vw, 3rem);
+  line-height: 1.1;
+  max-width: 28ch;
+  text-wrap: pretty;
+}
+.guide-article :is(p, li) {
+  max-width: 65ch;
+}
+.guide-article {
+  max-width: 72ch;
+  margin-inline: auto;
+}
+.guide-article-page .academy-video-stage {
+  box-shadow: none;
+  border: 0;
+  background: var(--route-forest);
+  min-height: 180px;
+}
+.academy-video-stage iframe[srcdoc] + .enable {
+  justify-content: safe center;
+}
+.enable button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+main .jump {
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+}
+.jump .tools {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.jump .tools a {
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+.jump .tools .installer {
+  display: none;
+}
+html:not(.handoff) .jump .tools .installer {
+  display: inline-flex;
+}
+.jump > a,
+.guide-article .next-choice > a:first-child {
+  color: white;
+  background: var(--route-forest);
+  border-radius: 8px;
+  display: inline-flex;
+  justify-content: center;
+  text-decoration: none;
+  padding: 12px 18px;
+  font: 700 1rem/1.35 var(--display);
+  min-height: 48px;
+  align-items: center;
+}
+.jump > a:hover,
+.guide-article .next-choice > a:first-child:hover {
+  background: var(--route-link);
+}
+.jump .q,
+.qr-start .jump .o {
+  display: none;
+}
+.next-choice {
+  justify-content: start;
+  column-gap: 24px;
+}
+
+.guide-article .guide-next {
+  scroll-margin-top: 100px;
+}
+.guide-author a {
+  line-height: 1.4;
+}
+/* Consent controls on guide pages */
+body.academy-page .pospal-consent-banner {
+  max-height: 48dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+body.academy-page .pospal-consent-text {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+body.academy-page .pospal-consent-btn {
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+body.academy-page .pospal-cookie-settings-float {
+  position: static;
+  margin: 12px;
+}
+@media (max-width: 760px) {
+  .guide-article-page .academy-title-row h1 {
+    font-size: clamp(1.6rem, 7.6vw, 2.1rem);
+  }
+  main .trail {
+    display: flex;
+  }
+  main .trail.q,
+  .qr-start main .trail.o + .trail.q {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  main .trail.o + .trail.q,
+  .qr-start main .trail.o {
+    display: none;
+  }
+  main .trail a {
+    font-size: 0.875rem;
+  }
+  main .jump {
+    display: flex;
+    gap: 5px;
+  }
+  .jump .tools {
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .jump > a,
+  .next-choice a {
+    width: 100%;
+    justify-content: center;
+  }
+  .next-choice {
+    gap: 4px;
+  }
+  body.academy-page .pospal-consent-btn {
+    padding: 5px 8px;
+  }
+  body.academy-page .pospal-consent-actions {
+    gap: 5px;
+  }
+  body.academy-page .pospal-consent-banner {
+    padding: 10px;
+  }
+  .guide-article h2 {
+    font-size: 1.45rem;
+  }
+}
+@media (max-width: 23em) {
+  main .trail a {
+    font-size: 0.83rem;
+  }
+}
+@container lesson (max-width: 22rem) {
+  main .trail a {
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+    flex-basis: 100%;
+  }
+  .guide-article-page .academy-title-row h1 {
+    font-size: min(1.7rem, 9cqi);
+  }
+}
+.academy-title-row {
+  container: lesson / inline-size;
+  width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail a,
+  .syllabus a {
+    transition: none;
+  }
+}
+main .trail a[aria-current] {
+  font-weight: 750;
+}
+.guide-article-page .academy-video-stage:has(iframe[srcdoc]) {
+  aspect-ratio: auto;
+  min-height: clamp(175px, 23vw, 245px);
+}
+.guide-article-page .academy-video-stage:has(iframe[srcdoc]) .enable {
+  position: static;
+  padding: 18px;
+  min-height: inherit;
+}
+.guide-article-page .academy-video-stage:has(iframe[srcdoc]) .enable p {
+  font-size: 1rem;
+}
+.academy-theatre {
+  max-width: 1020px;
+}
+.academy-title-row {
+  max-width: none;
+}
+.guide-article {
+  width: min(100%, 72ch);
+}
+.academy-page .pospal-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .guide-article-page .academy-video-stage:has(iframe[srcdoc]) .enable p {
+    font-size: 0.94rem;
+  }
+  main .jump {
+    padding-top: 0;
+  }
+  body.academy-page .pospal-consent-text {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 365px) {
+  body.academy-page .pospal-consent-btn {
+    padding: 5px;
+    font-size: 0.81rem;
+  }
+}
+@media (min-width: 761px) {
+  .guide-article-page .academy-video-stage:has(iframe[srcdoc]) .enable p {
+    max-width: 60ch;
+  }
+  .trail {
+    justify-content: start;
+  }
+}
+@media (max-height: 650px) and (max-width: 640px) {
+  body.academy-page .pospal-consent-banner {
+    max-height: 42dvh;
+  }
+}
+@media (max-width: 365px) {
+  body.academy-page .pospal-consent-actions {
+    display: flex;
+  }
+  body.academy-page .pospal-consent-btn {
+    padding: 4px 2px;
+    min-width: 0;
+    line-height: 1.2;
+    font-family: var(--body);
+    font-size: 0.84rem;
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 761px) {
+  .guide-article :is(p, li) {
+    max-width: 56ch;
+  }
+  .guide-article-page .academy-title-row h1 {
+    text-wrap: balance;
+    max-width: 30ch;
+  }
+}

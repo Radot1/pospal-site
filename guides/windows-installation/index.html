@@ -16,14 +16,19 @@
   <meta property="og:url" content="https://pospal.gr/guides/windows-installation/">
   <meta name="twitter:card" content="summary">
 
-  <link rel="icon" href="/app_icon.ico">
-  <link rel="apple-touch-icon" href="/app_icon.ico">
-  <link rel="stylesheet" href="/static/css/site-redesign.css">
+  <link rel="icon" href="/static/img/pospal-icon-96.png">
+  <link rel="apple-touch-icon" href="/static/img/pospal-icon-96.png">
+
   <link rel="stylesheet" href="/static/css/academy.css?v=20260901-2">
   <link rel="stylesheet" href="/static/css/guide-article.css?v=20261115">
-  <script src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
-  <script defer src="/static/js/ga-events.js"></script>
   <link rel="stylesheet" href="/static/css/legal-links.css">
+  <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
+  <link rel="stylesheet" href="/static/css/classic-navigation.css?v=2">
+  <link rel="stylesheet" href="/static/setup/modal.css">
+  <link rel="stylesheet" href="/static/css/guide-flow.css">
+  <script defer fetchpriority="high" src="/static/js/ga-consent.js?v=guides3"></script>
+  <script defer src="/static/js/ga-events.js"></script>
+
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,11 +56,16 @@
   }
 }
   </script>
-  <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
-  <link rel="stylesheet" href="/static/css/classic-navigation.css?v=2">
+
   <script defer src="/static/js/classic-navigation.js?v=1"></script>
-  <link rel="stylesheet" href="/static/setup/modal.css">
-  <script defer src="/static/setup/modal.js"></script>
+  <script defer src="/static/setup/modal.js?v=3"></script>
+
+  <script>
+    if (new URLSearchParams(location.search).get("mode") === "qr") {
+      document.documentElement.classList.add("qr-start");
+    }
+  </script>
+  <script defer src="/static/js/guide-flow.js"></script>
 </head>
 <body class="academy-page guide-article-page">
   <a class="skip-link" href="#guide-title">Μετάβαση στον οδηγό</a>
@@ -94,8 +104,17 @@
       <article class="academy-theatre" aria-labelledby="guide-title">
         <div class="academy-title-row">
           <a class="guide-back-link" href="/guides/">← Όλοι οι οδηγοί</a>
-          <p class="academy-kicker">Βίντεο οδηγός · 9:38</p>
-          <h1 id="guide-title">Εγκατάσταση και πρώτη ρύθμιση του POSPal σε Windows</h1>
+          <nav class="trail o" aria-label="Βήματα για παραγγελιοληψία">
+            <a href="/guides/printer-setup/"><b>1</b>Εκτυπωτής</a>
+            <a aria-current="step" href="/guides/windows-installation/"><b>2</b>Εγκατάσταση</a>
+            <a href="/guides/app-tour/"><b>3</b>Πρώτη παραγγελία</a>
+          </nav>
+          <nav class="trail q" aria-label="Βήματα για QR μενού">
+            <a aria-current="step" href="/guides/windows-installation/?mode=qr"><b>1</b>Εγκατάσταση</a>
+            <a href="/guides/qr-menu/"><b>2</b>Δημοσίευση QR</a>
+          </nav>
+          <p class="academy-kicker">Βίντεο οδηγός · 9:47</p>
+          <h1 id="guide-title">POSPal στα Windows</h1>
           <div class="guide-author">
             <img src="/static/img/robert-airey-founder.jpg" alt="Ο Robert Airey, δημιουργός του POSPal" width="48" height="48" decoding="async">
             <p><a href="/sxetika-me-to-pospal/#robert-airey">Robert Airey</a><span>Δημιουργός του POSPal · <a href="https://www.linkedin.com/in/robert-zairey/" rel="me">LinkedIn</a></span></p>
@@ -103,7 +122,7 @@
         </div>
 
         <div class="academy-video-stage" aria-label="Βίντεο εγκατάστασης του POSPal σε Windows">
-          <iframe
+          <iframe srcdoc=""
             src="about:blank"
             data-pospal-youtube-src="https://www.youtube-nocookie.com/embed/2XJvWmfJWwk"
             title="Εγκατάσταση και πρώτη ρύθμιση του POSPal σε Windows"
@@ -111,18 +130,21 @@
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen
           ></iframe>
+          <div class="enable"><p>Για το βίντεο του YouTube, επίτρεψε τα εξωτερικά μέσα.</p><button type="button" data-guide-consent>Ρυθμίσεις απορρήτου</button></div>
         </div>
 
-        <nav class="academy-actions" aria-label="Ενέργειες βίντεο">
-          <a href="https://youtu.be/2XJvWmfJWwk" target="_blank" rel="noopener">Άνοιγμα στο YouTube</a>
-          <a class="academy-action-primary" href="/download/">Κατέβασε για Windows</a>
-        </nav>
-
+        <div class="jump">
+          <div class="tools">
+            <a href="#guide-steps">Γραπτά βήματα ↓</a>
+            <a href="https://youtu.be/2XJvWmfJWwk" target="_blank" rel="noopener">YouTube ↗</a>
+            <a class="installer" href="/download/">Λήψη για Windows</a>
+          </div>
+          <a class="o" href="/guides/app-tour/">Πρώτη παραγγελία →</a><a class="q" href="/guides/qr-menu/">Δημιουργία QR μενού →</a></div>
         <div class="guide-article">
           <section aria-labelledby="guide-outcome">
             <h2 id="guide-outcome">Τι θα κάνεις σε αυτόν τον οδηγό</h2>
             <p>Θα κατεβάσεις το POSPal, θα το εγκαταστήσεις στον υπολογιστή Windows και θα ολοκληρώσεις την πρώτη ρύθμιση.</p>
-            <p>Θα συνδέσεις το κινητό, θα επιλέξεις τρόπο λειτουργίας και εκτυπωτές και θα προσθέσεις τα βασικά στοιχεία που χρειάζεται η εφαρμογή για να ξεκινήσει.</p>
+            <p>Για παραγγελιοληψία, σύνδεσε το κινητό και ρύθμισε τις εκτυπώσεις. Για QR μενού, συνέχισε μετά την εγκατάσταση με τη δημιουργία του καταλόγου σου.</p>
           </section>
 
           <section aria-labelledby="guide-requirements">
@@ -130,7 +152,7 @@
             <ul>
               <li>Έναν υπολογιστή Windows.</li>
               <li>Σύνδεση στο internet για τη λήψη και την αρχική ενεργοποίηση.</li>
-              <li>Ένα κινητό ή tablet με browser, συνδεδεμένο στο ίδιο προσβάσιμο τοπικό δίκτυο.</li>
+              <li>Για ασύρματη παραγγελιοληψία, ένα κινητό ή tablet με browser, συνδεδεμένο στο ίδιο προσβάσιμο τοπικό δίκτυο.</li>
               <li>Θερμικό εκτυπωτή εγκατεστημένο στα Windows, μόνο αν θέλεις να ρυθμίσεις εκτυπώσεις σε αυτό το βήμα.</li>
             </ul>
             <p>Η δωρεάν δοκιμή ξεκινά χωρίς κάρτα και χωρίς όνομα, email, λογαριασμό ή στοιχεία κάρτας.</p>
@@ -160,12 +182,12 @@
                 <p>Διάλεξε ελληνικά ή αγγλικά. Στη συνέχεια επίλεξε <span class="guide-ui-path">Απλή λειτουργία</span> ή <span class="guide-ui-path">Λειτουργία τραπεζιών</span>. Το βίντεο συνεχίζει με την Απλή λειτουργία.</p>
               </li>
               <li>
-                <strong>Σύνδεσε το κινητό.</strong>
+                <strong>Σύνδεσε το κινητό για ασύρματη παραγγελιοληψία.</strong>
                 <p>Σκάναρε με το κινητό το QR που εμφανίζεται στην εφαρμογή. Άνοιξε τη σελίδα και πάτησε το κουμπί επιβεβαίωσης. Όταν εμφανιστεί η ένδειξη ότι η σύνδεση είναι έτοιμη, συνέχισε.</p>
               </li>
               <li>
-                <strong>Ρύθμισε τους εκτυπωτές.</strong>
-                <p>Επίλεξε εκτυπωτή για το χαρτάκι κουζίνας και το χαρτάκι πελάτη. Μπορείς να χρησιμοποιήσεις τον ίδιο εκτυπωτή ή δύο διαφορετικούς. Κάνε δοκιμαστική εκτύπωση και για τα δύο.</p>
+                <strong>Ρύθμισε τους εκτυπωτές, αν θέλεις εκτυπώσεις.</strong>
+                <p class="qr-tip">Για το QR μενού, παράλειψε αυτό το βήμα.</p><p>Επίλεξε εκτυπωτή για το χαρτάκι κουζίνας και το χαρτάκι πελάτη. Μπορείς να χρησιμοποιήσεις τον ίδιο εκτυπωτή ή δύο διαφορετικούς. Κάνε δοκιμαστική εκτύπωση και για τα δύο.</p>
                 <p>Αν δεν χρησιμοποιείς εκτυπωτή, μπορείς να παραλείψεις το βήμα και να επιστρέψεις αργότερα.</p>
               </li>
               <li>
@@ -196,7 +218,7 @@
 
           <section class="guide-next" aria-labelledby="guide-next-step">
             <h2 id="guide-next-step">Επόμενο βήμα</h2>
-            <p>Η εγκατάσταση ολοκληρώθηκε. Συνέχισε με τον <a href="/guides/app-tour/">επόμενο οδηγό για την περιήγηση στο POSPal και την καταχώρηση του μενού</a>.</p>
+            <div class="next-choice"><a class="o" href="/guides/app-tour/">Πρώτη παραγγελία →</a><a class="q" href="/guides/qr-menu/">Δημιουργία QR μενού →</a></div>
           </section>
         </div>
       </article>
