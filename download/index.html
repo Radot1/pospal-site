@@ -18,9 +18,12 @@
   <meta name="twitter:title" content="Κατέβασε POSPal για Windows">
   <meta name="twitter:description" content="30 ημέρες δωρεάν, χωρίς όνομα, email, λογαριασμό ή στοιχεία κάρτας.">
 
-  <link rel="icon" href="/app_icon.ico">
-  <link rel="apple-touch-icon" href="/app_icon.ico">
-  <link rel="stylesheet" href="/static/css/site-redesign.css">
+  <link rel="icon" href="/static/img/pospal-icon-96.png">
+  <link rel="apple-touch-icon" href="/static/img/pospal-icon-96.png">
+  <link rel="preload" href="/static/setup/guide.js" as="script">
+  <link rel="preload" href="/static/qr-menu/fonts/commissioner-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/setup/guide.css">
+  <script>document.documentElement.classList.add('setup-starting')</script>
   <script src="/static/js/ga-consent.js?v=20261119-preferred-sources"></script>
   <script defer src="/static/js/ga-events.js"></script>
 
@@ -28,6 +31,9 @@
   <link rel="stylesheet" href="/static/css/directory-badges.css?v=20261119-widget">
   <link rel="stylesheet" href="/static/css/classic-navigation.css?v=2">
   <script defer src="/static/js/classic-navigation.js?v=1"></script>
+  <link rel="stylesheet" href="/static/setup/modal.css">
+  <script defer src="/static/setup/modal.js"></script>
+
 </head>
 <body class="download-page">
   <a class="skip-link" href="#main-content">Μετάβαση στο περιεχόμενο</a>
@@ -44,7 +50,7 @@
       <a href="#classic-support">Υποστήριξη</a>
     </nav>
     <a id="classic-header-download" class="cc-cta cc-btn-primary" href="https://github.com/Radot1/pospal-artifacts/releases/latest/download/POSPal-win-Setup.exe">Κατέβασε για Windows</a>
-    <button type="button" class="cc-cta cc-share" id="classic-share-header" aria-live="polite">Στείλε οδηγίες</button>
+    <button type="button" class="cc-cta cc-share" id="classic-share-header" aria-live="polite">Πώς να ξεκινήσεις</button>
     <details class="cc-menu"><summary><span>Μενού</span><span>Κλείσιμο</span></summary>
       <nav aria-label="Πλοήγηση κινητού">
         <a href="/">Αρχική</a>
@@ -61,66 +67,32 @@
   </div>
 </classic-header>
 
-  <main id="main-content">
-    <section class="download-simple site-shell" aria-labelledby="download-title">
-      <div class="download-simple-copy">
-        <p class="download-signal">Λήψη για Windows</p>
-        <h1 id="download-title">Κατέβασε POSPal για Windows</h1>
-        <p>Το αρχείο εγκατάστασης κατεβαίνει από τον browser. Άνοιξέ το στον υπολογιστή της επιχείρησης και συνέχισε με τον οδηγό.</p>
-
-        <div class="download-install-row" id="installer">
-          <a
-            id="manual-download"
-            class="download-install-button"
-            href="https://github.com/Radot1/pospal-artifacts/releases/latest/download/POSPal-win-Setup.exe"
-          >
-            <span>Κατέβασε για Windows</span>
-            <small translate="no">POSPal-win-Setup.exe</small>
-          </a>
-        </div>
-
-        <ul class="download-simple-facts" aria-label="Βασικές πληροφορίες λήψης">
-          <li>30 ημέρες δωρεάν</li>
-          <li>Χωρίς κάρτα</li>
-          <li>Χωρίς όνομα, email, λογαριασμό ή στοιχεία κάρτας</li>
-        </ul>
-
-        <p class="download-next-step">
-          Μετά τη λήψη:
-          <a href="/guides/?guide=windows-installation">Οδηγός εγκατάστασης σε Windows · 8 λεπτά</a>.
-        </p>
-      </div>
-
-      <figure class="download-app-visual" aria-labelledby="download-visual-title">
-        <figcaption id="download-visual-title">POSPal σε υπολογιστή Windows</figcaption>
-        <div class="download-monitor">
-          <img src="/static/img/pospal-desktop-order.png" alt="Οθόνη του POSPal με παραγγελία σε υπολογιστή Windows" width="1280" height="900" fetchpriority="high">
-        </div>
-      </figure>
-    </section>
-
-    <section class="download-mobile-note" aria-labelledby="mobile-note-title">
-      <div class="site-shell download-mobile-note-inner">
-        <div>
-          <h2 id="mobile-note-title">Αν είσαι σε κινητό ή τάμπλετ</h2>
-          <p>Το <span translate="no">.exe</span> είναι για Windows. Άνοιξε αυτή τη σελίδα στον υπολογιστή όπου θα εγκατασταθεί το POSPal.</p>
-        </div>
-        <div class="download-mobile-actions">
-          <button class="button button-ink" id="copy-link-btn" type="button">Αντιγραφή συνδέσμου</button>
-          <button class="button button-outline-ink" id="share-link-btn" type="button" hidden>Κοινοποίηση</button>
-          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="download-small-print site-shell" aria-label="Διευκρινίσεις λήψης">
-      <p><strong>Τι κατεβάζεις:</strong> <span translate="no">POSPal-win-Setup.exe</span>, το αρχείο εγκατάστασης για Windows.</p>
-      <p><strong>Σημαντικό:</strong> Το POSPal δεν είναι ταμειακή και δεν εκδίδει αποδείξεις. Καλύπτει την παραγγελιοληψία και τη ροή κουζίνας δίπλα στο υπάρχον φορολογικό σύστημα.</p>
-    </section>
-    <!-- POSPAL-COMMERCE-LEGAL -->
-  <p class="legal-commerce-note">Η πληρωμένη συνδρομή διέπεται από τους <a href="/terms/">Όρους Συνδρομής</a> και το <a href="/eula/">EULA</a>. Δείτε επίσης την <a href="/privacy/">Πολιτική Απορρήτου</a>.</p>
+  <div id="setup-shell">
+<header><button id="back" hidden>Πίσω</button><button id="dismiss" aria-label="Κλείσιμο" hidden><span aria-hidden="true">×</span></button></header>
+<main id="main-content">
+<section id="landing">
+<div id="desktop"><h1>Κατέβασε το POSPal</h1><p>30 ημέρες δωρεάν. Χωρίς όνομα, email, λογαριασμό ή κάρτα.</p>
+<a class="primary" id="download" href="https://github.com/Radot1/pospal-artifacts/releases/latest/download/POSPal-win-Setup.exe" target="_blank" rel="noopener">Κατέβασε για Windows</a></div>
+<div id="mobile" hidden><h1>Από τον υπολογιστή σου, μπες στο <strong>pospal.gr</strong> και πάτησε «Κατέβασε για Windows».</h1>
+<button id="jump" class="primary">Δες τις οδηγίες εγκατάστασης</button><a id="manual" hidden target="_blank" rel="noopener">Λήψη αρχείου για Windows</a></div>
+</section>
+<section id="setup" hidden>
+<div id="receipt" hidden>Δεν ξεκίνησε η λήψη; <a id="retry" target="_blank" rel="noopener">Δοκίμασε ξανά</a></div>
+<article id="lesson"></article>
+<div class="secondary"><button id="switch"></button><button id="handoff">Οδηγίες στο κινητό</button></div>
+</section>
 </main>
-
+<dialog id="qrDialog" aria-labelledby="qrTitle"><h2 id="qrTitle">Οδηγίες στο κινητό</h2><p>Σκάναρε τον κωδικό με την κάμερα του κινητού για να ανοίξεις αυτό το βήμα.</p>
+<a id="scan" target="_blank" rel="noopener"><span id="code" role="img" aria-label="Οδηγίες για το κινητό"></span></a>
+<form method="dialog"><button>Κλείσιμο</button></form></dialog>
+<footer><button id="copy" hidden>Αντιγραφή συνδέσμου</button><button id="share" hidden>Κοινοποίηση</button><span id="copied" role="status"></span></footer>
+</div>
+  <script src="/static/setup/guide.js"></script>
+  <script>document.documentElement.classList.remove('setup-starting')</script>
+  <div class="setup-notes">
+    <p>Το POSPal δεν είναι ταμειακή και δεν εκδίδει αποδείξεις. Λειτουργεί δίπλα στο υπάρχον φορολογικό σύστημα.</p>
+    <p class="legal-commerce-note">Η πληρωμένη συνδρομή διέπεται από τους <a href="/terms/">Όρους Συνδρομής</a> και το <a href="/eula/">EULA</a>. Δείτε επίσης την <a href="/privacy/">Πολιτική Απορρήτου</a>.</p>
+  </div>
   <classic-footer>
   <footer id="classic-foot">
     <div class="cc-inner">
@@ -142,7 +114,7 @@
           <a class="cc-logo" aria-label="POSPal, αρχική" href="/"><img src="/static/img/pospal-icon-96.png" width="32" height="32" alt=""><span translate="no">POS<b>Pal</b></span></a>
           <p>Παραγγελιοληψία και ροή κουζίνας για Windows. Δεν είναι φορολογικό POS ή ταμειακή.</p>
           <a id="classic-footer-download" class="cc-cta cc-btn-primary" href="https://github.com/Radot1/pospal-artifacts/releases/latest/download/POSPal-win-Setup.exe">Κατέβασε για Windows</a>
-          <button type="button" class="cc-cta cc-share" id="classic-share-footer" aria-live="polite">Στείλε οδηγίες</button>
+          <button type="button" class="cc-cta cc-share" id="classic-share-footer" aria-live="polite">Πώς να ξεκινήσεις</button>
         </div>
         <div class="cc-group">
           <h3>Προϊόν</h3>
@@ -180,7 +152,7 @@
         <a href="/subprocessors/">Πάροχοι</a>
         <a href="#classic-head">Πάνω ↑</a>
       </nav>
-      <p class="cc-info">POSPal · ΖΟΥΜΠΟΥΛΗΣ ΕΡΗ ΡΟΜΠΕΡΤΟΣ · ΓΕΜΗ 195335742000</p>
+      <p class="cc-info">POSPal · ΖΟΥΜΠΟΥΛΗΣ ΕΡΗ ΡΟΜΠΕΡΤΟΣ · ΓΕΜΗ&nbsp;195335742000</p>
       <section class="directory-badges directory-badges--sitewide" aria-labelledby="footer-directory-title">
         <h2 id="footer-directory-title">Βρείτε μας επίσης στο</h2>
         <div class="directory-badges-list">
@@ -194,40 +166,5 @@
     </div>
   </footer>
 </classic-footer>
-
-  <script>
-    (function () {
-      var shareUrl = window.location.origin + "/download/";
-      var copyButton = document.getElementById("copy-link-btn");
-      var shareButton = document.getElementById("share-link-btn");
-      var status = document.getElementById("copy-status");
-
-      copyButton.addEventListener("click", async function () {
-        try {
-          await navigator.clipboard.writeText(shareUrl);
-          status.textContent = "Ο σύνδεσμος αντιγράφηκε.";
-        } catch (error) {
-          status.textContent = "Αντέγραψε αυτόν τον σύνδεσμο: " + shareUrl;
-        }
-      });
-
-      if (navigator.share) {
-        shareButton.hidden = false;
-        shareButton.addEventListener("click", async function () {
-          try {
-            await navigator.share({
-              title: "Λήψη POSPal για Windows",
-              text: "Άνοιξε αυτή τη σελίδα σε υπολογιστή Windows.",
-              url: shareUrl
-            });
-          } catch (error) {
-            if (!error || error.name !== "AbortError") {
-              status.textContent = "Δεν έγινε κοινοποίηση. Δοκίμασε την αντιγραφή συνδέσμου.";
-            }
-          }
-        });
-      }
-    })();
-  </script>
 </body>
 </html>
