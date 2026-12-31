@@ -1,0 +1,108 @@
+/* Venue articles share the existing article type and section layout. */
+body.seo-page { --seo-font: Classic, Arial, sans-serif; }
+.article-related, .article-breadcrumbs { font-family: var(--seo-font); }
+.seo-section-heading h2, .seo-hero h1 {
+  text-wrap: balance;
+}
+.venue-copy {
+  max-width: 62ch;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+.venue-copy p { margin: 0 0 1em; }
+.venue-copy p:last-child { margin-bottom: 0; }
+body.seo-page .venue-copy a, body.seo-page .seo-band-dark p a {
+  color: #105834;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+body.seo-page .seo-band-dark p a { color: var(--seo-green-hover); }
+.venue-copy a:hover { text-decoration-thickness: 2px; }
+.seo-band-dark .seo-signal { color: var(--seo-green-hover); }
+
+.print-route {
+  margin: 0;
+  align-self: center;
+  text-align: center;
+}
+.print-route figcaption {
+  font-size: .9375rem;
+  color: var(--seo-ink-soft);
+  margin-bottom: .75rem;
+}
+.print-route strong { display: block; font-size: 1.125rem; }
+.print-tickets {
+  --wire: #24744d;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-top: 3rem;
+}
+.print-tickets::before, .print-tickets::after {
+  content: "";
+  position: absolute;
+  height: 1.5rem;
+}
+.print-tickets::before {
+  top: 0;
+  left: 50%;
+  border-left: 2px solid var(--wire);
+}
+.print-tickets::after {
+  top: 1.5rem;
+  inset-inline: 25%;
+  border: 2px solid var(--wire);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+}
+.print-tickets > div {
+  background: white;
+  width: min(94%, 13rem);
+  margin-inline: auto;
+  padding: .6rem .4rem 1rem;
+  border: 1px solid var(--seo-line);
+  border-top: 4px solid var(--seo-ink);
+}
+.print-tickets strong {
+  padding-bottom: .45rem;
+  margin-bottom: .45rem;
+  border-bottom: 1px dashed var(--seo-line-strong);
+}
+.print-tickets small { display: block; font-size: .9375rem; }
+.season-cost {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.season-cost caption {
+  text-align: left;
+  font-size: .9375rem;
+  margin-bottom: .5rem;
+}
+.season-cost :is(th,td) {
+  text-align: left;
+  padding-block: .6rem;
+  border-bottom: 1px solid var(--seo-line);
+}
+.season-cost tr > :last-child { text-align: right; white-space: nowrap; }
+.season-cost tbody th { font-weight: 400; }
+.season-cost td { font-weight: 700; color: #105834; }
+@media (max-width: 600px) {
+  .venue-copy { font-size: 1rem; }
+  .seo-trial-line { gap: .15rem; }
+  .seo-hero h1.wide { font-size: clamp(1.7rem, 8.3vw, 2.5rem); }
+}
+body.seo-page a.seo-skip { color: white; z-index: 1100; }
+.seo-hero .seo-signal { color: #105834; }
+.seo-screen-card figcaption { text-wrap: balance; }
+.cafe-order-flow .cafe-proof-conditions { max-width: 58ch; font-size: .9375rem; }
+body.seo-page .pospal-consent-text { font-size: .875rem; line-height: 1.45; }
+body.seo-page .pospal-consent-btn { min-height: 44px; font-size: .875rem; }
+#routing-title span { display: block; }
+@media (max-width: 600px) {
+  main .seo-shell { width: calc(100% - 32px); }
+  .seo-section-heading h2 { margin-bottom: .25rem; }
+  .seo-section-heading.venue-copy h2 { margin-bottom: 1rem; }
+}
