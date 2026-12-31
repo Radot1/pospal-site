@@ -551,3 +551,23 @@ main .trail a[aria-current] {
     max-width: 30ch;
   }
 }
+
+/* The same two links work with or without video permission. */
+.academy-theatre .video-help {
+  color: var(--route-forest);
+  font: 500 1rem/1.5 var(--body);
+  max-width: 62ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+.academy-theatre .video-help[hidden] {
+  display: none;
+}
+.video-help:not([hidden]) + .jump {
+  padding-top: 0;
+}
+@media (max-width: 420px) {
+  .jump .tools a {
+    font-size: 0.875rem;
+  }
+}
