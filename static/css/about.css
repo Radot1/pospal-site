@@ -43,6 +43,7 @@ body .pospal-consent-btn {font-size:.875rem;min-height:44px}
 @media (prefers-color-scheme:dark) {
  :root {--paper:#101d17;--ink:#eef7ef;--muted:#b4cabb;--accent:#8fe5ac;--line:#3a5445;--wash:#183326;--button:#98edb5;--onbutton:#0d281b}
  #classic-head {--paper:#101d17;--ink:#eef7ef;--green:#99e8af;--line:#3a5445}
+ #classic-head .cc-menu nav {background:var(--paper)}
  #classic-head .cc-cta {background:#98edb5;color:#0d281b}
 }
 @media(max-width:800px){body:has(footer [data-pospal-cookie-settings]) [data-pospal-cookie-settings-floating]{display:none!important}}

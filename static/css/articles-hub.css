@@ -179,6 +179,10 @@
     color: var(--category);
     margin: 0;
   }
+  .article-search input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
   .article-search input {
     width: 100%;
     min-height: 48px;
