@@ -106,6 +106,8 @@ a:active { opacity: .8; }
 @media (min-width: 100rem) { .offer-grid { gap: var(--space-3xl); } }
 @media (max-width: 75rem) { .offer-grid { gap: var(--space-xl); } .price-board { padding: var(--space-lg); } .price-number { font-size: clamp(5.5rem, 11vw, 9rem); } }
 @media (max-width: 60rem) {
+  /* Reuse the variable font already loaded by the Classic navigation. */
+  :root { --font-display: Classic, "Segoe UI", sans-serif; }
   :root { --header-height: 72px; }
   .header-inner { justify-content: space-between; gap: var(--space-md); }
   .desktop-nav, .header-download { display: none; }
@@ -157,5 +159,11 @@ a:active { opacity: .8; }
   .related h2 { font-size: 22px; }
   .related-links a { display: block; padding-block: var(--space-xs); }
   .questions details p { padding-right: 0; }
+}
+@media (max-width: 800px) {
+  /* Keep the equipment link clear when the footer can reopen cookie settings. */
+  body:has(footer [data-pospal-cookie-settings]) [data-pospal-cookie-settings-floating] {
+    display: none !important;
+  }
 }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
