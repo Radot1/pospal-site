@@ -240,6 +240,17 @@
     if (!document.contains(target)) {
       return;
     }
+    // The guide permission button disappears when its player becomes available.
+    if (target.matches("[data-guide-consent]") && consentState.externalMedia) {
+      const player = target.closest(".academy-video-stage")?.querySelector("iframe");
+      if (player) {
+        requestAnimationFrame(() => {
+          player.focus({ preventScroll: true });
+          player.scrollIntoView({ block: "center", behavior: "instant" });
+        });
+        return;
+      }
+    }
     try {
       target.focus();
     } catch (error) {
@@ -540,6 +551,51 @@
     keydownBound = true;
   }
 
+  // Only the marketing pages opt in. Legal pages keep their existing controls.
+  function buildCompactBanner(banner) {
+    banner.id = "consent-choices";
+    banner.innerHTML = `
+      <div class="consent-message"><svg id="consent-cookie" aria-hidden="true" width="44" height="44" viewBox="0 0 48 48" fill="#14261d">
+      <g stroke="#14261d" stroke-width="2.3" stroke-linejoin="round">
+      <path fill="#98edb5" d="M27 4a19.6 19.6 0 1 0 16 17q-6 1-7-5-7 0-6-7-4 0-3-5Z"/>
+      <path d="M20 27q3.5 5.2 7 0" fill="none" stroke-linecap="round"/>
+      </g>
+      <g fill="#096536">
+      <rect x="14" y="10" width="5.6" height="5.6" rx="1.7" transform="rotate(-20 17 13)"/>
+      <circle cx="10" cy="24" r="1.8"/>
+      <circle cx="25" cy="13" r="1.6"/>
+      <rect x="30" y="31" width="5.4" height="5.4" rx="1.6" transform="rotate(22 33 34)"/>
+      <circle cx="17" cy="35" r="2.3"/>
+      </g>
+      <g id="consent-eyes"><rect x="15" y="19" width="4.3" height="6.4" rx="2.15"/><rect x="27.7" y="19" width="4.3" height="6.4" rx="2.15"/></g>
+      <g fill="#98edb5" stroke="#14261d" stroke-width="1.7"><rect x="34" y="3" width="5" height="5" rx="1.5" transform="rotate(19 36 6)"/><circle cx="42" cy="13" r="2"/></g>
+      </svg>
+      <p>Προαιρετικά <a href="/cookies/">cookies</a> για στατιστικά, διαφημίσεις, YouTube και προτιμώμενες πηγές Google.</p>
+      </div>
+      <div class="consent-actions">
+        <button type="button" data-pospal-consent-reject>Απόρριψη</button>
+        <button type="button" data-pospal-consent-accept>Αποδοχή</button>
+        <button type="button" data-pospal-consent-settings>Ρυθμίσεις</button>
+      </div>
+    `;
+    // QR Menu reserves its own inline position above the scroll scene or #setup.
+    if (document.querySelector("#pospal-consent-root[data-consent-inline]")) return;
+    const root = document.documentElement;
+    const reserveSpace = () => {
+      root.style.setProperty("--consent-height", banner.offsetHeight + "px");
+    };
+    new ResizeObserver(reserveSpace).observe(banner);
+    document.addEventListener("focusin", (event) => {
+      const target = event.target;
+      if (!banner.offsetHeight || target.closest("#pospal-consent-root, dialog, #classic-head")) return;
+      const bottom = banner.getBoundingClientRect().top;
+      if (target.getBoundingClientRect().bottom > bottom) {
+        target.scrollIntoView({block: "center", behavior: "instant"});
+      }
+    });
+  }
+
+
   function buildConsentUI() {
     if (ui) {
       return ui;
@@ -564,15 +620,21 @@
     var cookiePolicyLinks = english
       ? '<a href="/en/cookies/">Cookie Policy</a> · <a href="/en/privacy/">Privacy Notice</a>'
       : '<a href="/cookies/">Πολιτική Cookies</a> · <a href="/privacy/">Πολιτική Απορρήτου</a>';
-    banner.innerHTML =
-      '<h2 class="pospal-consent-title">' + (english ? "We use cookies" : "Χρησιμοποιούμε cookies") + '</h2>' +
-      '<p class="pospal-consent-text">' + (english ? "We use optional tools for analytics, marketing, embedded videos and Google’s Preferred Sources button. You can change your choices at any time." : (document.body.classList.contains("academy-page") ? "Προαιρετικά για στατιστικά, διαφήμιση, βίντεο και Προτιμώμενες πηγές Google. Αλλάζεις επιλογή όποτε θέλεις." : "Χρησιμοποιούμε προαιρετικά μέσα για στατιστικά, marketing, εξωτερικά βίντεο και το κουμπί Προτιμώμενων πηγών της Google. Μπορείς να αλλάξεις επιλογές οποιαδήποτε στιγμή.")) + '</p>' +
-      '<p class="pospal-consent-text">' + cookiePolicyLinks + '</p>' +
-      '<div class="pospal-consent-actions">' +
-      '<button type="button" class="pospal-consent-btn" data-pospal-consent-accept>' + (english ? "Accept all" : "Αποδοχή όλων") + '</button>' +
-      '<button type="button" class="pospal-consent-btn" data-pospal-consent-reject>' + (english ? "Reject all" : "Απόρριψη όλων") + '</button>' +
-      '<button type="button" class="pospal-consent-btn" data-pospal-consent-settings>' + (english ? "Settings" : "Ρυθμίσεις") + '</button>' +
-      "</div>";
+    // Keep the self-contained controls usable if the compact stylesheet fails.
+    const compact = !!getComputedStyle(root).getPropertyValue("--consent-paper");
+    if (compact) {
+      buildCompactBanner(banner);
+    } else {
+      banner.innerHTML =
+        '<h2 class="pospal-consent-title">' + (english ? "We use cookies" : "Χρησιμοποιούμε cookies") + '</h2>' +
+        '<p class="pospal-consent-text">' + (english ? "We use optional tools for analytics, marketing, embedded videos and Google’s Preferred Sources button. You can change your choices at any time." : (document.body.classList.contains("academy-page") ? "Προαιρετικά για στατιστικά, διαφήμιση, βίντεο και Προτιμώμενες πηγές Google. Αλλάζεις επιλογή όποτε θέλεις." : "Χρησιμοποιούμε προαιρετικά μέσα για στατιστικά, marketing, εξωτερικά βίντεο και το κουμπί Προτιμώμενων πηγών της Google. Μπορείς να αλλάξεις επιλογές οποιαδήποτε στιγμή.")) + '</p>' +
+        '<p class="pospal-consent-text">' + cookiePolicyLinks + '</p>' +
+        '<div class="pospal-consent-actions">' +
+        '<button type="button" class="pospal-consent-btn" data-pospal-consent-accept>' + (english ? "Accept all" : "Αποδοχή όλων") + '</button>' +
+        '<button type="button" class="pospal-consent-btn" data-pospal-consent-reject>' + (english ? "Reject all" : "Απόρριψη όλων") + '</button>' +
+        '<button type="button" class="pospal-consent-btn" data-pospal-consent-settings>' + (english ? "Settings" : "Ρυθμίσεις") + '</button>' +
+        "</div>";
+    }
 
     var preferredSourcesTitle = english ? "Google Preferred Sources" : "Προτιμώμενες πηγές Google";
     var preferredSourcesDescription = english
@@ -612,6 +674,17 @@
       '<button type="button" class="pospal-consent-btn pospal-consent-btn-primary" data-pospal-consent-save>' + (english ? "Save choices" : "Αποθήκευση επιλογών") + '</button>' +
       "</div>";
 
+    if (compact) {
+      panel.querySelector("#pospal-marketing-label").textContent = "Διαφήμιση";
+      panel.querySelector("#pospal-external-media-description").textContent = "Βίντεο YouTube μέσα στη σελίδα.";
+      panel.querySelector("#pospal-preferred-sources-description").textContent = "Η Google μπορεί να καταγράφει πότε βλέπεις ή χρησιμοποιείς το κουμπί. Ο απλός σύνδεσμος λειτουργεί πάντα.";
+      panel.querySelectorAll(".pospal-consent-row").forEach((row) => {
+        const input = row.querySelector("input");
+        row.addEventListener("click", (event) => {
+          if (event.target !== input && !input.disabled) input.click();
+        });
+      });
+    }
     root.appendChild(overlay);
     root.appendChild(banner);
     root.appendChild(panel);
@@ -704,6 +777,7 @@
     lockBodyScroll(true);
     updateFloatingTriggerVisibility();
     focusFirstElement(built.panel);
+    if (built.banner.id === "consent-choices") built.panel.scrollTop = 0;
   }
 
   function closePanel(skipBannerFallback) {
@@ -713,7 +787,12 @@
     built.panel.classList.add("pospal-consent-hidden");
     lockBodyScroll(false);
     if (!skipBannerFallback && !hasConsentDecision()) {
-      showBanner(true);
+      showBanner(false);
+      if (previousFocusedElement && previousFocusedElement.isConnected) {
+        restorePreviousFocus();
+      } else {
+        focusFirstElement(built.banner);
+      }
       return;
     }
     updateFloatingTriggerVisibility();
@@ -762,7 +841,7 @@
       return true;
     }
 
-    var footer = document.querySelector("footer");
+    var footer = document.getElementById("classic-foot") || document.querySelector("footer");
     if (!footer) {
       return false;
     }

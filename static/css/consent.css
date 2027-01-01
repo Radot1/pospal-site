@@ -1,0 +1,453 @@
+#pospal-consent-root {
+  --consent-paper: #fff;
+  --consent-ink: #122b22;
+  --consent-detail: #40594e;
+  --consent-border: #c5d5cd;
+  --consent-wash: #edf5ef;
+  --consent-action: #11643e;
+  --consent-on: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  #pospal-consent-root {
+    --consent-paper: #10241c;
+    --consent-ink: #f2faf4;
+    --consent-detail: #c2d6c9;
+    --consent-border: #476357;
+    --consent-wash: #203c30;
+    --consent-action: #9de8b6;
+    --consent-on: #10241c;
+  }
+}
+/* Reserve the banner's measured height at the end of the document. */
+html:has(#pospal-consent-root:not([data-consent-inline]) #consent-choices:not(.pospal-consent-hidden)) {
+  scroll-padding-bottom: var(--consent-height, 0px);
+}
+#pospal-consent-root {
+  min-height: var(--consent-height, 0px);
+}
+#consent-choices {
+  position: fixed;
+  inset: auto 0 0;
+  width: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+  max-height: 60dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#consent-choices .consent-message,
+#consent-choices .consent-actions,
+#consent-choices p {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-align: left;
+}
+#consent-choices button {
+  box-sizing: border-box;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+#consent-choices a {
+  text-decoration: underline;
+}
+#consent-choices {
+  padding: 12px max(16px, calc((100% - 1120px) / 2))
+    max(12px, env(safe-area-inset-bottom));
+  background: var(--consent-paper);
+  color: var(--consent-ink);
+  border-top: 1px solid var(--consent-border);
+  font:
+    15px/1.42 system-ui,
+    sans-serif;
+}
+#consent-choices:not(.pospal-consent-hidden) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+#consent-choices .consent-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#consent-cookie {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  transform-origin: 50% 90%;
+}
+#consent-choices p {
+  margin: 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+#consent-choices a,
+#consent-choices button:last-child {
+  color: var(--consent-action);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+#consent-choices .consent-actions {
+  display: flex;
+  gap: 8px;
+}
+#consent-choices button {
+  cursor: pointer;
+  min-height: 44px;
+  background: var(--consent-wash);
+  border: 1px solid var(--consent-border);
+  border-radius: 8px;
+  color: inherit;
+  padding: 0 17px;
+  font: 650 14px system-ui;
+}
+#consent-choices button:last-child {
+  border-color: transparent;
+  background: none;
+}
+#consent-choices button:hover,
+#consent-choices button:focus-visible {
+  background: var(--consent-action);
+  color: var(--consent-on);
+}
+#consent-choices :focus-visible,
+#pospal-consent-root :focus-visible {
+  outline: 2px solid var(--consent-action);
+  outline-offset: 2px;
+}
+@media (max-width: 815px) {
+  #consent-choices:not(.pospal-consent-hidden) {
+    display: block;
+    padding: 10px 12px max(9px, env(safe-area-inset-bottom));
+    font-size: 14px;
+  }
+  #consent-choices .consent-actions {
+    margin-top: 8px;
+    gap: 5px;
+  }
+  #consent-choices button {
+    flex: 1;
+    padding: 0 3px;
+    font-size: 13px;
+  }
+  #consent-choices .consent-message {
+    gap: 8px;
+  }
+  #consent-cookie {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-width: 360px) {
+  #consent-choices:not(.pospal-consent-hidden) {
+    font-size: 13px;
+    padding: 8px;
+  }
+  #consent-choices button {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #consent-choices:not(.pospal-consent-hidden) #consent-cookie {
+    animation: consent-hop 0.65s 0.15s ease-out;
+  }
+  @keyframes consent-hop {
+    22% {
+      transform: scale(1.05, 0.92);
+    }
+    51% {
+      transform: translateY(-5px) rotate(9deg);
+    }
+    77% {
+      transform: scale(1.04, 0.96);
+    }
+  }
+}
+
+@media (min-width: 520px) and (max-width: 815px) {
+  #consent-choices:not(.pospal-consent-hidden) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 6px 9px max(6px, env(safe-area-inset-bottom));
+    font: 13px/1.28 system-ui;
+  }
+  #consent-choices .consent-actions {
+    margin: 0;
+    gap: 4px;
+  }
+  #consent-choices button {
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+  #consent-cookie {
+    width: 32px;
+    height: 32px;
+  }
+  #consent-choices .consent-message {
+    gap: 6px;
+  }
+}
+
+#pospal-consent-root .pospal-consent-panel {
+  color-scheme: light;
+  font: 15px/1.4 system-ui;
+  background: var(--consent-paper);
+  border: 1px solid var(--consent-border);
+  color: var(--consent-ink);
+  padding: 0 22px;
+  overscroll-behavior: contain;
+  scroll-padding: 58px 0 74px;
+  max-height: calc(100dvh - 24px);
+}
+@media (prefers-color-scheme: dark) {
+  #pospal-consent-root .pospal-consent-panel {
+    color-scheme: dark;
+  }
+}
+#pospal-consent-root .pospal-consent-title {
+  color: var(--consent-ink);
+  font: 700 20px/1.3 system-ui;
+  position: sticky;
+  top: 0;
+  background: var(--consent-paper);
+  margin: 0;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--consent-border);
+  z-index: 1;
+}
+#pospal-consent-root .pospal-consent-row {
+  align-items: center;
+  padding: 12px 0;
+  border-color: var(--consent-border);
+  cursor: pointer;
+}
+#pospal-consent-root .pospal-consent-row strong {
+  font: 650 15px/1.4 system-ui;
+  color: var(--consent-ink);
+}
+#pospal-consent-root .pospal-consent-row span,
+#pospal-consent-root .pospal-consent-text {
+  font: 14px/1.4 system-ui;
+  color: var(--consent-detail);
+}
+#pospal-consent-root .pospal-consent-text {
+  padding-top: 12px;
+}
+#pospal-consent-root .pospal-consent-text a {
+  color: var(--consent-action);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+#pospal-consent-root .pospal-consent-switch {
+  appearance: none;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  background: #63786d;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  padding: 3px;
+  box-sizing: border-box;
+}
+#pospal-consent-root .pospal-consent-switch:before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+}
+#pospal-consent-root .pospal-consent-switch:checked {
+  background: var(--consent-action);
+}
+#pospal-consent-root .pospal-consent-switch:checked:before {
+  transform: translateX(18px);
+  background: var(--consent-on);
+}
+#pospal-consent-root .pospal-consent-switch:disabled {
+  opacity: 0.55;
+}
+#pospal-consent-root .pospal-consent-panel-actions {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0;
+  background: var(--consent-paper);
+  border-top: 1px solid var(--consent-border);
+}
+#pospal-consent-root .pospal-consent-btn {
+  background: var(--consent-wash);
+  color: var(--consent-ink);
+  border: none;
+  font: 650 14px system-ui;
+  border-radius: 8px;
+  min-height: 44px;
+}
+#pospal-consent-root .pospal-consent-btn-primary {
+  background: var(--consent-action);
+  color: var(--consent-on);
+}
+@media (max-width: 420px) {
+  #pospal-consent-root .pospal-consent-panel {
+    padding: 0 12px;
+  }
+  #pospal-consent-root .pospal-consent-btn {
+    font-size: 13px;
+    padding: 6px;
+    flex: auto;
+  }
+}
+@media (max-height: 400px) {
+  #pospal-consent-root .pospal-consent-title {
+    position: static;
+  }
+}
+body .academy-video-stage:has(iframe[srcdoc]) .enable .tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 20px;
+  margin-top: 8px;
+}
+body .academy-video-stage .enable .tools a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font: 600 14px system-ui;
+}
+
+.academy-video-stage iframe:focus-visible {
+  outline: 3px solid #98edb5;
+  outline-offset: -5px;
+}
+#consent-eyes {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #consent-choices:not(.pospal-consent-hidden) #consent-eyes {
+    animation: consent-glance 1.1s;
+  }
+  @keyframes consent-glance {
+    0%,
+    30%,
+    100% {
+      transform: none;
+    }
+    45%,
+    76%,
+    91% {
+      transform: translateX(1.4px);
+    }
+    81%,
+    86% {
+      transform: translateX(1.4px) scaleY(0.27);
+    }
+  }
+}
+#pospal-consent-root .pospal-consent-panel-actions {
+  gap: 6px;
+}
+#pospal-consent-root .pospal-consent-btn {
+  line-height: 1.3;
+}
+#pospal-consent-root .pospal-consent-switch {
+  margin: 10px 0;
+}
+#pospal-consent-root .pospal-consent-row:has(:disabled) {
+  cursor: default;
+}
+@media (forced-colors: active) {
+  #pospal-consent-root .pospal-consent-switch {
+    appearance: auto;
+  }
+}
+
+body .jump .tools:empty,
+html.handoff body .jump .tools:has(> .installer:only-child) {
+  display: none;
+}
+
+/* Leave the primary download or setup action clear on short screens. */
+@media (max-height: 640px) {
+  .download-page:has(#consent-choices:not(.pospal-consent-hidden))
+    #setup-shell
+    #jump {
+    margin-top: 4px;
+  }
+}
+@media (min-width: 520px) and (max-height: 430px) {
+  .download-page:has(#consent-choices:not(.pospal-consent-hidden))
+    #setup-shell
+    #landing {
+    padding-block: 12px;
+    display: grid;
+    align-items: center;
+    min-height: calc(100dvh - 65px - var(--consent-height, 70px));
+  }
+  .download-page:has(#consent-choices:not(.pospal-consent-hidden))
+    #setup-shell
+    #landing
+    #mobile:not([hidden]),
+  .download-page:has(#consent-choices:not(.pospal-consent-hidden))
+    #setup-shell
+    #landing
+    #desktop:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8px 14px;
+    max-width: none;
+  }
+  .download-page:has(#consent-choices:not(.pospal-consent-hidden))
+    #setup-shell
+    #landing
+    h1 {
+    grid-row: span 2;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  .download-page:has(#consent-choices:not(.pospal-consent-hidden))
+    #setup-shell
+    #landing
+    #desktop
+    h1 {
+    font-size: 30px;
+  }
+  .download-page:has(#consent-choices:not(.pospal-consent-hidden))
+    #setup-shell
+    #landing
+    #mobile
+    strong {
+    font-size: 42px;
+    margin: 4px 0;
+  }
+  .download-page:has(#consent-choices:not(.pospal-consent-hidden))
+    #setup-shell
+    #landing
+    p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .download-page:has(#consent-choices:not(.pospal-consent-hidden))
+    #setup-shell
+    #landing
+    .primary {
+    font-size: 15px;
+    padding: 8px;
+  }
+}
